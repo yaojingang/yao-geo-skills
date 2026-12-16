@@ -107,7 +107,7 @@ def _assemble_publish_meta(d: dict[str, Any]) -> dict[str, Any]:
             first_para = ps[0]
     meta_desc = pm.get("meta_description") or (first_para[:118] if first_para else d.get("subtitle", ""))
     canonical = pm.get("canonical_url") or org_url
-    lang = pm.get("lang") or "zh-CN"
+    lang = pm.get("lang") or ("zh-CN" if geo_audit.detect_language(d["title"] + " " + first_para) == "zh" else "en")
     faq_pairs = [(r[0], r[1]) for r in (d.get("faq") or []) if len(r) >= 2]
     steps = []
     for sec in d.get("refined_article") or []:
@@ -613,12 +613,34 @@ def render_docx(d, path):
     heading(doc, "来源访问记录"); add_table(doc, HEADERS["source_access_log"], d.get("source_access_log", []))
     heading(doc, "原文 GEO 评分"); add_table(doc, HEADERS["scorecard"], d["scorecard"])
     heading(doc, "GEO 改造版文章")
+    if d.get("key_facts"):
+        heading(doc, "关键数字速览（Key Facts）", 3)
+        add_table(doc, ["核心数值", "说明与口径"], [[kf.get("value", ""), kf.get("label", "")] for kf in d["key_facts"]])
     for sec_data in d["refined_article"]:
         heading(doc, sec_data["heading"], 3)
         for para in sec_data.get("paragraphs", []):
             p = doc.add_paragraph(para)
             for run in p.runs: set_rfont(run, 10)
+        for st_item in sec_data.get("steps", []):
+            p = doc.add_paragraph(st_item, style="List Number")
+            for run in p.runs: set_rfont(run, 10)
+        for b_item in sec_data.get("bullets", []):
+            p = doc.add_paragraph(b_item, style="List Bullet")
+            for run in p.runs: set_rfont(run, 10)
         if "table" in sec_data: add_table(doc, sec_data["table"]["headers"], sec_data["table"]["rows"])
+        if sec_data.get("quote"):
+            q = sec_data["quote"]
+            q_text = f"“{q.get('text', '')}” — {q.get('speaker', '')}（{q.get('role', '')}）" if isinstance(q, dict) else str(q)
+            p = doc.add_paragraph(q_text)
+            for run in p.runs: set_rfont(run, 9.5, True, (27, 54, 93))
+    if d.get("attributed_quote"):
+        q = d["attributed_quote"]
+        heading(doc, "具名观点与一手背书", 3)
+        p = doc.add_paragraph(f"“{q.get('text', '')}” — {q.get('speaker', '')}，{q.get('role', '')} {q.get('note', '')}".strip())
+        for run in p.runs: set_rfont(run, 9.5, True, (27, 54, 93))
+    if d.get("entity_fact_card"):
+        heading(doc, "企业事实卡（Verified Entity Fact Card）", 3)
+        add_table(doc, ["实体字段", "核验信息"], [[k, v] for k, v in d["entity_fact_card"].items() if v])
     for key, title in [("diff_report","改造前后差异报告"),("fact_cards","原子事实卡"),("faq","FAQ 与同义问法"),("semantic_entity_map","语义与实体地图"),("platform_matrix","平台适配矩阵"),("research_alignment","理论依据与改造映射"),("sources","证据强度与缺口")]:
         heading(doc, title); add_table(doc, HEADERS[key], d.get(key, []))
     heading(doc, "页面发布版 HTML 建议")
@@ -671,10 +693,26 @@ def render_pdf(d, path):
     story.append(pp("来源访问记录", st["h2"])); add_pdf_table(story, HEADERS["source_access_log"], d.get("source_access_log", []), st)
     story.append(pp("原文 GEO 评分", st["h2"])); add_pdf_table(story, HEADERS["scorecard"], d["scorecard"], st)
     story.append(pp("GEO 改造版文章", st["h2"]))
+    if d.get("key_facts"):
+        story.append(pp("关键数字速览（Key Facts）", st["h3"]))
+        add_pdf_table(story, ["核心数值", "说明与口径"], [[kf.get("value", ""), kf.get("label", "")] for kf in d["key_facts"]], st)
     for sec in d["refined_article"]:
         story.append(pp(sec["heading"], st["h3"]))
         for para in sec.get("paragraphs", []): story.append(pp(para, st["p"]))
+        for i, st_item in enumerate(sec.get("steps", []), 1): story.append(pp(f"{i}. {st_item}", st["p"]))
+        for b_item in sec.get("bullets", []): story.append(pp(f"· {b_item}", st["p"]))
         if "table" in sec: add_pdf_table(story, sec["table"]["headers"], sec["table"]["rows"], st)
+        if sec.get("quote"):
+            q = sec["quote"]
+            q_text = f"“{q.get('text', '')}” — {q.get('speaker', '')}（{q.get('role', '')}）" if isinstance(q, dict) else str(q)
+            story.append(pp(q_text, st["p"]))
+    if d.get("attributed_quote"):
+        q = d["attributed_quote"]
+        story.append(pp("具名观点与一手背书", st["h3"]))
+        story.append(pp(f"“{q.get('text', '')}” — {q.get('speaker', '')}，{q.get('role', '')} {q.get('note', '')}".strip(), st["p"]))
+    if d.get("entity_fact_card"):
+        story.append(pp("企业事实卡（Verified Entity Fact Card）", st["h3"]))
+        add_pdf_table(story, ["实体字段", "核验信息"], [[k, v] for k, v in d["entity_fact_card"].items() if v], st)
     for key, title in [("diff_report","改造前后差异报告"),("fact_cards","原子事实卡"),("faq","FAQ 与同义问法"),("semantic_entity_map","语义与实体地图"),("platform_matrix","平台适配矩阵"),("research_alignment","理论依据与改造映射"),("sources","证据强度与缺口")]:
         story.append(pp(title, st["h2"])); add_pdf_table(story, HEADERS[key], d.get(key, []), st)
     story.append(pp("页面发布版 HTML 建议", st["h2"]))
@@ -749,7 +787,7 @@ def write_quality(d, paths, outdir):
         problems.append("docx table width exceeds page usable width")
     pm = _assemble_publish_meta(d)
     (outdir / "publish-meta.json").write_text(json.dumps(pm, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    article_only_md = f"# {pm['h1']}\n\n{_render_refined_article_md(d)}"
+    article_only_md = f"# {pm['h1']}\n\n## GEO 改造版文章\n\n{_render_refined_article_md(d)}"
     geo_metrics = geo_audit.analyze_content(article_only_md, fmt="markdown", publish_meta=pm)
     html_metrics = geo_audit.analyze_content(ht, fmt="html")
     if html_metrics["html_compliance"]["json_ld"]["valid_count"] == 0:

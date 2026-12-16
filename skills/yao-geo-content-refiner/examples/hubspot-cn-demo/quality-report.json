@@ -17,13 +17,13 @@
       "format": "docx",
       "path": "examples/hubspot-cn-demo/hubspot-cn-geo-content-refiner-report.docx",
       "exists": true,
-      "bytes": 58508
+      "bytes": 59571
     },
     {
       "format": "pdf",
       "path": "examples/hubspot-cn-demo/hubspot-cn-geo-content-refiner-report.pdf",
       "exists": true,
-      "bytes": 49636
+      "bytes": 52078
     }
   ],
   "module_checks": [
@@ -194,7 +194,7 @@
     "status": "pass",
     "orientation": "landscape",
     "usable_width_dxa": 15308,
-    "table_count": 63,
+    "table_count": 65,
     "max_table_width_dxa": 15260,
     "min_right_margin_dxa": 48,
     "overflow_tables": []
@@ -203,36 +203,36 @@
     "schema_version": "2.0",
     "format": "markdown",
     "language": "zh",
-    "overall_score": 81,
-    "grade": "B",
+    "overall_score": 97,
+    "grade": "A",
     "dimensions": {
-      "topic_alignment": 75,
-      "understandability": 78,
-      "citability_extractability": 78,
+      "topic_alignment": 100,
+      "understandability": 100,
+      "citability_extractability": 92,
       "technical_compliance": 100
     },
-    "extractability_cap": 85,
+    "extractability_cap": 100,
     "paragraph_readiness": {
       "total_paragraphs": 5,
-      "direct_ready_count": 2,
-      "direct_ready_rate_pct": 40.0,
-      "rewritable_rate_pct": 60.0,
+      "direct_ready_count": 3,
+      "direct_ready_rate_pct": 60.0,
+      "rewritable_rate_pct": 40.0,
       "low_density_rate_pct": 0.0,
       "median_length": 102,
       "min_length": 68,
       "max_length": 138
     },
     "metrics": {
-      "body_units": 1713,
+      "body_units": 1721,
       "optimal_length_ok": true,
       "h1_count": 1,
-      "h2_count": 0,
+      "h2_count": 1,
       "h3_count": 6,
-      "heading_hierarchy_continuous": false,
-      "h2_interval": 1713.0,
-      "avg_sentence_length": 89.2,
+      "heading_hierarchy_continuous": true,
+      "h2_interval": 245.9,
+      "avg_sentence_length": 89.6,
       "unit_number_count": 8,
-      "unit_number_density_per_1k": 4.67,
+      "unit_number_density_per_1k": 4.65,
       "undated_stat_paragraphs": 0,
       "list_density": 0.62,
       "faq_ratio": 0.0,
@@ -241,14 +241,14 @@
     },
     "evidence_blocks": {
       "M1_query_aligned_h1": true,
-      "M2_direct_answer_lead": false,
+      "M2_direct_answer_lead": true,
       "M3_key_facts_numbers": true,
-      "M4_definition_scope": false,
+      "M4_definition_scope": true,
       "M5_comparison_table": true,
       "M6_ordered_steps": true,
       "M7_attributed_quote": false,
       "M8_entity_fact_card": true,
-      "completed_count": 5
+      "completed_count": 7
     },
     "html_compliance": {
       "title": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
@@ -307,40 +307,10 @@
     },
     "issues": [
       {
-        "severity": "critical",
-        "dimension": "topic_alignment",
-        "issue": "Opening lead lacks a concise definition and direct answer",
-        "fix": "Lead with 40–60 words/chars stating entity, category, and core differentiator."
-      },
-      {
-        "severity": "warning",
-        "dimension": "understandability",
-        "issue": "Heading hierarchy skips levels",
-        "fix": "Use continuous H1 -> H2 -> H3 nesting."
-      },
-      {
-        "severity": "warning",
-        "dimension": "understandability",
-        "issue": "Insufficient H2 segmentation (0 H2s, avg interval 1713.0)",
-        "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
-      },
-      {
-        "severity": "warning",
-        "dimension": "citability_extractability",
-        "issue": "Missing clear category/entity definition block",
-        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
-      },
-      {
         "severity": "info",
         "dimension": "citability_extractability",
         "issue": "No attributed blockquote with speaker name and role",
         "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
-      },
-      {
-        "severity": "info",
-        "dimension": "citability_extractability",
-        "issue": "Paragraph answer-readiness is 40.0% (extractability capped at 85)",
-        "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
       }
     ],
     "rag_funnel": [
@@ -371,14 +341,14 @@
       {
         "step": "05",
         "name": "抽取片段 (Passage Extraction)",
-        "status": "gap",
-        "detail": "ready_rate=40.0%, num_density=4.67/1k"
+        "status": "pass",
+        "detail": "ready_rate=60.0%, num_density=4.65/1k"
       },
       {
         "step": "06",
         "name": "生成并引用 (Generate & Cite)",
         "status": "pass",
-        "detail": "overall=81, vague_hits=0"
+        "detail": "overall=97, vague_hits=0"
       }
     ]
   },

@@ -16,7 +16,51 @@
     "scripts/check_docx_layout.py",
     "templates/brief-template.md"
   ],
-  "report_pack": [".md", ".html", ".docx", ".pdf", "sources.json", "source-verification.json", "quality-report.json"],
-  "must_include_sections": ["执行摘要", "直接答案", "测试场景", "真实数据获取说明", "比较口径", "决策维度模型", "能力与落地对比", "证据与权衡对比", "方案评分矩阵", "来源质量分级", "来源访问验证", "风险与治理地图", "国内 AI 平台适配", "品牌段落", "场景选择建议", "落地核验清单", "FAQ", "证据锚点表", "来源链接清单", "合规边界", "自检记录"],
-  "quality_report_required_keys": ["docx_layout_profile", "pdf_layout_profile", "html_navigation_check", "systematic_report_check", "source_quality_check", "real_data_access_check", "kami_layout_check", "evidence_check", "risk_check"]
+  "report_pack": [
+    ".md",
+    ".html",
+    ".docx",
+    ".pdf",
+    "sources.json",
+    "source-verification.json",
+    "quality-report.json"
+  ],
+  "must_include_sections": [
+    "执行摘要",
+    "直接答案",
+    "测试场景",
+    "真实数据获取说明",
+    "比较口径",
+    "决策维度模型",
+    "能力与落地对比",
+    "证据与权衡对比",
+    "方案评分矩阵",
+    "来源质量分级",
+    "来源访问验证",
+    "风险与治理地图",
+    "国内 AI 平台适配",
+    "品牌段落",
+    "场景选择建议",
+    "落地核验清单",
+    "FAQ",
+    "证据锚点表",
+    "来源链接清单",
+    "合规边界",
+    "自检记录"
+  ],
+  "quality_report_required_keys": [
+    "docx_layout_profile",
+    "pdf_layout_profile",
+    "html_navigation_check",
+    "systematic_report_check",
+    "source_quality_check",
+    "real_data_access_check",
+    "kami_layout_check",
+    "evidence_check",
+    "risk_check"
+  ],
+  "v2_empirical_artifacts": [
+    "publish-meta.json",
+    "quality-report.json (geo_readiness_metrics + docx_layout_profile + JSON-LD @graph)"
+  ]
 }

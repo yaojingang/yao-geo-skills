@@ -173,6 +173,9 @@ def md_table(headers: list[str], rows: list[list[Any]]) -> str:
 
 def article_blocks(data: dict[str, Any]) -> list[Any]:
     blocks: list[Any] = []
+    if data.get("key_facts"):
+        blocks.append(("h3", "关键数字速览（Key Facts）"))
+        blocks.append(("table", ["核心数值", "说明与口径"], [[kf.get("value", ""), kf.get("label", "")] for kf in data["key_facts"]], [2600, 7038]))
     for section in data["article_sections"]:
         heading = section.get("heading")
         if heading:
@@ -189,6 +192,13 @@ def article_blocks(data: dict[str, Any]) -> list[Any]:
             rows = table.get("rows", [])
             widths = table.get("widths") or [DOCX_CONTENT_WIDTH_DXA // max(len(headers), 1)] * max(len(headers), 1)
             blocks.append(("table", headers, rows, widths))
+    if data.get("attributed_quote"):
+        q = data["attributed_quote"]
+        blocks.append(("h3", "具名观点与一手背书"))
+        blocks.append(("p", f"“{q.get('text', '')}” — {q.get('speaker', '')}，{q.get('role', '')} {q.get('note', '')}".strip()))
+    if data.get("entity_fact_card"):
+        blocks.append(("h3", "实体与来源事实卡（Verified Entity Fact Card）"))
+        blocks.append(("table", ["实体字段", "核验信息"], [[k, v] for k, v in data["entity_fact_card"].items() if v], [2600, 7038]))
     return blocks
 
 
@@ -328,7 +338,7 @@ def assemble_publish_meta(data: dict[str, Any]) -> dict[str, Any]:
     h1 = pm.get("h1") or data["title"]
     meta_desc = pm.get("meta_description") or data["core_answer"]
     canonical = pm.get("canonical_url") or org_url
-    lang = pm.get("lang") or "zh-CN"
+    lang = pm.get("lang") or ("zh-CN" if geo_checker.detect_language(data["title"] + " " + data["core_answer"]) == "zh" else "en")
     faq_pairs = [(q.get("question", ""), q.get("answer", "")) for q in (data.get("faq") or []) if isinstance(q, dict)]
     howto_steps = [(s.get("title", f"Step {i}"), s.get("detail", "")) for i, s in enumerate(data.get("steps") or [], 1) if isinstance(s, dict)]
     breadcrumbs = pm.get("breadcrumbs") or [("首页", org_url), ("GEO 科普指南", canonical)]

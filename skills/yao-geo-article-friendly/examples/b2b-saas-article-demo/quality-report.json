@@ -197,12 +197,12 @@
     "schema_version": "2.0",
     "format": "markdown",
     "language": "zh",
-    "overall_score": 91,
+    "overall_score": 97,
     "grade": "A",
     "dimensions": {
       "topic_alignment": 100,
-      "understandability": 85,
-      "citability_extractability": 84,
+      "understandability": 100,
+      "citability_extractability": 92,
       "technical_compliance": 100
     },
     "extractability_cap": 100,
@@ -217,23 +217,20 @@
       "max_length": 103
     },
     "metrics": {
-      "body_units": 2384,
+      "body_units": 1466,
       "optimal_length_ok": true,
       "h1_count": 1,
-      "h2_count": 12,
+      "h2_count": 8,
       "h3_count": 0,
       "heading_hierarchy_continuous": true,
-      "h2_interval": 198.7,
-      "avg_sentence_length": 71.2,
-      "unit_number_count": 43,
-      "unit_number_density_per_1k": 18.04,
+      "h2_interval": 183.2,
+      "avg_sentence_length": 57.5,
+      "unit_number_count": 29,
+      "unit_number_density_per_1k": 19.78,
       "undated_stat_paragraphs": 0,
-      "list_density": 0.62,
-      "faq_ratio": 0.07,
-      "vague_claim_hits": [
-        "行业领先",
-        "显著提升"
-      ],
+      "list_density": 0.5,
+      "faq_ratio": 0.113,
+      "vague_claim_hits": [],
       "forbidden_pattern_hits": []
     },
     "evidence_blocks": {
@@ -248,9 +245,9 @@
       "completed_count": 7
     },
     "html_compliance": {
-      "title": "1. 发布元数据与标题优化建议（轻量套件）",
-      "title_zh_equiv": 18.5,
-      "meta_description_len": 0,
+      "title": "中小团队协作工具怎么选？云禾协作 6 项核心能力与适用场景指南",
+      "title_zh_equiv": 29.0,
+      "meta_description_len": 80,
       "meta_truncated": false,
       "lang_attr": "",
       "has_viewport": false,
@@ -286,22 +283,10 @@
     },
     "issues": [
       {
-        "severity": "warning",
-        "dimension": "understandability",
-        "issue": "Missing Meta Description",
-        "fix": "Add a complete 70–120 zh / 120–155 en char summary sentence."
-      },
-      {
         "severity": "info",
         "dimension": "citability_extractability",
         "issue": "No attributed blockquote with speaker name and role",
         "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
-      },
-      {
-        "severity": "warning",
-        "dimension": "citability_extractability",
-        "issue": "Found 2 vague/hype phrases: 行业领先, 显著提升",
-        "fix": "Replace promotional adjectives with verifiable facts and unit-bearing metrics."
       }
     ],
     "rag_funnel": [
@@ -315,13 +300,13 @@
         "step": "02",
         "name": "扩展子查询 (Sub-Query Expansion)",
         "status": "pass",
-        "detail": "tables=2, steps=3, faq_ratio=0.07"
+        "detail": "tables=1, steps=2, faq_ratio=0.113"
       },
       {
         "step": "03",
         "name": "检索候选 (Candidate Retrieval)",
-        "status": "gap",
-        "detail": "meta_len=0, http_links=0"
+        "status": "pass",
+        "detail": "meta_len=80, http_links=0"
       },
       {
         "step": "04",
@@ -333,24 +318,24 @@
         "step": "05",
         "name": "抽取片段 (Passage Extraction)",
         "status": "pass",
-        "detail": "ready_rate=83.3%, num_density=18.04/1k"
+        "detail": "ready_rate=83.3%, num_density=19.78/1k"
       },
       {
         "step": "06",
         "name": "生成并引用 (Generate & Cite)",
-        "status": "gap",
-        "detail": "overall=91, vague_hits=2"
+        "status": "pass",
+        "detail": "overall=97, vague_hits=0"
       }
     ]
   },
   "delta": {
-    "overall_score": 30,
+    "overall_score": 36,
     "topic_alignment": 25,
-    "understandability": 28,
-    "citability_extractability": 43,
+    "understandability": 43,
+    "citability_extractability": 51,
     "technical_compliance": 6,
     "evidence_blocks": 5,
     "direct_ready_rate_pct": 83.3,
-    "issues_resolved": 8
+    "issues_resolved": 10
   }
 }

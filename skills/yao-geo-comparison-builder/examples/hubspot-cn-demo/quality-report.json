@@ -1,6 +1,6 @@
 {
   "skill_id": "yao-geo-comparison-builder",
-  "checked_at": "2026-12-16T19:53:00",
+  "checked_at": "2026-12-16T21:40:56",
   "passed": true,
   "problems": [],
   "files": {
@@ -148,20 +148,20 @@
     "schema_version": "2.0",
     "format": "markdown",
     "language": "zh",
-    "overall_score": 64,
+    "overall_score": 69,
     "grade": "C",
     "dimensions": {
       "topic_alignment": 75,
       "understandability": 52,
-      "citability_extractability": 50,
+      "citability_extractability": 64,
       "technical_compliance": 100
     },
-    "extractability_cap": 85,
+    "extractability_cap": 100,
     "paragraph_readiness": {
       "total_paragraphs": 16,
-      "direct_ready_count": 9,
-      "direct_ready_rate_pct": 56.2,
-      "rewritable_rate_pct": 43.8,
+      "direct_ready_count": 12,
+      "direct_ready_rate_pct": 75.0,
+      "rewritable_rate_pct": 25.0,
       "low_density_rate_pct": 0.0,
       "median_length": 79.5,
       "min_length": 37,
@@ -188,12 +188,12 @@
       "M1_query_aligned_h1": true,
       "M2_direct_answer_lead": false,
       "M3_key_facts_numbers": true,
-      "M4_definition_scope": false,
+      "M4_definition_scope": true,
       "M5_comparison_table": true,
       "M6_ordered_steps": false,
       "M7_attributed_quote": false,
       "M8_entity_fact_card": false,
-      "completed_count": 3
+      "completed_count": 4
     },
     "html_compliance": {
       "title": "HubSpot CRM 中文 GEO 对比报告",
@@ -268,7 +268,7 @@
       {
         "severity": "warning",
         "dimension": "understandability",
-        "issue": "Insufficient H2 segmentation (21 H2s, avg interval 527.2)",
+        "issue": "Insufficient H2/H3 segmentation (21 section headings, avg interval 527.2)",
         "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
       },
       {
@@ -286,12 +286,6 @@
       {
         "severity": "warning",
         "dimension": "citability_extractability",
-        "issue": "Missing clear category/entity definition block",
-        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
-      },
-      {
-        "severity": "warning",
-        "dimension": "citability_extractability",
         "issue": "No ordered step list (<ol> = 0)",
         "fix": "Add numbered actionable steps (+41.2% factor)."
       },
@@ -300,12 +294,6 @@
         "dimension": "citability_extractability",
         "issue": "No attributed blockquote with speaker name and role",
         "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
-      },
-      {
-        "severity": "info",
-        "dimension": "citability_extractability",
-        "issue": "Paragraph answer-readiness is 56.2% (extractability capped at 85)",
-        "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
       }
     ],
     "rag_funnel": [
@@ -337,13 +325,13 @@
         "step": "05",
         "name": "抽取片段 (Passage Extraction)",
         "status": "gap",
-        "detail": "ready_rate=56.2%, num_density=0.63/1k"
+        "detail": "ready_rate=75.0%, num_density=0.63/1k"
       },
       {
         "step": "06",
         "name": "生成并引用 (Generate & Cite)",
         "status": "gap",
-        "detail": "overall=64, vague_hits=0"
+        "detail": "overall=69, vague_hits=0"
       }
     ]
   },

@@ -57,5 +57,9 @@
     "schema_recommendations_min": 2,
     "measurement_plan_min": 2,
     "content_gap_opportunities_min": 2
-  }
+  },
+  "v2_empirical_artifacts": [
+    "publish-meta.json",
+    "quality-report.json (geo_readiness_metrics + JSON-LD @graph)"
+  ]
 }

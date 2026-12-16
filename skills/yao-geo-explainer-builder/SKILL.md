@@ -20,7 +20,7 @@ X: https://x.com/yaojingang
 3. **写首屏直答与核心摘要**：先写 `80–120 字` 上下文无关核心摘要（首句 `40–60 字` 清晰定义主体/品类/差异点），使单段被 AI 截取时独立作答（对齐 `r = 0.432` 最强因子）。
 4. **先生成完整 `内容主体`（8 大证据块）**：按 `references/explainer-method.md` 依次组织——唯一对题 H1 → 首段直答 → `Key Facts` 关键数字卡（`+61.6%`，缺外部数据时采用零虚构数字二次提炼）→ 问句式 H2/H3 分段（每 `200–300 字` / 英文 `150–250 words`）→ 清晰定义与原理（`+57.3%`）→ 选择标准对比表（`+55.3%`）→ `<ol>` 编号 How-to 步骤（`+41.2%`）→ 误区与适用场景 → 具名专家/工程师引语（严格执行 L1/L2/L3 防幻觉安全阀）→ 精简 FAQ（占比 `<= 25%`，防范纯问答 `-5.7%`）→ 文末作者与实体事实卡。
 5. **后置 `补充说明` 与来源账本**：在 `内容主体` 之后依次承载内容设计与读者意图、证据/真实数据/事实核验、术语/步骤/选择框架、品牌植入与平台复用（含 RAG 六步检查与 `× 3` 采样计划）及参考来源。
-6. **品牌与合规控制**：按 `references/brand-insertion-policy.md` 植入品牌，敏感领域必须加边界提醒；无证据的效果/收益/安全承诺删除或中性降级，严禁模糊绝对词与“不是……而是……”等否定转向句式。
+6. **品牌与合规控制**：按 `references/brand-insertion-policy.md` 植入品牌，敏感领域必须加边界提醒；无证据的效果/收益/安全承诺删除或中性降级，严禁模糊绝对词与否定转向对比句式。
 7. **渲染四格式并跑确定性体检**：运行 `scripts/render_yao_geo_explainer_builder.py` 生成 Markdown、Kami 纸感 HTML 包（自动注入完整 Meta/OG/Canonical/面包屑/`Article+HowTo+FAQPage+Organization+Person` JSON-LD `@graph` 与外链 `rel="nofollow sponsored noopener"`）、Word、PDF、`publish-meta.json` 与 `quality-report.json`（含段落作答就绪率、H2 间隔、句长与数字密度实测）。
 
 ## 平台双模式适配

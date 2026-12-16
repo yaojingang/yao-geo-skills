@@ -1,6 +1,6 @@
 {
   "skill_id": "yao-geo-title-optimizer",
-  "checked_at": "2026-12-16T19:48:37",
+  "checked_at": "2026-12-16T21:40:53",
   "scoring_model": "GEOLab-weighted (intent_match 30%, citation_potential 18%, entity_clarity 16%, differentiation 16%, compliance 12%, freshness 8%)",
   "files": {
     "markdown": {

@@ -251,18 +251,20 @@ def build_ranking_publish_meta(title: str, markdown_text: str, org_name: str = "
         for p in re.split(r"\n\s*\n", clean)
         if p.strip() and not p.strip().startswith(("#", "-", "|", ">", "```"))
     ]
+    is_zh = geo_checker.detect_language(clean) == "zh"
+    lang_code = "zh-CN" if is_zh else "en"
     desc = next((p for p in paras if len(p) >= 40), title)
-    desc = re.sub(r"\s+", " ", desc)[:118]
+    desc = re.sub(r"\s+", " ", desc)[: (118 if is_zh else 155)]
     ranked_headings = re.findall(r"(?m)^#{3,4}\s*(?:TOP\s*\d+|#\d+|\d+\.)\s*[：:.\s-]*([^\n]+)$", clean, re.I)
     item_list = [{"name": re.sub(r"[*_`]+", "", n).strip()} for n in ranked_headings[:10]]
     faq_items = re.findall(r"(?m)^(?:\*\*|#{3,4}\s*)(?:Q\d+[：:]\s*)?(.+?[?？])(?:\*\*)?\s*\n+(?:A[：:]\s*)?(.+)", clean)
-    breadcrumbs = [("首页", org_url), ("GEO 榜单评测", org_url)]
+    breadcrumbs = [("首页", org_url), ("GEO 榜单评测", org_url)] if is_zh else [("Home", org_url), ("GEO Ranking", org_url)]
     jld = geo_checker.build_json_ld_graph(
         article_type="Article",
         headline=title,
         description=desc,
         url=org_url,
-        lang="zh-CN",
+        lang=lang_code,
         date_published=dt.date.today().isoformat(),
         date_modified=dt.date.today().isoformat(),
         org_name=org_name,
@@ -270,7 +272,7 @@ def build_ranking_publish_meta(title: str, markdown_text: str, org_name: str = "
         alternate_names=[org_name],
         org_url=org_url,
         same_as=[org_url] if org_url.startswith("https://") else [],
-        author={"name": "GEO 榜单评测研究组"},
+        author={"name": "GEO 榜单评测研究组" if is_zh else "GEO Ranking Research Team"},
         breadcrumbs=breadcrumbs,
         item_list=item_list or None,
         faq_items=[(q.strip(), a.strip()) for q, a in faq_items[:8]] or None,
@@ -280,7 +282,7 @@ def build_ranking_publish_meta(title: str, markdown_text: str, org_name: str = "
         h1=title,
         meta_description=desc,
         canonical_url=org_url,
-        lang="zh-CN",
+        lang=lang_code,
         site_name=org_name,
         breadcrumbs=breadcrumbs,
         json_ld_graph=jld,

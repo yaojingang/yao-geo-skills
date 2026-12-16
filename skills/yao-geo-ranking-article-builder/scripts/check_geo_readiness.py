@@ -48,7 +48,9 @@ GENERIC_ANCHORS = {
     "learn more", "click here", "read more", "view more", "more", "here", "link",
 }
 
-ZH_DEF_RE = re.compile(r"(是指|定义为|是一种|是一款|是一套|属于|核心在于|主要用于|专为.{1,20}设计)")
+ZH_DEF_RE = re.compile(
+    r"(是指|定义为|是一种|是一款|是一套|属于|核心在于|主要用于|核心定位|更适合|适用于|专为.{1,20}设计|是[^，。！？\n]{1,24}(?:平台|系统|工具|方案|产品|软件|服务|框架|设备|指南|模式))"
+)
 EN_DEF_RE = re.compile(r"\b(is an?|are an?|refers to|defined as|designed for|consolidates|provides|offers a)\b", re.I)
 
 UNIT_NUM_RE = re.compile(
@@ -271,12 +273,20 @@ def _norm_ws(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
 
 
-def _detect_lang(text: str, explicit: str = "auto") -> str:
+def detect_language(text: str, explicit: str = "auto") -> str:
     if explicit in ("zh", "en"):
         return explicit
     cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
     latin_words = len(re.findall(r"[A-Za-z]{2,}", text))
-    return "zh" if cjk >= max(30, latin_words * 0.6) else "en"
+    if cjk == 0:
+        return "en"
+    if latin_words == 0:
+        return "zh"
+    return "zh" if cjk >= max(6, latin_words * 0.6) else "en"
+
+
+def _detect_lang(text: str, explicit: str = "auto") -> str:
+    return detect_language(text, explicit)
 
 
 def _zh_equiv_len(text: str) -> float:
@@ -303,7 +313,10 @@ def _split_sentences(text: str, lang: str) -> list[str]:
 
 def _extract_markdown_body_main(md_text: str) -> str:
     """If an article follows the two-part contract (内容主体 + 补充说明), focus primary body checks on 内容主体."""
-    m = re.search(r"(?m)^#{1,2}\s*(?:补充说明|补充说明与参考来源|附录|改造执行说明|GEO优化度评分|需要用户补充)", md_text)
+    m = re.search(
+        r"(?m)^#{1,2}\s*(?:\d+[.、]\s*)?(?:补充说明|补充说明与参考来源|补充说明与研究依据|附录|改造执行说明|GEO\s*优化度评分|需要用户补充)",
+        md_text,
+    )
     if m and m.start() > 300:
         return md_text[: m.start()].strip()
     return md_text
@@ -435,12 +448,18 @@ def _parse_markdown(md_text: str) -> dict[str, Any]:
 
     flush_para()
 
-    # Extract optional metadata lines if present in Markdown
+    # Extract optional metadata lines if present in Markdown (with or without leading bullet marker)
     meta: dict[str, str] = {}
-    m_desc = re.search(r"(?im)^(?:\*\*)?(?:meta\s*description|seo\s*description|页面描述)(?:\*\*)?[：:]\s*(.+)$", clean)
+    m_desc = re.search(
+        r"(?im)^(?:[-*+]\s+)?(?:\*\*)?(?:meta\s*description|seo\s*description|页面描述)(?:\*\*)?[：:]\s*(.+)$",
+        clean,
+    )
     if m_desc:
         meta["description"] = _norm_ws(m_desc.group(1))
-    m_title = re.search(r"(?im)^(?:\*\*)?(?:seo\s*title|页面标题)(?:\*\*)?[：:]\s*(.+)$", clean)
+    m_title = re.search(
+        r"(?im)^(?:[-*+]\s+)?(?:\*\*)?(?:seo\s*title|页面标题)(?:\*\*)?[：:]\s*(.+)$",
+        clean,
+    )
     title = _norm_ws(m_title.group(1)) if m_title else (headings[0][1] if headings else "")
 
     plain_all = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", prose_md)
@@ -646,7 +665,8 @@ def analyze_content(
             heading_continuous = False
             break
 
-    h2_interval = round(body_units / max(1, len(h2s)), 1) if h2s else float(body_units)
+    section_headings = h2s if (len(h2s) >= 3 or not h3s) else (h2s + h3s)
+    h2_interval = round(body_units / max(1, len(section_headings)), 1) if section_headings else float(body_units)
 
     # Paragraph classification & answer-readiness rate
     p_lengths: list[int] = []
@@ -807,9 +827,9 @@ def analyze_content(
         s_understand -= 8
         add_issue("warning", "understandability", "Heading hierarchy skips levels", "Use continuous H1 -> H2 -> H3 nesting.")
     h2_limit = 350 if detected_lang == "zh" else 280
-    if body_units >= 600 and (len(h2s) < 2 or h2_interval > h2_limit):
+    if body_units >= 600 and (len(section_headings) < 2 or h2_interval > h2_limit):
         s_understand -= 14
-        add_issue("warning", "understandability", f"Insufficient H2 segmentation ({len(h2s)} H2s, avg interval {h2_interval})", "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words).")
+        add_issue("warning", "understandability", f"Insufficient H2/H3 segmentation ({len(section_headings)} section headings, avg interval {h2_interval})", "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words).")
     if json_ld_info["valid_count"] == 0:
         s_understand -= 18
         add_issue("critical" if fmt == "html" else "info", "understandability", "No valid JSON-LD structured data found", "Output JSON-LD @graph with Organization, Article/Product, BreadcrumbList, and FAQPage.")

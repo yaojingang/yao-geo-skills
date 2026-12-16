@@ -12,5 +12,10 @@
     "The score report covers weighted GEO dimensions plus risk control.",
     "Change notes explain structural, evidence, expression, and semantic edits.",
     "The output does not promise rankings or invent citations."
+  ],
+  "v2_empirical_artifacts": [
+    "recommended-title-and-meta-kit",
+    "lightweight-json-ld-snippet",
+    "quality-report.json (check_article_friendly.py)"
   ]
 }
