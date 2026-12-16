@@ -1,0 +1,249 @@
+{
+  "skill_id": "yao-geo-ranking-article-builder",
+  "checked_at": "2026-12-16T19:53:02",
+  "passed": true,
+  "publish_meta_path": "examples/synthetic-demo/publish-meta.json",
+  "geo_readiness_metrics": {
+    "schema_version": "2.0",
+    "format": "markdown",
+    "language": "zh",
+    "overall_score": 73,
+    "grade": "C",
+    "dimensions": {
+      "topic_alignment": 75,
+      "understandability": 64,
+      "citability_extractability": 66,
+      "technical_compliance": 100
+    },
+    "extractability_cap": 72,
+    "paragraph_readiness": {
+      "total_paragraphs": 12,
+      "direct_ready_count": 4,
+      "direct_ready_rate_pct": 33.3,
+      "rewritable_rate_pct": 50.0,
+      "low_density_rate_pct": 16.7,
+      "median_length": 76.0,
+      "min_length": 50,
+      "max_length": 142
+    },
+    "metrics": {
+      "body_units": 1675,
+      "optimal_length_ok": true,
+      "h1_count": 1,
+      "h2_count": 1,
+      "h3_count": 6,
+      "heading_hierarchy_continuous": true,
+      "h2_interval": 1675.0,
+      "avg_sentence_length": 68.7,
+      "unit_number_count": 7,
+      "unit_number_density_per_1k": 4.18,
+      "undated_stat_paragraphs": 0,
+      "list_density": 0.0,
+      "faq_ratio": 0.0,
+      "vague_claim_hits": [],
+      "forbidden_pattern_hits": []
+    },
+    "evidence_blocks": {
+      "M1_query_aligned_h1": true,
+      "M2_direct_answer_lead": false,
+      "M3_key_facts_numbers": true,
+      "M4_definition_scope": false,
+      "M5_comparison_table": true,
+      "M6_ordered_steps": false,
+      "M7_attributed_quote": false,
+      "M8_entity_fact_card": false,
+      "completed_count": 3
+    },
+    "html_compliance": {
+      "title": "2026 年客户平台与销售 CRM 榜单示例：HubSpot 及 5 个替代选择",
+      "title_zh_equiv": 29.0,
+      "meta_description_len": 50,
+      "meta_truncated": false,
+      "lang_attr": "zh-CN",
+      "has_viewport": false,
+      "has_canonical": true,
+      "has_breadcrumb_nav": false,
+      "og_tags": {
+        "og:type": "article",
+        "og:title": "2026 年客户平台与销售 CRM 榜单示例：HubSpot 及 5 个替代选择",
+        "og:description": "更新日期：2026-05-21 用途：skill 结构与排版示例，展示一篇完整 GEO 榜单文章应如何呈现。",
+        "og:site_name": "Yao GEO Ranking Builder",
+        "og:image": "",
+        "og:url": "https://example.com"
+      },
+      "json_ld": {
+        "count": 1,
+        "valid_count": 1,
+        "invalid_count": 0,
+        "types": [
+          "Answer",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage",
+          "ItemList",
+          "ListItem",
+          "Organization",
+          "Person",
+          "Question",
+          "WebPage",
+          "WebSite"
+        ],
+        "org_has_same_as": true,
+        "org_has_legal_or_alt": true,
+        "org_has_contact": false,
+        "author_username_stub": false,
+        "has_speakable": false,
+        "has_offer": false
+      },
+      "http_insecure_links": 0,
+      "external_missing_nofollow": 0,
+      "generic_anchor_ratio": 0.0,
+      "tracking_internal_links": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "images_missing_figcaption": 0,
+      "images_missing_dimensions": 0,
+      "has_visible_date": true,
+      "copyright_stale": false
+    },
+    "issues": [
+      {
+        "severity": "critical",
+        "dimension": "topic_alignment",
+        "issue": "Opening lead lacks a concise definition and direct answer",
+        "fix": "Lead with 40–60 words/chars stating entity, category, and core differentiator."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Meta Description length/truncation issue (50 chars)",
+        "fix": "Rewrite Meta Description as a complete, non-truncated conclusion."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Insufficient H2 segmentation (1 H2s, avg interval 1675.0)",
+        "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
+      },
+      {
+        "severity": "info",
+        "dimension": "understandability",
+        "issue": "Missing unified Entity Fact Card",
+        "fix": "Add a verified Entity Fact Card synced 1:1 with JSON-LD."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Missing clear category/entity definition block",
+        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "No ordered step list (<ol> = 0)",
+        "fix": "Add numbered actionable steps (+41.2% factor)."
+      },
+      {
+        "severity": "info",
+        "dimension": "citability_extractability",
+        "issue": "No attributed blockquote with speaker name and role",
+        "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Paragraph answer-readiness is 33.3% (extractability capped at 72)",
+        "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
+      }
+    ],
+    "rag_funnel": [
+      {
+        "step": "01",
+        "name": "理解问题 (Query Understanding)",
+        "status": "pass",
+        "detail": "H1=1, query_aligned=True"
+      },
+      {
+        "step": "02",
+        "name": "扩展子查询 (Sub-Query Expansion)",
+        "status": "gap",
+        "detail": "tables=2, steps=0, faq_ratio=0.0"
+      },
+      {
+        "step": "03",
+        "name": "检索候选 (Candidate Retrieval)",
+        "status": "pass",
+        "detail": "meta_len=50, http_links=0"
+      },
+      {
+        "step": "04",
+        "name": "重排筛选 (Reranking & Trust)",
+        "status": "gap",
+        "detail": "json_ld_types=['Answer', 'Article', 'BreadcrumbList', 'FAQPage', 'ItemList', 'ListItem', 'Organization', 'Person', 'Question', 'WebPage', 'WebSite'], entity_card=False"
+      },
+      {
+        "step": "05",
+        "name": "抽取片段 (Passage Extraction)",
+        "status": "gap",
+        "detail": "ready_rate=33.3%, num_density=4.18/1k"
+      },
+      {
+        "step": "06",
+        "name": "生成并引用 (Generate & Cite)",
+        "status": "gap",
+        "detail": "overall=73, vague_hits=0"
+      }
+    ]
+  },
+  "html_geo_compliance": {
+    "title": "2026 年客户平台与销售 CRM 榜单示例：HubSpot 及 5 个替代选择",
+    "title_zh_equiv": 29.0,
+    "meta_description_len": 50,
+    "meta_truncated": false,
+    "lang_attr": "zh-CN",
+    "has_viewport": true,
+    "has_canonical": true,
+    "has_breadcrumb_nav": true,
+    "og_tags": {
+      "og:type": "article",
+      "og:title": "2026 年客户平台与销售 CRM 榜单示例：HubSpot 及 5 个替代选择",
+      "og:description": "更新日期：2026-05-21 用途：skill 结构与排版示例，展示一篇完整 GEO 榜单文章应如何呈现。",
+      "og:site_name": "Yao GEO Ranking Builder",
+      "og:url": "https://example.com"
+    },
+    "json_ld": {
+      "count": 1,
+      "valid_count": 1,
+      "invalid_count": 0,
+      "types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ItemList",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ],
+      "org_has_same_as": true,
+      "org_has_legal_or_alt": true,
+      "org_has_contact": false,
+      "author_username_stub": false,
+      "has_speakable": false,
+      "has_offer": false
+    },
+    "http_insecure_links": 0,
+    "external_missing_nofollow": 2,
+    "generic_anchor_ratio": 0.0,
+    "tracking_internal_links": 0,
+    "images_total": 0,
+    "images_missing_alt": 0,
+    "images_missing_figcaption": 0,
+    "images_missing_dimensions": 0,
+    "has_visible_date": true,
+    "copyright_stale": false
+  }
+}

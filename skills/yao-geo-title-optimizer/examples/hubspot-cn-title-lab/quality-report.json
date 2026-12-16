@@ -1,26 +1,27 @@
 {
   "skill_id": "yao-geo-title-optimizer",
-  "checked_at": "2026-05-21T08:53:15",
+  "checked_at": "2026-12-16T19:48:37",
+  "scoring_model": "GEOLab-weighted (intent_match 30%, citation_potential 18%, entity_clarity 16%, differentiation 16%, compliance 12%, freshness 8%)",
   "files": {
     "markdown": {
-      "path": "skills/yao-geo-title-optimizer/examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.md",
+      "path": "examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.md",
       "exists": true,
       "size": 21018
     },
     "html": {
-      "path": "skills/yao-geo-title-optimizer/examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.html",
+      "path": "examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.html",
       "exists": true,
-      "size": 32293
+      "size": 33312
     },
     "docx": {
-      "path": "skills/yao-geo-title-optimizer/examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.docx",
+      "path": "examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.docx",
       "exists": true,
-      "size": 15970
+      "size": 15969
     },
     "pdf": {
-      "path": "skills/yao-geo-title-optimizer/examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.pdf",
+      "path": "examples/hubspot-cn-title-lab/hubspot-cn-geo-title-lab.pdf",
       "exists": true,
-      "size": 316727
+      "size": 320476
     }
   },
   "report_depth_checks": {
@@ -38,6 +39,89 @@
     "structure_map_count": 6,
     "evidence_source_count": 4
   },
+  "title_diagnostics": [
+    {
+      "id": "H01",
+      "zh_equiv_len": 31.5,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H02",
+      "zh_equiv_len": 30.5,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H03",
+      "zh_equiv_len": 27.0,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H04",
+      "zh_equiv_len": 18.5,
+      "length_in_target_20_32": false,
+      "weighted_score": 92,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H05",
+      "zh_equiv_len": 24.0,
+      "length_in_target_20_32": true,
+      "weighted_score": 95,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H06",
+      "zh_equiv_len": 24.0,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H07",
+      "zh_equiv_len": 30.5,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H08",
+      "zh_equiv_len": 29.0,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H09",
+      "zh_equiv_len": 29.0,
+      "length_in_target_20_32": true,
+      "weighted_score": 98,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    },
+    {
+      "id": "H10",
+      "zh_equiv_len": 31.0,
+      "length_in_target_20_32": true,
+      "weighted_score": 95,
+      "pr_release_style_risk": false,
+      "meta_truncated": false
+    }
+  ],
+  "cannibalization_pairs": [],
   "docx_layout_checks": {
     "valid": true,
     "usable_width": 9638,
@@ -209,5 +293,6 @@
     "issues": []
   },
   "issues": [],
-  "passed": true
+  "passed": true,
+  "title_packages_path": "examples/hubspot-cn-title-lab/title-packages.json"
 }

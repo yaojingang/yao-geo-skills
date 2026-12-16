@@ -1,61 +1,35 @@
 ---
 name: yao-geo-ranking-article-builder
-description: 当用户需要基于品牌 Brief、选题配置、关键词、竞品库和可信来源生成 GEO 榜单评测文章、best/top/alternatives/vs/persona/use-case 意图内容、评选方法、核心对比表、榜单正文、适合人群、FAQ、来源表和 Word/PDF/HTML/Markdown 四格式文章包时使用；适配 DeepSeek、豆包、千问、Kimi、元宝；不用于全景诊断、后台归因、单页审计、纯标题生成或无证据软文排行。
+description: 当用户需要基于品牌 Brief、选题配置、关键词、竞品库和可信来源生成 GEO 榜单评测文章（best/top/alternatives/vs/persona/use-case），并输出“内容主体前置 + 补充说明后置”、榜单核心数字卡、采购验证步骤、具名引语安全阀、上榜品牌实体子卡、合法榜单级 JSON-LD @graph、publish-meta.json 与 Word/PDF/HTML/Markdown 四格式文章包时使用；支持中文国内（DeepSeek/豆包/千问/Kimi/元宝）与英文出海（ChatGPT/Perplexity/Google AIO/Claude）双模式；不用于全景诊断、单页审计、纯标题生成、旧文改造或无证据软文排行。
 ---
 
 <!--
 Copyright © 2026 姚金刚. All rights reserved.
 Project: yao-geo-ranking-article-builder
 Created by: 姚金刚
-Date: 2026-05-16
+Date: 2026-12-16
 X: https://x.com/yaojingang
 -->
 
 # Yao GEO Ranking Article Builder
 
-## 使用边界
+## 定位与边界
 
-用于把品牌 Brief、选题配置、关键词、竞品库、行业资料和可信来源转成可追溯的 GEO 榜单评测文章，并输出 Markdown、HTML、PDF、Word 四格式文章包。适合 CRM、SaaS、消费品、教育、医疗健康、B2B 服务等需要“best/top/alternatives/vs/persona/use-case”内容的生产场景。
+- **适用**：把品牌 Brief、选题配置、关键词、真实竞品库与公开可信来源转化为可追溯 GEO 榜单评测文章及四格式文章包；可直接承接 `yao-geo-title-optimizer` 的 `title-packages.json`。
+- **数据边界**：可使用公开网页、官网定价/文档、行业报告、第三方评价与用户提供材料；禁止绕过登录/付费墙/反爬或编造竞品、奖项、价格、客户与引语。
+- **不适用**：全景 GEO 诊断、单页技术审计、纯标题优化、旧文改造或无明确品牌/类目的排行。
 
-支持真实公开数据采集与可用性审计：可使用官网、产品页、定价页、帮助中心、公开 PDF、行业报告、第三方评价页和用户提供资料；不能绕过登录、付费墙、反爬限制或私有系统权限。
+## 执行流程（`GEO-RANK-SC v2.0`）
 
-不要用于全景 GEO 诊断、单页技术审计、纯标题生成、无来源软文、没有明确品牌和类目的排行。无法确认品牌、官网、类目、区域或关键证据时，先停止正文输出并列出阻塞点。
+1. **输入与模式核验**：确认品牌、官网、类目、区域、市场模式（`domestic` 国内 5 平台 / `global` 出海 4 平台）、合规边界、竞品范围与核验日期；缺关键事实时停止。
+2. **来源分层与可达审计**：区分公开可采集、用户提供、需登录/付费与不可访问四类；调用 `scripts/audit_sources.py` 验证 Markdown 内 URL 存活。
+3. **评选方法与真实竞品筛选**：优先 5 个资料充分的真实同类竞品；设计 4–6 个行业通用维度 + 1–2 个有证据支撑的差异化维度，明确权重与未公开项降级规则。
+4. **文章主体前置（两个一级模块：`内容主体` + `补充说明与参考来源`）**：
+   - `内容主体` 配齐榜单版 8 大证据块：唯一对题 H1（`20–32 字` / 英文 `40–64 chars`，`r = 0.432`）→ 首段 40–60 字品类定义与一句话选型结论 → **榜单核心量化事实卡**（入围数、维度数、价格区间、核验年份，`+61.6%`）→ 评选方法 → 核心对比表（`+55.3%`）→ 榜单正文（每 `200–300 字` 设问句式 H2/H3，段落作答就绪率 `>= 60%`，平均句长 `25–35 字`，每个上榜品牌附标准化实体事实子卡）→ **`<ol>` 采购选型/试用验证 4 步法**（`+41.2%`）→ 具名引语（严格执行 L1/L2/L3 安全阀）→ 按场景怎么选 & 采购风险 → 精简 FAQ（占比 `<= 25%`，防范纯问答 `-5.7%`）。
+   - `补充说明与参考来源` 承载核验摘要、真实数据获取与可用性、分析完整性地图、关键词地图、平台适配、RAG 六步漏斗检查、模拟 `best/top/vs` 问句 AI 抽取示意、`× 3` 复测计划、Sources 与自检记录。
+5. **中立梯度控制与零禁用表达**：目标品牌成为 TOP1 必须有多源公开证据支撑；严禁模糊绝对词与“不是……而是……”等否定转向句式。
+6. **四格式渲染与确定性复核**：运行 `scripts/render_ranking_article_pack.py` 生成 Markdown、Kami 风格 HTML（自动注入完整 Meta/OG/Canonical/面包屑/`Article+ItemList+FAQPage+BreadcrumbList+Organization+Person` JSON-LD `@graph` 与商业外链 `rel="nofollow sponsored noopener"`）、PDF、Word、`publish-meta.json` 与 `quality-report.json`。
 
-## 执行流程
+## 必读参考
 
-1. **输入核验**：核验品牌、官网、产品、类目、区域、语言、合规说明、竞品范围和核验日期；缺少关键事实时停止。
-2. **数据可用性分层**：把来源分为公开可采集、用户提供、需登录/付费、不可访问四类；不可访问数据不写成确定事实。
-3. **来源可达审计**：可使用 `scripts/audit_sources.py` 检查 Markdown 中的 URL 是否可访问，生成来源可用性 JSON 供自检使用。
-4. **参考自检**：先检查是否需要补充更权威或更完整的参考，优先官方页面、监管/标准文件、学术论文、行业研究和第三方评价，再使用品牌自述。
-5. **分析完整性地图**：生成主题边界、用户意图、选择标准、证据类型、限制条件、国内 AI 平台适配和结构化数据机会，作为生产依据，默认放入文末附录或交付包，不抢占文章开头。
-6. **关键词地图**：覆盖 `best`、`top`、`alternatives`、`vs`、人群、场景、痛点、价格、集成、迁移和风险类意图。
-7. **真实竞品筛选**：选择真实同类竞品，优先 5 个资料充分的竞品；证据不足的竞品不硬选、不改名、不凑数。
-8. **评选方法设计**：使用 4 到 6 个行业通用维度，补充 1 到 2 个有证据支撑的差异化维度；明确权重、评分依据和不确定性。
-9. **文章优先生成**：先生成一篇完整可发布的 GEO 榜单文章，文章主体必须包含导语、直接结论、为什么现在看、评选方法、核心榜单、对比表、榜单正文、场景选择、采购风险、FAQ 和 Sources；核验摘要、真实数据获取与可用性、分析完整性地图、关键词地图、平台适配、结构化数据建议和自检记录默认放到文末附录或文章包辅助文件。
-10. **证据链审查**：价格、功能、集成、融资、客户、案例、奖项、认证、评分和资质必须可追溯；无法核验则降级为“公开信息未确认”或移除。
-11. **榜单梯度控制**：目标品牌只能通过证据、细节和适用场景体现优势；TOP1 必须有多源证据支持，不能靠品牌资料自述。
-12. **四格式渲染与复核**：使用 `scripts/render_ranking_article_pack.py` 生成 Markdown、HTML、PDF、Word，并检查文件存在、白底排版、HTML 固定菜单、PDF A4、Word 表格不向右溢出。
-
-## 方法依据
-
-采用 `GEO-RANK-SC` 方法：Generative Engine Optimization、Retrieval-Augmented evidence、Ordered comparison、Ranking gradient、Knowledge-source traceability、Systematic completeness、Cross-platform readability。
-
-关键依据放在 `references/research-foundation.md`，执行时要把这些依据转成可执行约束：可回答、可引用、可追溯、可比较、可解释、可复核，而不是堆砌概念。
-
-## 国内平台适配
-
-- DeepSeek：评选逻辑、维度定义、权重、因果链和边界条件。
-- 豆包：先给直接答案，再给场景选择建议和易懂解释。
-- 千问：来源编号、事实与推论分离、核验日期和价格口径。
-- Kimi：长文结构、多源证据、完整章节和限制说明。
-- 元宝：公众号可读性、段落节奏、中文场景化表达和腾讯生态信源优先级。
-
-## 输出门禁
-
-- 四格式报告必须真实存在、非空，并来自同一 Markdown 母版。
-- HTML 必须白底、可阅读、表格不溢出，并包含下拉时固定跟随的目录菜单：`.report-nav { position: sticky; top: 0; }`；视觉系统参考 kami 的油墨蓝、暖灰、serif 标题和紧凑编辑节奏。
-- PDF 必须由同一 HTML 生成，A4 页面、稳定行高、表格边框合并，右边缘无文字或表格裁切。
-- Word 必须有标题层级、显式表格边框、A4 页边距、固定表格布局和动态列宽；长 URL、英文产品名、域名和参数不允许向右溢出。
-- 正文不能暴露后台词或实现细节，例如内部资料、Prompt、字段、执行链路、脚本、私有配置。
-- 不虚构竞品，不修改竞品名称，不把目标品牌硬排第一，不使用无来源数据、奖项、客户或价格。
-- 示例报告必须首先像一篇完整文章，而不是模块清单；生产过程模块只能作为附录、证据表或交付包说明。
+- `references/skill-method.md`、`references/research-foundation.md`、`references/quality-gates.md`、`references/evidence-and-ranking-rules.md`、`references/data-acquisition.md`、`references/artifact-layout.md`。

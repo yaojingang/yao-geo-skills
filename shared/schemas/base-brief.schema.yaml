@@ -15,20 +15,82 @@ properties:
   brand_name:
     type: string
     minLength: 1
+  legal_name:
+    type: string
+    description: Official legal entity name for Organization.legalName and Entity Fact Card.
+  alternate_names:
+    type: array
+    items:
+      type: string
+    description: Common brand aliases or abbreviations for entity disambiguation.
   brand_site:
     type: string
     minLength: 1
+  canonical_base_url:
+    type: string
+    description: Base HTTPS URL used to build self-referencing canonical links and JSON-LD @id values.
+  brand_logo:
+    type: string
+    description: Official brand logo HTTPS URL for Organization.logo.
+  same_as:
+    type: array
+    items:
+      type: string
+    description: Authoritative profile URLs (Wikipedia/Baike, LinkedIn, GitHub, official accounts) for Organization.sameAs.
+  contact_point:
+    type: object
+    properties:
+      name:
+        type: string
+      role:
+        type: string
+      location:
+        type: string
+      email:
+        type: string
+      phone:
+        type: string
+      url:
+        type: string
+    additionalProperties: false
+  author_entity:
+    type: object
+    properties:
+      name:
+        type: string
+      job_title:
+        type: string
+      organization:
+        type: string
+      url:
+        type: string
+    additionalProperties: false
   brand_summary:
     type: string
+  pricing_summary:
+    type: string
+    description: Verified public pricing or free-tier summary for Key Facts and Offer schema.
   category:
     type: string
     minLength: 1
   region:
     type: string
     minLength: 1
+  target_market:
+    type: string
+    enum:
+      - domestic
+      - global
+      - bilingual
+    default: domestic
   language:
     type: string
     minLength: 1
+  target_platforms:
+    type: array
+    items:
+      type: string
+    description: Target AI platforms (domestic: DeepSeek/豆包/千问/Kimi/元宝; global: ChatGPT/Perplexity/Google AIO/Claude).
   target_audience:
     type: string
   primary_goal:
@@ -63,6 +125,28 @@ properties:
     type: array
     items:
       type: string
+  attributed_quotes:
+    type: array
+    description: Verified L1/L2 speaker quotes to prevent quote fabrication.
+    items:
+      type: object
+      properties:
+        speaker:
+          type: string
+        role:
+          type: string
+        organization:
+          type: string
+        location:
+          type: string
+        quote:
+          type: string
+        verification_tier:
+          type: string
+          enum:
+            - L1_verified
+            - L2_draft_pending_confirm
+      additionalProperties: false
   deliverable_config:
     type: object
     properties:
@@ -73,6 +157,9 @@ properties:
         minimum: 0
         default: 0
       include_html_index:
+        type: boolean
+        default: true
+      include_publish_meta:
         type: boolean
         default: true
     additionalProperties: false

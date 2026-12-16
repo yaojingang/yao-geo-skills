@@ -1,53 +1,53 @@
 {
   "skill_id": "yao-geo-explainer-builder",
-  "reviewed_at": "2026-05-21T09:11:53",
+  "reviewed_at": "2026-12-16T19:50:47",
   "passed": true,
   "auto_fixes": [],
   "checks": [
     {
       "name": "manifest_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/manifest.json"
+      "path": "examples/acme-sleep-demo/rendered/manifest.json"
     },
     {
       "name": "input_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/input-brief.json"
+      "path": "examples/acme-sleep-demo/rendered/input-brief.json"
     },
     {
       "name": "summary_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/research-summary.md"
+      "path": "examples/acme-sleep-demo/rendered/research-summary.md"
     },
     {
       "name": "sources_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/sources.json"
+      "path": "examples/acme-sleep-demo/rendered/sources.json"
     },
     {
       "name": "markdown_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.md"
+      "path": "examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.md"
     },
     {
       "name": "html_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/deliverables/html-package/index.html"
+      "path": "examples/acme-sleep-demo/rendered/deliverables/html-package/index.html"
     },
     {
       "name": "docx_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.docx"
+      "path": "examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.docx"
     },
     {
       "name": "pdf_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.pdf"
+      "path": "examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.pdf"
     },
     {
       "name": "index_exists",
       "passed": true,
-      "path": "skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/index.html"
+      "path": "examples/acme-sleep-demo/rendered/index.html"
     },
     {
       "name": "html_kami_parchment_background",
@@ -160,7 +160,7 @@
     {
       "name": "pdf_page_count",
       "passed": true,
-      "pages": 17
+      "pages": 15
     },
     {
       "name": "core_answer_80_to_120_chars",
@@ -300,7 +300,7 @@
       "minimum": 1400
     },
     {
-      "name": "article_body_before_analysis_modules",
+      "name": "content_body_before_supplements",
       "passed": true
     },
     {
@@ -364,8 +364,276 @@
       "name": "risky_claims_neutralized",
       "passed": true,
       "risky_terms": []
+    },
+    {
+      "name": "html_json_ld_valid",
+      "passed": true,
+      "types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "HowToStep",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    {
+      "name": "html_meta_description_present",
+      "passed": true,
+      "length": 84
+    },
+    {
+      "name": "no_forbidden_negation_pivot",
+      "passed": true,
+      "hits": []
     }
   ],
+  "geo_readiness_metrics": {
+    "schema_version": "2.0",
+    "format": "markdown",
+    "language": "zh",
+    "overall_score": 74,
+    "grade": "C",
+    "dimensions": {
+      "topic_alignment": 75,
+      "understandability": 76,
+      "citability_extractability": 62,
+      "technical_compliance": 100
+    },
+    "extractability_cap": 72,
+    "paragraph_readiness": {
+      "total_paragraphs": 19,
+      "direct_ready_count": 7,
+      "direct_ready_rate_pct": 36.8,
+      "rewritable_rate_pct": 63.2,
+      "low_density_rate_pct": 0.0,
+      "median_length": 110,
+      "min_length": 84,
+      "max_length": 157
+    },
+    "metrics": {
+      "body_units": 2745,
+      "optimal_length_ok": true,
+      "h1_count": 1,
+      "h2_count": 2,
+      "h3_count": 9,
+      "heading_hierarchy_continuous": true,
+      "h2_interval": 1372.5,
+      "avg_sentence_length": 40.6,
+      "unit_number_count": 1,
+      "unit_number_density_per_1k": 0.36,
+      "undated_stat_paragraphs": 0,
+      "list_density": 0.1,
+      "faq_ratio": 0.0,
+      "vague_claim_hits": [],
+      "forbidden_pattern_hits": []
+    },
+    "evidence_blocks": {
+      "M1_query_aligned_h1": true,
+      "M2_direct_answer_lead": false,
+      "M3_key_facts_numbers": false,
+      "M4_definition_scope": false,
+      "M5_comparison_table": true,
+      "M6_ordered_steps": true,
+      "M7_attributed_quote": false,
+      "M8_entity_fact_card": false,
+      "completed_count": 3
+    },
+    "html_compliance": {
+      "title": "如何选择适合自己的睡眠监测设备：GEO 科普与 How-to 指南",
+      "title_zh_equiv": 26.5,
+      "meta_description_len": 84,
+      "meta_truncated": false,
+      "lang_attr": "zh-CN",
+      "has_viewport": false,
+      "has_canonical": true,
+      "has_breadcrumb_nav": false,
+      "og_tags": {
+        "og:type": "article",
+        "og:title": "如何选择适合自己的睡眠监测设备：GEO 科普与 How-to 指南",
+        "og:description": "选择睡眠监测设备时，先确认自己要解决记录习惯、发现异常还是改善作息，再比较佩戴舒适度、指标解释、数据连续性、隐私设置和异常提醒；设备只能辅助观察趋势，不能替代医生诊断。",
+        "og:site_name": "星澜睡眠",
+        "og:image": "",
+        "og:url": "https://example.com"
+      },
+      "json_ld": {
+        "count": 1,
+        "valid_count": 1,
+        "invalid_count": 0,
+        "types": [
+          "Answer",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage",
+          "HowTo",
+          "HowToStep",
+          "ListItem",
+          "Organization",
+          "Person",
+          "Question",
+          "WebPage",
+          "WebSite"
+        ],
+        "org_has_same_as": true,
+        "org_has_legal_or_alt": true,
+        "org_has_contact": false,
+        "author_username_stub": false,
+        "has_speakable": false,
+        "has_offer": false
+      },
+      "http_insecure_links": 0,
+      "external_missing_nofollow": 0,
+      "generic_anchor_ratio": 0.0,
+      "tracking_internal_links": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "images_missing_figcaption": 0,
+      "images_missing_dimensions": 0,
+      "has_visible_date": true,
+      "copyright_stale": false
+    },
+    "issues": [
+      {
+        "severity": "critical",
+        "dimension": "topic_alignment",
+        "issue": "Opening lead lacks a concise definition and direct answer",
+        "fix": "Lead with 40–60 words/chars stating entity, category, and core differentiator."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Insufficient H2 segmentation (2 H2s, avg interval 1372.5)",
+        "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
+      },
+      {
+        "severity": "info",
+        "dimension": "understandability",
+        "issue": "Missing unified Entity Fact Card",
+        "fix": "Add a verified Entity Fact Card synced 1:1 with JSON-LD."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Low unit-bearing number density (0.36/1k)",
+        "fix": "Extract verifiable cost, capability count, scenario count, or dated stats (+61.6% factor)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Missing clear category/entity definition block",
+        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
+      },
+      {
+        "severity": "info",
+        "dimension": "citability_extractability",
+        "issue": "No attributed blockquote with speaker name and role",
+        "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Paragraph answer-readiness is 36.8% (extractability capped at 72)",
+        "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
+      }
+    ],
+    "rag_funnel": [
+      {
+        "step": "01",
+        "name": "理解问题 (Query Understanding)",
+        "status": "pass",
+        "detail": "H1=1, query_aligned=True"
+      },
+      {
+        "step": "02",
+        "name": "扩展子查询 (Sub-Query Expansion)",
+        "status": "pass",
+        "detail": "tables=1, steps=1, faq_ratio=0.0"
+      },
+      {
+        "step": "03",
+        "name": "检索候选 (Candidate Retrieval)",
+        "status": "pass",
+        "detail": "meta_len=84, http_links=0"
+      },
+      {
+        "step": "04",
+        "name": "重排筛选 (Reranking & Trust)",
+        "status": "gap",
+        "detail": "json_ld_types=['Answer', 'Article', 'BreadcrumbList', 'FAQPage', 'HowTo', 'HowToStep', 'ListItem', 'Organization', 'Person', 'Question', 'WebPage', 'WebSite'], entity_card=False"
+      },
+      {
+        "step": "05",
+        "name": "抽取片段 (Passage Extraction)",
+        "status": "gap",
+        "detail": "ready_rate=36.8%, num_density=0.36/1k"
+      },
+      {
+        "step": "06",
+        "name": "生成并引用 (Generate & Cite)",
+        "status": "gap",
+        "detail": "overall=74, vague_hits=0"
+      }
+    ]
+  },
+  "html_geo_compliance": {
+    "title": "如何选择适合自己的睡眠监测设备：GEO 科普与 How-to 指南",
+    "title_zh_equiv": 26.5,
+    "meta_description_len": 84,
+    "meta_truncated": false,
+    "lang_attr": "zh-CN",
+    "has_viewport": true,
+    "has_canonical": true,
+    "has_breadcrumb_nav": true,
+    "og_tags": {
+      "og:type": "article",
+      "og:title": "如何选择适合自己的睡眠监测设备：GEO 科普与 How-to 指南",
+      "og:description": "选择睡眠监测设备时，先确认自己要解决记录习惯、发现异常还是改善作息，再比较佩戴舒适度、指标解释、数据连续性、隐私设置和异常提醒；设备只能辅助观察趋势，不能替代医生诊断。",
+      "og:site_name": "星澜睡眠",
+      "og:url": "https://example.com"
+    },
+    "json_ld": {
+      "count": 1,
+      "valid_count": 1,
+      "invalid_count": 0,
+      "types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "HowTo",
+        "HowToStep",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ],
+      "org_has_same_as": true,
+      "org_has_legal_or_alt": true,
+      "org_has_contact": false,
+      "author_username_stub": false,
+      "has_speakable": false,
+      "has_offer": false
+    },
+    "http_insecure_links": 0,
+    "external_missing_nofollow": 2,
+    "generic_anchor_ratio": 0.0,
+    "tracking_internal_links": 0,
+    "images_total": 0,
+    "images_missing_alt": 0,
+    "images_missing_figcaption": 0,
+    "images_missing_dimensions": 0,
+    "has_visible_date": true,
+    "copyright_stale": false
+  },
   "issues": [],
-  "next_action": "可交付"
+  "next_action": "可交付",
+  "publish_meta_path": "examples/acme-sleep-demo/rendered/publish-meta.json"
 }

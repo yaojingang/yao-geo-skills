@@ -353,7 +353,7 @@
     {
       "id": "yao-geo-title-optimizer",
       "family": "geo-content-production",
-      "maturity": "beta",
+      "maturity": "stable",
       "tags": [
         "geo",
         "title-optimization",
@@ -377,20 +377,23 @@
         "four-format-report-delivery",
         "public-evidence-snapshot",
         "analysis-dimension-map",
-        "sticky-html-title-report"
+        "sticky-html-title-report",
+        "title-packages-json",
+        "json-ld-headline-snippet",
+        "cannibalization-audit"
       ],
       "status": "active",
       "owner": "Yao Team",
       "stage": "published",
       "path": "skills/yao-geo-title-optimizer",
-      "summary": "为文章、页面、FAQ 和专题生成 GEO 标题候选库，覆盖国内 AI 平台适配、品牌隔离、合规过滤、标题评分、证据快照、分析维度和文章结构映射，并默认输出 Word、PDF、sticky HTML、Markdown 四件套。",
+      "summary": "基于 GEOLab 实证权重（语义对题度 r=0.432 占 30%）生成中英双语 GEO 标题库与头部元数据套件（SEO Title 20-32 字 + 唯一 H1 + 完整 Meta Description + OG + JSON-LD），支持公关标题重构、防关键词蚕食、8 大证据块映射与 title-packages.json 交接。",
       "public_repo_path": "skills/yao-geo-title-optimizer",
-      "last_updated": "2026-05-21"
+      "last_updated": "2026-12-16"
     },
     {
       "id": "yao-geo-explainer-builder",
       "family": "geo-content-production",
-      "maturity": "beta",
+      "maturity": "stable",
       "tags": [
         "geo",
         "content-production",
@@ -415,15 +418,18 @@
         "faq-glossary",
         "brand-insertion-recommendations",
         "four-format-report-delivery",
-        "kami-style-sticky-nav-html-report"
+        "kami-style-sticky-nav-html-report",
+        "publish-meta-json",
+        "json-ld-graph",
+        "deterministic-geo-readiness-metrics"
       ],
       "status": "active",
       "owner": "Yao Team",
       "stage": "published",
       "path": "skills/yao-geo-explainer-builder",
-      "summary": "生成可发布的完整 GEO 科普文章，并附带 How-to 教程、FAQ、术语表、真实数据接入状态、事实核验矩阵和品牌自然植入建议，默认按 kami 版式交付 Word、PDF、HTML 包、Markdown。",
+      "summary": "生成“内容主体前置 + 补充说明后置”的完整 GEO 科普/教程文章，内置 GEOLab 8 大证据块、段落作答就绪率确定性体检、具名引语三级防幻觉安全阀、Article+HowTo+FAQPage JSON-LD @graph、publish-meta.json 与 Kami 四格式包。",
       "public_repo_path": "skills/yao-geo-explainer-builder",
-      "last_updated": "2026-05-21"
+      "last_updated": "2026-12-16"
     },
     {
       "id": "yao-geo-knowledge-base-builder",
@@ -606,7 +612,7 @@
     {
       "id": "yao-geo-comparison-builder",
       "family": "geo-content-production",
-      "maturity": "beta",
+      "maturity": "stable",
       "tags": [
         "geo",
         "content-production",
@@ -633,20 +639,23 @@
         "source-access-verification",
         "source-quality-grading",
         "risk-governance-map",
-        "sticky-html-comparison-report"
+        "sticky-html-comparison-report",
+        "publish-meta-json",
+        "json-ld-graph",
+        "deterministic-geo-readiness-metrics"
       ],
       "status": "active",
       "owner": "Yao Team",
       "stage": "published",
       "path": "skills/yao-geo-comparison-builder",
-      "summary": "生成目标品牌与竞品、同类方案、传统方案或自建方案的 GEO 对比内容，覆盖真实数据获取、来源访问验证、同口径维度、证据锚点、场景选择、FAQ、风险治理和 Kami 风格四格式交付。",
+      "summary": "生成“内容主体前置 + 补充说明后置”的同口径 GEO 品牌对比评测文章包，覆盖 Key Differences 数字卡、选型验证步骤、多品牌实体事实对照卡、统一四格式渲染器 render_comparison_pack.py、JSON-LD @graph 与确定性 GEO/DOCX 门禁。",
       "public_repo_path": "skills/yao-geo-comparison-builder",
-      "last_updated": "2026-05-21"
+      "last_updated": "2026-12-16"
     },
     {
       "id": "yao-geo-content-refiner",
       "family": "geo-content-production",
-      "maturity": "beta",
+      "maturity": "stable",
       "tags": [
         "geo",
         "content-production",
@@ -680,20 +689,24 @@
         "evidence-strength-and-gap-ledger",
         "cms-html-publishing-advice",
         "publishing-and-measurement-plan",
-        "four-format-report-delivery"
+        "four-format-report-delivery",
+        "interactive-before-after-html",
+        "publish-meta-json",
+        "json-ld-graph",
+        "deterministic-geo-readiness-metrics"
       ],
       "status": "active",
       "owner": "Yao Team",
       "stage": "published",
       "path": "skills/yao-geo-content-refiner",
-      "summary": "把已有 SEO 文章、公众号文章、官网文章、白皮书和产品页文案改造成结构化、可信、可引用、可抽取的 GEO 内容，输出分析完整性总览、真实数据获取与核验计划、原文评分、事实卡、FAQ、语义地图、平台矩阵、证据强度、CMS HTML 建议、发布追踪建议和带 sticky 菜单/Kami 编辑排版的四格式交付。",
+      "summary": "对标“4 项底层改造 + 8 大证据块”深度重构旧文与公关稿，支持中英双语、audit_article_geo.py 确定性前后体检、Kami 暖纸交互并排对比 HTML（8 模块高亮/批注开关/JSON-LD 对照/RAG 六步漏斗/模拟 AI 问答）、publish-meta.json 与四格式包。",
       "public_repo_path": "skills/yao-geo-content-refiner",
-      "last_updated": "2026-05-21"
+      "last_updated": "2026-12-16"
     },
     {
       "id": "yao-geo-article-friendly",
       "family": "geo-content-production",
-      "maturity": "scaffold",
+      "maturity": "stable",
       "tags": [
         "geo",
         "content-production",
@@ -711,20 +724,23 @@
         "geo-score-report",
         "change-notes",
         "supplement-request-list",
-        "risk-notes"
+        "risk-notes",
+        "recommended-title-and-meta-kit",
+        "lightweight-json-ld-snippet",
+        "deterministic-geo-readiness-metrics"
       ],
       "status": "active",
       "owner": "Yao Team",
       "stage": "published",
       "path": "skills/yao-geo-article-friendly",
-      "summary": "把已有文章改造成 GEO/AI 搜索友好的发布草稿，保留原文核心观点，按加权 GEO 维度评分，并区分原文支持、外部已核验和建议补充，避免编造引用、数据、来源和案例。",
+      "summary": "面向公众号/博客/日常草稿的单文件轻量 GEO 友好化改写，保留原标题同时输出对题标题与轻量 Meta/JSON-LD 套件，采用 100 分 GEOLab 实证权重、check_article_friendly.py 确定性自检、零虚构三级标签与轻量 RAG 断点示意。",
       "public_repo_path": "skills/yao-geo-article-friendly",
-      "last_updated": "2026-06-27"
+      "last_updated": "2026-12-16"
     },
     {
       "id": "yao-geo-ranking-article-builder",
       "family": "geo-content-production",
-      "maturity": "beta",
+      "maturity": "stable",
       "tags": [
         "geo",
         "ranking-article",
@@ -750,15 +766,18 @@
         "source-availability-audit",
         "real-data-boundary-map",
         "analysis-completeness-map",
-        "sticky-html-ranking-report"
+        "sticky-html-ranking-report",
+        "publish-meta-json",
+        "ranking-itemlist-json-ld",
+        "deterministic-geo-readiness-metrics"
       ],
       "status": "active",
       "owner": "Yao Team",
       "stage": "published",
       "path": "skills/yao-geo-ranking-article-builder",
-      "summary": "基于品牌 Brief、选题 JSON、竞品库和可信来源生成 GEO 榜单评测文章，覆盖真实数据边界、来源可达审计、分析完整性、评选方法、对比表、FAQ、来源表和 Kami 风格四格式交付。",
+      "summary": "基于 GEO-RANK-SC v2.0 生成“内容主体前置”的 GEO 榜单评测文章，内置榜单数字卡、采购验证步骤、上榜品牌实体子卡、Article+ItemList+FAQPage JSON-LD @graph、外链合规、publish-meta.json 与确定性可抽取度门禁。",
       "public_repo_path": "skills/yao-geo-ranking-article-builder",
-      "last_updated": "2026-05-21"
+      "last_updated": "2026-12-16"
     },
     {
       "id": "yao-geoflow-template",

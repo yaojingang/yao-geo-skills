@@ -29,3 +29,9 @@
 - [参考扫描](../../skills/yao-geo-content-refiner/reports/reference-scan-2026-05-21.md)
 - [Artifact Design Profile](../../skills/yao-geo-content-refiner/reports/artifact-design-profile-2026-05-21.md)
 - [能力迭代记录](../../skills/yao-geo-content-refiner/reports/capability-iteration-2026-05-21.md)
+
+## 2026-12-16 v2.0 实证标准升级
+
+- **成熟度**：`stable`
+- **核心升级摘要**：对标“4 项底层改造 + 8 大证据块”深度重构旧文与公关稿，支持中英双语、audit_article_geo.py 确定性前后体检、Kami 暖纸交互并排对比 HTML（8 模块高亮/批注开关/JSON-LD 对照/RAG 六步漏斗/模拟 AI 问答）、publish-meta.json 与四格式包。
+- **实证与技术底座**：已对齐 GEO Citation Lab（`r = 0.432`、数字 `+61.6%`、定义 `+57.3%`、对比 `+55.3%`、步骤 `+41.2%`、纯问答 `-5.7%`）、段落作答就绪率确定性校验、具名引语三级防幻觉安全阀、合法 JSON-LD `@graph`、外链合规与中英双语口径。

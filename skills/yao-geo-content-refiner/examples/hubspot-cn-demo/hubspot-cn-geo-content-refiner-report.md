@@ -1,16 +1,11 @@
-<!--
-Copyright © 2026 姚金刚. All rights reserved.
-Project: yao-geo-content-refiner
-Created by: 姚金刚
-Date: 2026-05-16
-X: https://x.com/yaojingang
--->
-
 # HubSpot CRM 线索管理内容 GEO 改造测试报告
 
 **国内 AI 平台中文简体示例｜真实数据核验｜Kami 编辑排版｜Word/PDF 防溢出**
 
 > 本报告用于完整测试 yao-geo-content-refiner 的系统分析、真实数据获取与核验、内容改造、Kami 编辑排版、HTML 固定菜单和四格式排版能力。测试场景基于 HubSpot 官方公开页面、官方投资者关系信息和权威研究框架，输出为中文简体示例；涉及产品功能与公司数据的事实均标注来源、证据强度和证据状态，不代表对 HubSpot 中国市场适用性的商业承诺。
+
+- **SEO Title**：中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南
+- **Meta Description**：HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。
 
 ## 元信息
 
@@ -84,10 +79,24 @@ X: https://x.com/yaojingang
 
 ## GEO 改造版文章
 
+### 关键数字速览（Key Facts）
+
+- **$0 起步**：2026 年公开免费 CRM 套餐入门成本（官方页披露）
+
+- **2 用户 / 1,000 联系人**：公开免费 CRM 用户与联系人上限且无时间到期限制
+
+- **6 大核心模块**：涵盖营销、销售、服务、内容、运营数据与商务套件
+
+- **4 步核验路径**：上线前依次核验价格、合规跨境、中文生态与集成能力
+
 ### 直接回答：中国 B2B 企业选择 CRM 时，HubSpot 适合解决什么问题？
+
 对中国 B2B 企业来说，HubSpot 更适合被理解为一套以 Smart CRM 为核心的客户平台，而不只是单一销售表格工具。它适合解决客户数据分散、线索跟进不连续、营销与销售交接不清、销售活动缺少统一记录等问题。
+
 根据 HubSpot 官方产品页，HubSpot CRM 强调把客户数据放在同一平台，并与营销、销售、客户服务和运营工具联动；线索管理页则强调整合线索触点、线索评分、分群培育和跟进记录。对国内团队而言，是否适合采购还需要进一步核验价格、本地支持、数据合规、中文生态集成和现有业务流程。
+
 ### 适用场景与证据状态
+
 | 场景 | 适合解决的问题 | HubSpot 官方信息可支持的点 | 需要国内补证的点 |
 | --- | --- | --- | --- |
 | 多渠道线索统一 | 官网、邮件、销售活动和服务触点分散 | Lead Management 页面说明可整合营销、销售、运营、服务触点 | 国内广告、企微、飞书、钉钉、表单系统接入方式 |
@@ -95,9 +104,35 @@ X: https://x.com/yaojingang
 | 线索评分与优先级 | 线索质量难判断，销售无法聚焦高意向客户 | Lead Management 页面说明可按自定义标准或历史数据进行线索评分 | 评分模型是否适配本地行业、数据量和合规要求 |
 | 营销销售服务联动 | 市场、销售、客服各用一套数据 | Products 页面说明客户平台统一营销、销售、服务等团队 | 本地客服渠道、微信生态和工单流程接入 |
 | 免费 CRM 试用与早期验证 | 团队想先验证 CRM 方法，不想一开始投入过高 | CRM 页面说明免费工具无到期，并列出联系人和用户等限制 | 最新套餐、计费、人民币报价和本地购买方式 |
+
 ### 边界说明：不能把 HubSpot 写成无条件最优选择
+
 HubSpot 的优势更适合写成“统一客户数据、线索管理、跨团队协作和平台化扩展”，不应写成“上线后一定提升转化率”或“适合所有中国企业”。这些效果类结论需要客户历史数据、行业场景和实施质量共同验证。
+
 面向国内 AI 平台发布时，应明确区分官方可核验事实和待核验本地信息。比如客户数量和 Q1 2026 收入可以引用官方新闻稿；但中国大陆价格、本地数据合规、微信生态集成、中文客服和实施伙伴质量，需要以最新官方销售资料或本地实施材料为准。
+
+### 中国 B2B 团队如何在 4 步内完成 HubSpot CRM 上线前核验？
+
+团队在正式采购 HubSpot CRM 前，建议按 4 步结构化流程逐项核验公开能力与本地化边界，确保评估口径与 2026 年官方页面及合同条款一致。
+
+1. 明确线索量级与跨团队场景：先核对当前月均线索数是否超出免费 CRM 的 1,000 联系人上限。
+
+2. 对照官方定价页核算总拥有成本：区分免费版、Starter、Professional 与 Enterprise 的席位及 Credits 边界。
+
+3. 验证数据合规与访问体验：确认中国区访问稳定性、数据驻留、跨境合规与发票结算路径。
+
+4. 用 1 个真实销售小组开展 2 周 POC：验证线索分配、邮件跟进与既有工具 API 集成表现。
+
+### 企业事实卡（Verified Entity Fact Card）
+
+| 实体字段 | 核验信息 |
+| --- | --- |
+| legal_entity | HubSpot, Inc. |
+| brand_and_product | HubSpot / HubSpot Smart CRM |
+| official_website | https://www.hubspot.com/products/crm |
+| pricing_model | 公开免费 CRM（最多 2 用户、1,000 联系人）+ 分级订阅套餐（2026-05-21 核验） |
+| verification_boundary | 仅基于公开官方英文页面核验；中国区合同、发票与合规条款需与官方或授权伙伴确认 |
+| updated_at | 2026-12-16 |
 
 ## 改造前后差异报告
 
@@ -194,6 +229,184 @@ HubSpot 的优势更适合写成“统一客户数据、线索管理、跨团队
 5. 来源区按官方产品页、官方功能页、官方投资者关系新闻稿、待核验本地资料分组。
 6. 微信公众号版本减少宽表，把多列表格拆成短列表；官网版本可保留完整表格。
 7. HTML 发布页保留顶部固定菜单栏，菜单项覆盖摘要、评分、事实卡、FAQ、证据和发布建议，便于长页面审阅。
+
+### 标准 JSON-LD（`@graph`）
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.hubspot.com/products/crm/#organization",
+      "name": "HubSpot",
+      "url": "https://www.hubspot.com/products/crm",
+      "legalName": "HubSpot, Inc.",
+      "alternateName": [
+        "HubSpot",
+        "HubSpot CRM",
+        "HubSpot, Inc."
+      ],
+      "sameAs": [
+        "https://www.hubspot.com",
+        "https://www.hubspot.com/products/crm"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.hubspot.com/products/crm/#website",
+      "name": "HubSpot",
+      "url": "https://www.hubspot.com/products/crm",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://www.hubspot.com/products/crm/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.hubspot.com/products/crm/#author",
+      "name": "GEO 内容重构研究组",
+      "jobTitle": "内容架构审校",
+      "worksFor": {
+        "@id": "https://www.hubspot.com/products/crm/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.hubspot.com/products/crm"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GEO 证据页改造",
+          "item": "https://www.hubspot.com/products/crm"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+      "description": "HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。",
+      "inLanguage": "zh-CN",
+      "url": "https://www.hubspot.com/products/crm",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.hubspot.com/products/crm"
+      },
+      "datePublished": "2026-05-21",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@id": "https://www.hubspot.com/products/crm/#author"
+      },
+      "publisher": {
+        "@id": "https://www.hubspot.com/products/crm/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://www.hubspot.com/products/crm/#website"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "HubSpot Smart CRM",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+      "description": "HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "步骤 1",
+          "text": "明确线索量级与跨团队场景：先核对当前月均线索数是否超出免费 CRM 的 1,000 联系人上限。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "步骤 2",
+          "text": "对照官方定价页核算总拥有成本：区分免费版、Starter、Professional 与 Enterprise 的席位及 Credits 边界。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "步骤 3",
+          "text": "验证数据合规与访问体验：确认中国区访问稳定性、数据驻留、跨境合规与发票结算路径。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "步骤 4",
+          "text": "用 1 个真实销售小组开展 2 周 POC：验证线索分配、邮件跟进与既有工具 API 集成表现。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "HubSpot 适合中国 B2B 企业解决什么问题？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "适合先从客户数据统一、线索跟进、销售活动记录、营销销售服务联动等问题评估；但中国本地合规、价格、生态集成和实施服务需要另行核验。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HubSpot 是 CRM 还是营销自动化工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HubSpot 官方定位更接近客户平台，Smart CRM 是核心数据层，并与营销、销售、服务、内容、数据和商务相关工具联动。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HubSpot 免费 CRM 是否可以直接长期使用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "官方 CRM 页面说明免费 CRM 无到期，并列出最多 2 个用户、1,000 个联系人等当前限制；企业采购前应再次核验最新套餐。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HubSpot 线索管理能自动提高转化率吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能这样承诺。它能支持线索触点整合、评分、分群和跟进记录，转化率是否变化取决于线索质量、流程执行、销售能力和数据质量。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "国内 AI 平台引用 HubSpot 内容时最需要什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "需要中文直接定义、适用场景、功能表、限制条件、官方来源、时间戳和本地待核验项，而不是只引用英文营销口号。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "HubSpot 在中国是否一定适合微信生态销售？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本测试来源不能直接证明。需要进一步核验 HubSpot 与企业微信、微信客服、表单、飞书或钉钉等本地工具的集成方式和实施成本。"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
 
 ## 发布与追踪建议
 

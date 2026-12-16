@@ -8,16 +8,23 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
+import json
 import re
 import shutil
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import markdown
 from bs4 import BeautifulSoup
 from weasyprint import HTML
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_geo_readiness as geo_checker
 
 
 CSS = """
@@ -85,7 +92,7 @@ body {
   text-decoration: none;
 }
 .report-nav a:hover { background: var(--brand-soft); border-color: var(--ring); }
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: "TsangerJinKai02", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
   font-weight: 500;
   color: var(--near-black);
@@ -112,6 +119,12 @@ h3 {
   font-size: 17px;
   line-height: 1.3;
   margin: 24px 0 8px;
+  color: var(--dark-warm);
+}
+h4 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 18px 0 7px;
   color: var(--dark-warm);
 }
 p { margin: 0 0 13px; color: var(--near-black); }
@@ -179,7 +192,8 @@ code {
   h3 { font-size: 12pt; line-height: 1.3; margin-top: 18pt; }
   table { font-size: 8.8pt; line-height: 1.38; }
   th, td { padding: 5pt 6pt; }
-  h2, h3, tr { break-inside: avoid; page-break-inside: avoid; }
+  h4 { font-size: 10.5pt; line-height: 1.3; margin-top: 14pt; }
+  h2, h3, h4, tr { break-inside: avoid; page-break-inside: avoid; }
 }
 """
 
@@ -230,21 +244,71 @@ def build_nav(body_html: str) -> str:
     return f'<nav class="report-nav" aria-label="报告目录"><div class="report-nav__inner">{links}</div></nav>'
 
 
-def build_html(title: str, markdown_text: str) -> str:
-    body = markdown_to_body(markdown_text)
+def build_ranking_publish_meta(title: str, markdown_text: str, org_name: str = "Yao GEO Ranking Builder", org_url: str = "https://example.com") -> dict[str, Any]:
+    clean = re.sub(r"<!--.*?-->", "", markdown_text, flags=re.S)
+    paras = [
+        re.sub(r"[#*_`>|]+", "", p).strip()
+        for p in re.split(r"\n\s*\n", clean)
+        if p.strip() and not p.strip().startswith(("#", "-", "|", ">", "```"))
+    ]
+    desc = next((p for p in paras if len(p) >= 40), title)
+    desc = re.sub(r"\s+", " ", desc)[:118]
+    ranked_headings = re.findall(r"(?m)^#{3,4}\s*(?:TOP\s*\d+|#\d+|\d+\.)\s*[：:.\s-]*([^\n]+)$", clean, re.I)
+    item_list = [{"name": re.sub(r"[*_`]+", "", n).strip()} for n in ranked_headings[:10]]
+    faq_items = re.findall(r"(?m)^(?:\*\*|#{3,4}\s*)(?:Q\d+[：:]\s*)?(.+?[?？])(?:\*\*)?\s*\n+(?:A[：:]\s*)?(.+)", clean)
+    breadcrumbs = [("首页", org_url), ("GEO 榜单评测", org_url)]
+    jld = geo_checker.build_json_ld_graph(
+        article_type="Article",
+        headline=title,
+        description=desc,
+        url=org_url,
+        lang="zh-CN",
+        date_published=dt.date.today().isoformat(),
+        date_modified=dt.date.today().isoformat(),
+        org_name=org_name,
+        legal_name=org_name,
+        alternate_names=[org_name],
+        org_url=org_url,
+        same_as=[org_url] if org_url.startswith("https://") else [],
+        author={"name": "GEO 榜单评测研究组"},
+        breadcrumbs=breadcrumbs,
+        item_list=item_list or None,
+        faq_items=[(q.strip(), a.strip()) for q, a in faq_items[:8]] or None,
+    )
+    return geo_checker.build_publish_meta(
+        seo_title=title,
+        h1=title,
+        meta_description=desc,
+        canonical_url=org_url,
+        lang="zh-CN",
+        site_name=org_name,
+        breadcrumbs=breadcrumbs,
+        json_ld_graph=jld,
+    )
+
+
+def build_html(title: str, markdown_text: str, publish_meta: dict[str, Any] | None = None) -> str:
+    pm = publish_meta or build_ranking_publish_meta(title, markdown_text)
+    body = geo_checker.sanitize_external_links_html(markdown_to_body(markdown_text))
     nav = build_nav(body)
-    content = f"{nav}\n    {body}" if nav else body
+    bc_html = " / ".join(f'<a href="{html.escape(b["url"])}">{html.escape(b["name"])}</a>' for b in pm.get("breadcrumbs", []))
+    head_meta = geo_checker.render_meta_head_tags(pm)
+    cur_year = dt.date.today().year
+    bc_nav = f'<nav class="breadcrumb" aria-label="Breadcrumb" style="font-size:12px;color:#5e5d59;margin:0 0 12px">{bc_html} · 更新日期 {dt.date.today().isoformat()}</nav>'
+    content = f"{nav}\n    {bc_nav}\n    {body}" if nav else f"{bc_nav}\n    {body}"
     return f"""<!doctype html>
-<html lang="zh-Hans">
+<html lang="{html.escape(pm['lang'])}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)}</title>
+  <title>{html.escape(pm['seo_title'])}</title>
+  {head_meta}
   <style>{CSS}</style>
 </head>
 <body>
   <main class="report">
     {content}
+    <footer style="margin-top:28px;padding-top:12px;border-top:1px solid #e8e6dc;font-size:12px;color:#5e5d59">© {cur_year} {html.escape(pm.get('og',{}).get('og:site_name') or 'Yao GEO Ranking Builder')}</footer>
   </main>
 </body>
 </html>
@@ -478,14 +542,28 @@ def main() -> int:
     docx_path = args.output_dir / f"{slug}.docx"
 
     md_path.write_text(markdown_text, encoding="utf-8")
-    html_text = build_html(title, markdown_text)
+    pm = build_ranking_publish_meta(title, markdown_text)
+    pm_path = args.output_dir / "publish-meta.json"
+    pm_path.write_text(json.dumps(pm, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    html_text = build_html(title, markdown_text, publish_meta=pm)
     html_path.write_text(html_text, encoding="utf-8")
     HTML(string=html_text, base_url=str(args.output_dir)).write_pdf(str(pdf_path))
     write_docx(md_path, docx_path)
     build_index(args.output_dir, slug, title)
     verify_outputs(args.output_dir, slug, html_text)
+    geo_md = geo_checker.analyze_content(markdown_text, fmt="markdown", publish_meta=pm)
+    geo_html = geo_checker.analyze_content(html_text, fmt="html")
+    q_path = args.output_dir / "quality-report.json"
+    q_path.write_text(json.dumps({
+        "skill_id": "yao-geo-ranking-article-builder",
+        "checked_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "passed": geo_html["html_compliance"]["json_ld"]["valid_count"] > 0 and not geo_md["metrics"]["forbidden_pattern_hits"],
+        "publish_meta_path": str(pm_path),
+        "geo_readiness_metrics": geo_md,
+        "html_geo_compliance": geo_html["html_compliance"],
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    for path in [md_path, html_path, pdf_path, docx_path, args.output_dir / "index.html"]:
+    for path in [md_path, html_path, pdf_path, docx_path, pm_path, q_path, args.output_dir / "index.html"]:
         print(f"generated: {path}")
     return 0
 

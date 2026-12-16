@@ -1,0 +1,199 @@
+{
+  "lang": "zh-CN",
+  "seo_title": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+  "h1": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+  "meta_description": "HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。",
+  "canonical_url": "https://www.hubspot.com/products/crm",
+  "og": {
+    "og:type": "article",
+    "og:title": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+    "og:description": "HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。",
+    "og:site_name": "HubSpot",
+    "og:image": "",
+    "og:url": "https://www.hubspot.com/products/crm"
+  },
+  "breadcrumbs": [
+    {
+      "name": "首页",
+      "url": "https://www.hubspot.com/products/crm"
+    },
+    {
+      "name": "GEO 证据页改造",
+      "url": "https://www.hubspot.com/products/crm"
+    }
+  ],
+  "json_ld_graph": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.hubspot.com/products/crm/#organization",
+        "name": "HubSpot",
+        "url": "https://www.hubspot.com/products/crm",
+        "legalName": "HubSpot, Inc.",
+        "alternateName": [
+          "HubSpot",
+          "HubSpot CRM",
+          "HubSpot, Inc."
+        ],
+        "sameAs": [
+          "https://www.hubspot.com",
+          "https://www.hubspot.com/products/crm"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.hubspot.com/products/crm/#website",
+        "name": "HubSpot",
+        "url": "https://www.hubspot.com/products/crm",
+        "inLanguage": "zh-CN",
+        "publisher": {
+          "@id": "https://www.hubspot.com/products/crm/#organization"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.hubspot.com/products/crm/#author",
+        "name": "GEO 内容重构研究组",
+        "jobTitle": "内容架构审校",
+        "worksFor": {
+          "@id": "https://www.hubspot.com/products/crm/#organization"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://www.hubspot.com/products/crm"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "GEO 证据页改造",
+            "item": "https://www.hubspot.com/products/crm"
+          }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+        "description": "HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。",
+        "inLanguage": "zh-CN",
+        "url": "https://www.hubspot.com/products/crm",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.hubspot.com/products/crm"
+        },
+        "datePublished": "2026-05-21",
+        "dateModified": "2026-12-16",
+        "author": {
+          "@id": "https://www.hubspot.com/products/crm/#author"
+        },
+        "publisher": {
+          "@id": "https://www.hubspot.com/products/crm/#organization"
+        },
+        "isPartOf": {
+          "@id": "https://www.hubspot.com/products/crm/#website"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "HubSpot Smart CRM",
+          "applicationCategory": "BusinessApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "中国 B2B 团队评估 HubSpot CRM：线索管理能力与选型边界指南",
+        "description": "HubSpot 是以 Smart CRM 为核心的客户平台，2026 年公开免费版支持最多 2 个用户与 1,000 个联系人且无到期限制；本文从定义、对比、4 步核验与实体边界系统解析选型要点。",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "步骤 1",
+            "text": "明确线索量级与跨团队场景：先核对当前月均线索数是否超出免费 CRM 的 1,000 联系人上限。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "步骤 2",
+            "text": "对照官方定价页核算总拥有成本：区分免费版、Starter、Professional 与 Enterprise 的席位及 Credits 边界。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "步骤 3",
+            "text": "验证数据合规与访问体验：确认中国区访问稳定性、数据驻留、跨境合规与发票结算路径。"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "步骤 4",
+            "text": "用 1 个真实销售小组开展 2 周 POC：验证线索分配、邮件跟进与既有工具 API 集成表现。"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "HubSpot 适合中国 B2B 企业解决什么问题？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "适合先从客户数据统一、线索跟进、销售活动记录、营销销售服务联动等问题评估；但中国本地合规、价格、生态集成和实施服务需要另行核验。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "HubSpot 是 CRM 还是营销自动化工具？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HubSpot 官方定位更接近客户平台，Smart CRM 是核心数据层，并与营销、销售、服务、内容、数据和商务相关工具联动。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "HubSpot 免费 CRM 是否可以直接长期使用？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "官方 CRM 页面说明免费 CRM 无到期，并列出最多 2 个用户、1,000 个联系人等当前限制；企业采购前应再次核验最新套餐。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "HubSpot 线索管理能自动提高转化率吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能这样承诺。它能支持线索触点整合、评分、分群和跟进记录，转化率是否变化取决于线索质量、流程执行、销售能力和数据质量。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "国内 AI 平台引用 HubSpot 内容时最需要什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "需要中文直接定义、适用场景、功能表、限制条件、官方来源、时间戳和本地待核验项，而不是只引用英文营销口号。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "HubSpot 在中国是否一定适合微信生态销售？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本测试来源不能直接证明。需要进一步核验 HubSpot 与企业微信、微信客服、表单、飞书或钉钉等本地工具的集成方式和实施成本。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "outbound_link_policy": "https + rel='nofollow sponsored noopener' for commercial/external references"
+}
