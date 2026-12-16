@@ -87,8 +87,92 @@ def validate_report_input(data: dict[str, Any]) -> None:
             raise ValueError(f"{key} must be a non-empty list")
 
 
+SCORE_WEIGHTS = {
+    "intent_match": 0.30,
+    "citation_potential": 0.18,
+    "entity_clarity": 0.16,
+    "differentiation": 0.16,
+    "compliance": 0.12,
+    "freshness": 0.08,
+}
+FORBIDDEN_PIVOT_RES = [
+    re.compile(r"不是[^，。！？\n]{1,24}而是"),
+    re.compile(r"并非[^，。！？\n]{1,24}而是"),
+    re.compile(r"不只是[^，。！？\n]{1,24}而是"),
+    re.compile(r"不仅[^，。！？\n]{1,24}而是"),
+]
+PR_TITLE_RE = re.compile(r"(launches|announces|unveils|发布新品|宣布推出|重磅发布)", re.I)
+QUERY_CUE_RE = re.compile(r"(免费|推荐|对比|评测|榜单|怎么选|如何|指南|教程|避坑|方案|价格|工具|平台|适合|选型|\bfree\b|\bbest\b|\btop\b|\bhow to\b|\bvs\.?\b|\bcomparison\b|\bguide\b)", re.I)
+
+
+def zh_equiv_len(text: str) -> float:
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", s))
+    return round(cjk + (len(s) - cjk) * 0.5, 1)
+
+
+def title_bigram_similarity(a: str, b: str) -> float:
+    sa = re.sub(r"\s+", "", a.lower())
+    sb = re.sub(r"\s+", "", b.lower())
+    if len(sa) < 2 or len(sb) < 2:
+        return 1.0 if sa == sb else 0.0
+    ga = {sa[i : i + 2] for i in range(len(sa) - 1)}
+    gb = {sb[i : i + 2] for i in range(len(sb) - 1)}
+    return round(len(ga & gb) / max(1, len(ga | gb)), 3)
+
+
 def score_total(scores: dict[str, int | float]) -> int:
-    return round(sum(float(v) for v in scores.values()) / max(len(scores) * 5, 1) * 100)
+    total = 0.0
+    weight_sum = 0.0
+    for k, v in scores.items():
+        w = SCORE_WEIGHTS.get(k, 1.0 / max(1, len(scores)))
+        total += (float(v) / 5.0) * w * 100.0
+        weight_sum += w
+    return round(total / max(weight_sum, 1e-6))
+
+
+def build_title_packages(data: dict[str, Any]) -> list[dict[str, Any]]:
+    brand = data["project"].get("target_brand", "") or data["project"].get("name", "")
+    packages: list[dict[str, Any]] = []
+    for item in data["title_candidates"]:
+        title = item["title"]
+        meta_desc = item.get("meta_description") or (
+            f"面向{item['scenario']}场景，围绕“{item['intent']}”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。"
+        )
+        h1 = item.get("h1") or title
+        packages.append({
+            "id": item["id"],
+            "seo_title": title,
+            "h1": h1,
+            "zh_equiv_len": zh_equiv_len(title),
+            "meta_description": meta_desc,
+            "meta_description_len": len(re.sub(r"\s+", "", meta_desc)),
+            "og_title": title,
+            "og_description": meta_desc,
+            "type": item["type"],
+            "intent": item["intent"],
+            "scenario": item["scenario"],
+            "platform_fit": item["platform_fit"],
+            "weighted_score": score_total(item["scores"]),
+            "required_evidence_blocks": item.get("required_evidence_blocks") or [
+                "M1_query_aligned_h1",
+                "M2_direct_answer_lead",
+                "M3_key_facts_numbers",
+                "M4_definition_scope",
+                "M5_comparison_table",
+                "M6_ordered_steps",
+                "M7_attributed_quote_or_L3_placeholder",
+                "M8_entity_fact_card",
+            ],
+            "json_ld_snippet": {
+                "@context": "https://schema.org",
+                "@type": "Article",
+                "headline": h1,
+                "description": meta_desc,
+                "publisher": {"@type": "Organization", "name": brand},
+            },
+        })
+    return packages
 
 
 def md_escape(value: Any) -> str:
@@ -509,8 +593,35 @@ def review(data: dict[str, Any], paths: dict[str, Path], html_text: str) -> dict
     for item in pdf.get("issues", []):
         issues.append({"severity": "blocker", "issue": f"PDF issue: {item}", "path": str(paths["pdf"])})
     protected = [data["project"].get("target_brand", "")] + data["project"].get("competitors", [])
+    title_diagnostics: list[dict[str, Any]] = []
+    cannibal_pairs: list[dict[str, Any]] = []
+    seen_titles: list[tuple[str, str]] = []
     for item in data["title_candidates"]:
         title = item["title"]
+        t_len = zh_equiv_len(title)
+        meta_desc = item.get("meta_description", "")
+        meta_trunc = bool(meta_desc and meta_desc.endswith("..."))
+        pr_style = bool(PR_TITLE_RE.search(title) and not QUERY_CUE_RE.search(title))
+        title_diagnostics.append({
+            "id": item["id"],
+            "zh_equiv_len": t_len,
+            "length_in_target_20_32": 20 <= t_len <= 32,
+            "weighted_score": score_total(item["scores"]),
+            "pr_release_style_risk": pr_style,
+            "meta_truncated": meta_trunc,
+        })
+        if t_len < 12 or t_len > 42:
+            issues.append({"severity": "minor", "issue": f"Title {item['id']} zh-equiv length {t_len} outside broad bounds (recommended 20-32)", "path": ""})
+        if pr_style:
+            issues.append({"severity": "minor", "issue": f"Title {item['id']} uses PR-release phrasing without user query cues", "path": ""})
+        if meta_trunc:
+            issues.append({"severity": "major", "issue": f"Title {item['id']} Meta Description appears truncated", "path": ""})
+        for prev_id, prev_title in seen_titles:
+            sim = title_bigram_similarity(prev_title, title)
+            if sim >= 0.78:
+                cannibal_pairs.append({"a": prev_id, "b": item["id"], "similarity": sim})
+                issues.append({"severity": "minor", "issue": f"Potential title cannibalization between {prev_id} and {item['id']} (sim={sim})", "path": ""})
+        seen_titles.append((item["id"], title))
         for term in BANNED_TERMS:
             if term in title:
                 issues.append({"severity": "major", "issue": f"Unsupported risky term in {item['id']}: {term}", "path": ""})
@@ -518,7 +629,12 @@ def review(data: dict[str, Any], paths: dict[str, Path], html_text: str) -> dict
             for name in protected:
                 if name and name in title:
                     issues.append({"severity": "major", "issue": f"Neutral title {item['id']} contains brand: {name}", "path": ""})
-    return {"skill_id": "yao-geo-title-optimizer", "checked_at": dt.datetime.now().isoformat(timespec="seconds"), "files": {k: {"path": str(p), "exists": p.exists(), "size": p.stat().st_size if p.exists() else 0} for k, p in paths.items()}, "report_depth_checks": depth, "docx_layout_checks": docx, "pdf_checks": pdf, "issues": issues, "passed": not any(x["severity"] in {"blocker", "major"} for x in issues)}
+    forbidden_hits: list[str] = []
+    for pat in FORBIDDEN_PIVOT_RES:
+        forbidden_hits.extend(pat.findall(html_text))
+    if forbidden_hits:
+        issues.append({"severity": "minor", "issue": f"Found {len(forbidden_hits)} prohibited negation-pivot phrase(s)", "path": str(paths["html"])})
+    return {"skill_id": "yao-geo-title-optimizer", "checked_at": dt.datetime.now().isoformat(timespec="seconds"), "scoring_model": "GEOLab-weighted (intent_match 30%, citation_potential 18%, entity_clarity 16%, differentiation 16%, compliance 12%, freshness 8%)", "files": {k: {"path": str(p), "exists": p.exists(), "size": p.stat().st_size if p.exists() else 0} for k, p in paths.items()}, "report_depth_checks": depth, "title_diagnostics": title_diagnostics, "cannibalization_pairs": cannibal_pairs, "docx_layout_checks": docx, "pdf_checks": pdf, "issues": issues, "passed": not any(x["severity"] in {"blocker", "major"} for x in issues)}
 
 
 def main() -> None:
@@ -532,18 +648,40 @@ def main() -> None:
     docx = out / f"{stem}.docx"
     pdf = out / f"{stem}.pdf"
     qpath = out / "quality-report.json"
+    pkg_path = out / "title-packages.json"
     md_text = render_markdown(data)
     html_text = render_html(data)
+    # Inject Meta Description, OpenGraph, and JSON-LD @graph into HTML <head>
+    pkgs = build_title_packages(data)
+    top_pkg = max(pkgs, key=lambda x: x["weighted_score"])
+    jld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Organization", "name": data["project"].get("target_brand") or data["project"].get("name", "")},
+            {"@type": "Report", "headline": data["report_title"], "description": top_pkg["meta_description"], "datePublished": data.get("generated_at", dt.date.today().isoformat())},
+        ],
+    }
+    meta_inject = (
+        f'<meta name="description" content="{html.escape(top_pkg["meta_description"], quote=True)}">'
+        f'<meta property="og:title" content="{html.escape(data["report_title"], quote=True)}">'
+        f'<meta property="og:description" content="{html.escape(top_pkg["meta_description"], quote=True)}">'
+        f'<script type="application/ld+json">{json.dumps(jld, ensure_ascii=False).replace("</", "<\\/")}</script>'
+    )
+    if "</head>" in html_text and "application/ld+json" not in html_text:
+        html_text = html_text.replace("</head>", meta_inject + "\n</head>", 1)
     md.write_text(md_text, encoding="utf-8")
     html_path.write_text(html_text, encoding="utf-8")
+    pkg_path.write_text(json.dumps({"skill_id": "yao-geo-title-optimizer", "project": data["project"]["name"], "packages": pkgs}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_docx(data, docx)
     write_pdf(html_text, pdf, out)
     quality = review(data, {"markdown": md, "html": html_path, "docx": docx, "pdf": pdf}, html_text)
+    quality["title_packages_path"] = str(pkg_path)
     qpath.write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Rendered Markdown: {md}")
     print(f"Rendered HTML: {html_path}")
     print(f"Rendered DOCX: {docx}")
     print(f"Rendered PDF: {pdf}")
+    print(f"Title packages: {pkg_path}")
     print(f"Quality report: {qpath}")
 
 

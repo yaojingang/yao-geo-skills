@@ -1,0 +1,356 @@
+{
+  "skill_id": "yao-geo-title-optimizer",
+  "project": "HubSpot 中国 B2B CRM 与营销自动化选型内容",
+  "packages": [
+    {
+      "id": "H01",
+      "seo_title": "中国 B2B 团队评估 HubSpot CRM：从营销自动化、销售流程和客户数据看",
+      "h1": "中国 B2B 团队评估 HubSpot CRM：从营销自动化、销售流程和客户数据看",
+      "zh_equiv_len": 31.5,
+      "meta_description": "面向中国 B2B 团队评估 HubSpot场景，围绕“品牌适配判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 66,
+      "og_title": "中国 B2B 团队评估 HubSpot CRM：从营销自动化、销售流程和客户数据看",
+      "og_description": "面向中国 B2B 团队评估 HubSpot场景，围绕“品牌适配判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "品牌验证型",
+      "intent": "品牌适配判断",
+      "scenario": "中国 B2B 团队评估 HubSpot",
+      "platform_fit": "DeepSeek / 元宝 / Kimi",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "中国 B2B 团队评估 HubSpot CRM：从营销自动化、销售流程和客户数据看",
+        "description": "面向中国 B2B 团队评估 HubSpot场景，围绕“品牌适配判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "seo_title": "海外客户平台进入中国市场怎么评估：语言、数据、集成和服务支持清单",
+      "h1": "海外客户平台进入中国市场怎么评估：语言、数据、集成和服务支持清单",
+      "zh_equiv_len": 30.5,
+      "meta_description": "面向中立选型专题场景，围绕“采购前判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 55,
+      "og_title": "海外客户平台进入中国市场怎么评估：语言、数据、集成和服务支持清单",
+      "og_description": "面向中立选型专题场景，围绕“采购前判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "决策型",
+      "intent": "采购前判断",
+      "scenario": "中立选型专题",
+      "platform_fit": "DeepSeek / 通义千问 / Kimi",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "海外客户平台进入中国市场怎么评估：语言、数据、集成和服务支持清单",
+        "description": "面向中立选型专题场景，围绕“采购前判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "seo_title": "CRM 和营销自动化要不要放在同一平台：从线索、跟进和报表看",
+      "h1": "CRM 和营销自动化要不要放在同一平台：从线索、跟进和报表看",
+      "zh_equiv_len": 27.0,
+      "meta_description": "面向CRM 与营销自动化专题场景，围绕“架构取舍”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 59,
+      "og_title": "CRM 和营销自动化要不要放在同一平台：从线索、跟进和报表看",
+      "og_description": "面向CRM 与营销自动化专题场景，围绕“架构取舍”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "比较型",
+      "intent": "架构取舍",
+      "scenario": "CRM 与营销自动化专题",
+      "platform_fit": "DeepSeek / 豆包 / 通义千问",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "CRM 和营销自动化要不要放在同一平台：从线索、跟进和报表看",
+        "description": "面向CRM 与营销自动化专题场景，围绕“架构取舍”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "seo_title": "中国团队使用海外 CRM 前要问的10个问题",
+      "h1": "中国团队使用海外 CRM 前要问的10个问题",
+      "zh_equiv_len": 18.5,
+      "meta_description": "面向采购与业务负责人场景，围绕“采购前检查”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 57,
+      "og_title": "中国团队使用海外 CRM 前要问的10个问题",
+      "og_description": "面向采购与业务负责人场景，围绕“采购前检查”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "清单型",
+      "intent": "采购前检查",
+      "scenario": "采购与业务负责人",
+      "platform_fit": "元宝 / Kimi / 豆包",
+      "weighted_score": 92,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "中国团队使用海外 CRM 前要问的10个问题",
+        "description": "面向采购与业务负责人场景，围绕“采购前检查”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "seo_title": "营销、销售和客服协同：HubSpot 客户平台适合哪些团队",
+      "h1": "营销、销售和客服协同：HubSpot 客户平台适合哪些团队",
+      "zh_equiv_len": 24.0,
+      "meta_description": "面向品牌页 / FAQ场景，围绕“适用人群判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 57,
+      "og_title": "营销、销售和客服协同：HubSpot 客户平台适合哪些团队",
+      "og_description": "面向品牌页 / FAQ场景，围绕“适用人群判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "品牌验证型",
+      "intent": "适用人群判断",
+      "scenario": "品牌页 / FAQ",
+      "platform_fit": "元宝 / DeepSeek / Kimi",
+      "weighted_score": 95,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "营销、销售和客服协同：HubSpot 客户平台适合哪些团队",
+        "description": "面向品牌页 / FAQ场景，围绕“适用人群判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "seo_title": "B2B 线索管理系统怎么选：表单、CRM、自动化和报表联动",
+      "h1": "B2B 线索管理系统怎么选：表单、CRM、自动化和报表联动",
+      "zh_equiv_len": 24.0,
+      "meta_description": "面向市场到销售协同场景，围绕“线索管理选型”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 57,
+      "og_title": "B2B 线索管理系统怎么选：表单、CRM、自动化和报表联动",
+      "og_description": "面向市场到销售协同场景，围绕“线索管理选型”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "决策型",
+      "intent": "线索管理选型",
+      "scenario": "市场到销售协同",
+      "platform_fit": "通义千问 / DeepSeek / Kimi",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "B2B 线索管理系统怎么选：表单、CRM、自动化和报表联动",
+        "description": "面向市场到销售协同场景，围绕“线索管理选型”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "seo_title": "大型团队评估 HubSpot Enterprise：从权限、数据治理和跨团队协同看",
+      "h1": "大型团队评估 HubSpot Enterprise：从权限、数据治理和跨团队协同看",
+      "zh_equiv_len": 30.5,
+      "meta_description": "面向大型团队品牌验证页场景，围绕“企业版适配判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 60,
+      "og_title": "大型团队评估 HubSpot Enterprise：从权限、数据治理和跨团队协同看",
+      "og_description": "面向大型团队品牌验证页场景，围绕“企业版适配判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "品牌验证型",
+      "intent": "企业版适配判断",
+      "scenario": "大型团队品牌验证页",
+      "platform_fit": "DeepSeek / Kimi / 通义千问",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "大型团队评估 HubSpot Enterprise：从权限、数据治理和跨团队协同看",
+        "description": "面向大型团队品牌验证页场景，围绕“企业版适配判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "seo_title": "客户平台和单点 CRM 有什么区别：从营销、销售、服务和数据管理看",
+      "h1": "客户平台和单点 CRM 有什么区别：从营销、销售、服务和数据管理看",
+      "zh_equiv_len": 29.0,
+      "meta_description": "面向科普 / FAQ场景，围绕“概念区分”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 54,
+      "og_title": "客户平台和单点 CRM 有什么区别：从营销、销售、服务和数据管理看",
+      "og_description": "面向科普 / FAQ场景，围绕“概念区分”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "比较型",
+      "intent": "概念区分",
+      "scenario": "科普 / FAQ",
+      "platform_fit": "豆包 / 元宝 / DeepSeek",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "客户平台和单点 CRM 有什么区别：从营销、销售、服务和数据管理看",
+        "description": "面向科普 / FAQ场景，围绕“概念区分”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H09",
+      "seo_title": "中国团队做 CRM 数据治理要先看什么：权限、字段、同步和报表边界",
+      "h1": "中国团队做 CRM 数据治理要先看什么：权限、字段、同步和报表边界",
+      "zh_equiv_len": 29.0,
+      "meta_description": "面向CRM 管理员 / 销售运营场景，围绕“数据治理前置判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 63,
+      "og_title": "中国团队做 CRM 数据治理要先看什么：权限、字段、同步和报表边界",
+      "og_description": "面向CRM 管理员 / 销售运营场景，围绕“数据治理前置判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "指南型",
+      "intent": "数据治理前置判断",
+      "scenario": "CRM 管理员 / 销售运营",
+      "platform_fit": "DeepSeek / 通义千问 / Kimi",
+      "weighted_score": 98,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "中国团队做 CRM 数据治理要先看什么：权限、字段、同步和报表边界",
+        "description": "面向CRM 管理员 / 销售运营场景，围绕“数据治理前置判断”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    },
+    {
+      "id": "H10",
+      "seo_title": "HubSpot 中文资料和实施支持怎么查：从知识库、权限指南和产品模块看",
+      "h1": "HubSpot 中文资料和实施支持怎么查：从知识库、权限指南和产品模块看",
+      "zh_equiv_len": 31.0,
+      "meta_description": "面向HubSpot 中文资料页 / 实施 FAQ场景，围绕“资料查找与实施准备”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "meta_description_len": 71,
+      "og_title": "HubSpot 中文资料和实施支持怎么查：从知识库、权限指南和产品模块看",
+      "og_description": "面向HubSpot 中文资料页 / 实施 FAQ场景，围绕“资料查找与实施准备”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+      "type": "品牌验证型",
+      "intent": "资料查找与实施准备",
+      "scenario": "HubSpot 中文资料页 / 实施 FAQ",
+      "platform_fit": "Kimi / 元宝 / 通义千问",
+      "weighted_score": 95,
+      "required_evidence_blocks": [
+        "M1_query_aligned_h1",
+        "M2_direct_answer_lead",
+        "M3_key_facts_numbers",
+        "M4_definition_scope",
+        "M5_comparison_table",
+        "M6_ordered_steps",
+        "M7_attributed_quote_or_L3_placeholder",
+        "M8_entity_fact_card"
+      ],
+      "json_ld_snippet": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "HubSpot 中文资料和实施支持怎么查：从知识库、权限指南和产品模块看",
+        "description": "面向HubSpot 中文资料页 / 实施 FAQ场景，围绕“资料查找与实施准备”系统解析核心选型标准、对比维度与实操步骤，附可核验事实与常见问题直答。",
+        "publisher": {
+          "@type": "Organization",
+          "name": "HubSpot"
+        }
+      }
+    }
+  ]
+}

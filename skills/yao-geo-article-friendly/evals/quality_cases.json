@@ -1,0 +1,22 @@
+[
+  {
+    "id": "af-01",
+    "name": "保留原标题同时提供对题优化标题与完整 Meta",
+    "must_include": ["原标题", "推荐对题标题", "Meta Description", "JSON-LD"],
+    "must_not_include": ["保证收录", "行业第一"]
+  },
+  {
+    "id": "af-02",
+    "name": "100 分实证权重与段落作答就绪率体检",
+    "must_include": ["语义对题与首段直答", "定义与段落可抽取度", "段落作答就绪率", "轻量实体与证据边界卡"]
+  },
+  {
+    "id": "af-03",
+    "name": "零虚构引语安全阀与纯问答红线",
+    "must_include": ["建议补充", "原文支持"],
+    "checks": {
+      "faq_ratio_max": 0.25,
+      "forbidden_pivot_count": 0
+    }
+  }
+]

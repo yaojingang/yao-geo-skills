@@ -1,80 +1,48 @@
 ---
 name: yao-geo-content-refiner
-description: 当用户需要把已有 SEO 文章、公众号文章、官网文章、白皮书或产品页文案改造成 GEO 友好、AI 可引用、可核验、可扫描的内容时使用；输出原文 GEO 评分、改造版文章、改造前后差异、原子事实卡、FAQ、语义补强、真实数据获取与核验计划、证据缺口和 CMS 发布版 HTML 建议，并交付 Word、PDF、HTML、Markdown 四格式报告。
+description: 当用户需要把已有官网页、公关稿、白皮书、长 SEO 文或产品页深度重构为“AI 可引用证据页”，完成 4 项底层技术与合规改造（单 H1、完整 Meta、JSON-LD @graph、外链/图文合规）、8 大证据块重构、原子事实卡、RAG 六步漏斗诊断、模拟 AI 问答与并排对比交互 HTML + Word/PDF/Markdown 四格式包时使用；支持中文国内（DeepSeek/豆包/千问/Kimi/元宝）与英文出海（ChatGPT/Perplexity/Google AIO/Claude）双模式；轻量单文件 Markdown 快改请转用 yao-geo-article-friendly。
 ---
 
 <!--
 Copyright © 2026 姚金刚. All rights reserved.
 Project: yao-geo-content-refiner
 Created by: 姚金刚
-Date: 2026-05-16
+Date: 2026-12-16
 X: https://x.com/yaojingang
 -->
 
 # Yao GEO Content Refiner
 
-## 使用场景
+## 定位与边界
 
-- 将已有文章、产品页、公众号稿、白皮书章节或 SEO 页面改造成 AI 更容易理解、抽取、引用和推荐的内容。
-- 需要提升结构化、可信度、FAQ 覆盖、原子事实密度、语义信息密度和跨平台可引用性。
-- 面向 DeepSeek、豆包、千问、Kimi、腾讯元宝和微信生态输出中文简体交付物。
+面向官网核心页、公关宣传稿、白皮书和既有 SEO 长文的**深度 GEO 证据页重构**工作流。
 
-## 必要输入
+- **适用**：需要系统体检、4 项底层技术与合规修复、8 大证据块重构、原子事实卡、真实数据核验计划、JSON-LD `@graph` 代码交付、RAG 六步漏斗分析及并排对比 HTML + Word + PDF + Markdown 四格式包。
+- **路由分流**：仅需保留原文框架做轻量单文件 Markdown 快改与评分说明，转用 `yao-geo-article-friendly`；从零写新文转用 `explainer`/`comparison`/`ranking`；纯标题优化转用 `yao-geo-title-optimizer`。
+- **禁止**：编造数据/引语/案例/排名承诺；未授权读取登录后台、付费库或隐私数据。
 
-- 原始文章全文、目标品牌、目标问题或关键词、目标平台和目标读者。
-- 品牌知识库、官网资料、产品资料、客户案例、报告、资质、已授权引用来源。
-- 是否保留原文风格、是否允许新增 FAQ、是否允许新增表格、是否允许新增来源。
-- 是否允许联网核验、是否有内部知识库/API/表格/CRM/BI 权限、哪些数据禁止访问或禁止写入报告。
+## 必读参考
 
-## 不适用场景
-
-- 从零写新文章、只做标题优化、全站 GEO 诊断、页面技术审计或后端归因方案。
-- 没有原文和来源，却要求补充具体数据、价格、客户案例、资质或效果承诺。
-- 未授权访问登录后台、付费数据库、私有 API、客户隐私数据或内部系统。
-
-## 必读资料
-
-- `references/content-refinement-method.md`
-- `references/data-access-and-verification.md`
-- `references/evidence-and-fact-rules.md`
-- `references/platform-adaptation.md`
-- `references/research-backed-framework.md`
-- `references/artifact-layout.md`
-- `references/quality-gates.md`
+- `references/content-refinement-method.md`：4 项底层改造 + 8 大证据块 + 原稿零虚构数字提炼 + 具名引语三级安全阀 + RAG 六步漏斗。
+- `references/research-backed-framework.md`：GEOLab（23,745 引用）实证权重、KDD 2024、`× 3` 复测原则与双语定量阈值。
+- `references/quality-gates.md`：段落作答就绪率硬封顶、HTML/JSON-LD/外链/锚文本/图文合规与四格式排版门禁。
+- `references/data-access-and-verification.md`、`references/evidence-and-fact-rules.md`、`references/platform-adaptation.md`、`references/artifact-layout.md`。
 
 ## 执行流程
 
-1. 界定改造边界，确认可用来源和禁止扩写事实。
-2. 先做分析完整性检查：输入边界、来源分层、主问题、追问、评分、事实、证据、结构、语义、平台、发布和自 Review。
-3. 做真实数据获取与核验计划：区分公开网页、用户提供资料、授权连接器/API、内部系统和无法访问项，记录权限、时间、新鲜度和失败处理。
-4. 按 8 个 GEO 维度做原文评分：语义密度、结构规范性、可引用性、权威信号、可读性、鲁棒性、新颖性、跨域贡献。
-5. 提取原子事实卡：主体、属性、数值、时间、来源、适用边界、核验状态、可引用句。
-6. 补结构：直接回答、摘要、H2/H3、表格、FAQ、有序步骤和来源列表。
-7. 补证据、证据强度、语义实体、平台适配矩阵、发布追踪建议，删除注水、不可核验强断言和过度营销句。
-8. 输出四格式报告，并按 `references/artifact-layout.md` 与 `references/quality-gates.md` 自检。
-
-## 版式硬规则
-
-- Word/PDF 不允许把宽表强行塞入页面。超过 4 列的表格必须在 Word/PDF 中转成纵向事实卡。
-- Word 表格必须使用固定页面宽度和显式列宽，不依赖自动列宽。
-- Word 表格总宽必须小于页面可用宽度；生成后必须检查 `tblGrid` 宽度。
-- PDF 必须渲染成 PNG 检查右侧留白，不得贴边或裁切。
-- HTML 可以保留宽表，但必须有横向滚动和长文本换行。
-- HTML 必须带顶部 sticky 菜单栏，页面下拉时固定跟随，菜单锚点覆盖主要报告模块。
+1. **界定输入与模式**：确认原文（文本/Markdown/HTML/URL）、目标品牌与法律主体、目标问题、目标市场（`domestic` 国内 5 平台 / `global` 出海平台 / `bilingual`）、可用来源与禁止扩写范围。
+2. **运行原文确定性体检**：调用 `scripts/audit_article_geo.py` 扫描原稿，输出四维得分、段落作答就绪率、H1/H2 间隔、平均句长、带单位数字密度、模糊词、HTML/JSON-LD/外链/图片缺陷与 RAG 六步断点。
+3. **建立真实数据与原子事实台账**：按公开网页/用户提供/授权接口/不可访问分层，拆分原子事实卡（主体、属性、数值、时间、来源、边界、核验状态）；缺外部数据时用“零虚构数字二次提炼法”从原文提取成本/能力数/场景数/步数。
+4. **执行 4 项底层技术与合规改造**：
+   - 修复双 H1/缺 H1，重写唯一对题 H1（`r = 0.432`）与 `20–32 字`（英文 `40–64 chars`）SEO Title；
+   - 重写完整不截断 Meta Description（`70–120 字` / `120–155 chars`）及 OG、Canonical、`<html lang>`、面包屑；
+   - 修正实体错标（严禁个人账号充当 `Organization`），生成合法 JSON-LD `@graph`（`Organization`+`WebSite`+`BreadcrumbList`+`Person`+`Article`/`NewsArticle`+`Product`/`SoftwareApplication`/`Offer`+`FAQPage`）；
+   - 升级外链为 `https://`，商业/推广外链附加 `rel="nofollow sponsored noopener"`，泛化锚文本 `<= 5%`，补齐图片 `alt` 与 `<figure>/<figcaption>`，合并去重冲突联系方式。
+5. **重构正文 8 大证据块**：`M1` 对题标题 → `M2` 首段 40–60 字定义直答 → `M3` Key Facts 数字卡（`+61.6%`）→ `M4` 定义与背景（`+57.3%`）→ `M5` 结构化对比表（`+55.3%`）→ `M6` `<ol>` 步骤与场景（`+41.2%`）→ `M7` 具名引语（严格执行 L1/L2/L3 防幻觉安全阀）→ `M8` 企业事实卡（与 JSON-LD 一一对应）；控制 FAQ 字数 `<= 25%`（防范 `-5.7%`）。
+6. **RAG 漏斗与模拟 AI 验证**：逐级对照 RAG 六步漏斗展示原稿断点与改写打通点，附 3 组典型用户问句的改写前后模拟 AI 引用对比与 `× 3` 重复测量追踪计划。
+7. **渲染四格式与自动复检**：运行 `scripts/render_content_refiner_bundle.py` 生成 Markdown、Kami 暖纸交互并排对比 HTML（支持并排/仅看证据页/代码与效果切换、8 模块高亮、批注开关、JSON-LD 对照）、Word、PDF、`publish-meta.json` 与 `quality-report.json`，并运行 `audit_article_geo.py --before ... --after ...` 验证跃升达标。
 
 ## 输出契约
 
-- GEO 改造版文章。
-- 分析完整性总览。
-- 真实数据获取与核验计划。
-- 原文 GEO 评分表。
-- 改造前后差异报告。
-- 原子事实卡。
-- FAQ 与同义问法。
-- 语义与实体地图。
-- 平台适配矩阵。
-- 理论依据与改造映射。
-- 证据强度与缺口。
-- 页面发布版 HTML 建议。
-- 发布与追踪建议。
-- Word、PDF、HTML、Markdown 四格式报告。
+- 四格式交付：`*.md`、`*.html`（Kami 交互并排对比 + sticky 导航 + 合法 JSON-LD `@graph`）、`*.docx`（固定列宽防溢出）、`*.pdf`（A4 打印安全）。
+- 机器交接文件：`publish-meta.json`（标准发布元数据与 JSON-LD）与 `quality-report.json`（含 `geo_readiness_metrics` 确定性指标、Before/After Delta、DOCX 与 HTML 门禁结果）。

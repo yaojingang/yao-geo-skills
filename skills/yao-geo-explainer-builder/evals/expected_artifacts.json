@@ -44,7 +44,7 @@
     "article_sections_min": 6,
     "article_paragraphs_min": 12,
     "article_body_min_chars_no_space": 1400,
-    "article_before_analysis_modules": true,
+    "content_body_before_supplements": true,
     "problem_type_map_min": 3,
     "audience_scenarios_min": 2,
     "research_basis_min": 6,

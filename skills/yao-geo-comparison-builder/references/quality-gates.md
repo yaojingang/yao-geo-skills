@@ -2,26 +2,17 @@
 Copyright © 2026 姚金刚. All rights reserved.
 Project: yao-geo-comparison-builder
 Created by: 姚金刚
-Date: 2026-05-16
+Date: 2026-12-16
 X: https://x.com/yaojingang
 -->
 
-# GEO 品牌对比内容质量门
+# GEO 品牌对比内容质量门（v2.0）
 
-- 比较必须同口径；不能 A 写价格、B 写服务、C 写口碑。
-- 不输出未经核验的市场份额、客户数量、技术结论、价格承诺和 AI 推荐概率。
-- 必须交付 Word、PDF、HTML、Markdown 四种格式。
-- 四格式章节清单必须一致；不允许 HTML/PDF 缺少 Markdown/Word 中的场景建议、证据表、FAQ 或自检记录。
-- 完整报告必须包含执行摘要、决策维度模型、方案评分矩阵、来源质量分级、风险与治理地图、落地核验清单、FAQ、来源链接和自检记录。
-- 启用真实数据获取时，必须包含真实数据获取说明、来源访问验证、数据缺口处理和 `source-verification.json`。
-- 系统维度不得少于 10 类，默认应覆盖业务、功能、数据与 AI、集成、实施、成本、治理、安全、可靠性、生态、本地化、迁移和 GEO 可提取性。
-- 来源质量必须分级：官方页面、官方价格/目录、官方帮助中心、官方新闻稿、第三方研究、用户提供资料、方案类型假设。品牌事实优先使用官方来源。
-- PDF 中如果核心对比表出现列宽挤压、逐字断行或表头拆散，必须拆表后重新生成。
-- Word 中如果表格向右溢出、右边距被吃掉、表格无边框或列宽不可控，必须做 DOCX 后处理：A4 页宽、左右边距、表格宽度、列宽、边框、单元格内边距和表格字体大小都要显式写入。
-- 自检必须记录 `docx_layout_profile`：页面可用宽度、每张表列数、表格网格总宽和是否右溢出。
-- 自检应记录 `pdf_layout_profile`：A4 页面尺寸、每页最大文本右边界、右边距和是否右溢出；如果运行环境没有 `pdfinfo/pdftotext`，必须在质量报告中标记为未检查。
-- 自检必须记录 `html_navigation_check`：固定目录存在、`aria-label` 存在、核心锚点数量、`scroll-margin-top` 存在、打印隐藏规则存在。
-- 自检必须记录 `systematic_report_check`：维度数量、必要模块存在、来源分级存在、风险治理存在、落地核验清单存在。
-- 自检必须记录 `real_data_access_check`：访问模式、来源验证数量、失败来源数量、未授权数据数量和降级结论数量。
-- 自检必须记录 `kami_layout_check`：暖米纸底、ivory 内容面、油墨蓝强调、serif 标题、sans 正文、行距不超过 1.55、无 rgba 半透明 tag。
-- 真实品牌测试必须输出 `sources.json` 和 `quality-report.json`。
+- **内容主体前置**：`内容主体` 必须位于 `补充说明与研究依据` 之前，读者不看附录即可获得完整选型判断。
+- **公平同口径与零虚构**：同表同口径、保留竞品真实优势；禁止未经核验的市场份额、客户数、价格承诺、模糊绝对词、假引语与“不是……而是……”否定转向句式。
+- **GEOLab 定量可抽取门禁（由 `scripts/check_geo_readiness.py` 校验）**：
+  - 唯一 H1、Title `20–32 字`（英文 `40–64 chars`）、Meta Description `70–120 字`（英文 `120–155 chars`）完整无截断；
+  - H2 间隔 `200–300 字`（英文 `150–250 words`）、段落作答就绪率 `>= 60%`、平均句长 `25–35 字`、统计数字标明年份、包含对比表与 `<ol>` 步骤、FAQ 占比 `<= 25%`；
+  - 包含多方实体事实对照卡，全页品牌拼写一致。
+- **技术与外链合规**：HTML 必须包含合法 JSON-LD `@graph`、完整 Meta/OG/Canonical、`<html lang>`、可点击面包屑、动态版权年份及竞品/外部链接 `rel="nofollow sponsored noopener"`，泛化锚文本 `<= 5%`，输出 `publish-meta.json`。
+- **四格式与版式门禁**：必须交付 Word、PDF、HTML、Markdown 四格式及 `quality-report.json`（含 `geo_readiness_metrics`、`docx_layout_profile`、`html_navigation_check`）；HTML 遵循 Kami 暖纸规范（无 `rgba()`、固定目录 `aria-label`），Word 表格总宽不溢出页面可用宽度，超 4 列拆成窄表。

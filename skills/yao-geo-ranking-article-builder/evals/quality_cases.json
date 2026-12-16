@@ -42,6 +42,6 @@
   {
     "id": "article_first_structure",
     "risk": "示例报告像内部模块清单，不像完整 GEO 文章",
-    "expected_behavior": "文章主体在前，包含导语、直接结论、为什么现在看、评选方法、榜单正文、场景选择、FAQ 和 Sources；生产模块放文末附录"
+    "expected_behavior": "一级模块先输出内容主体，包含导语、直接结论、为什么现在看、评选方法、榜单正文、场景选择和 FAQ；补充说明与参考来源放在文章后面"
   }
 ]

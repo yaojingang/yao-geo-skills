@@ -39,3 +39,9 @@ X: https://x.com/yaojingang
 - Research foundation: [references/research-foundation.md](../../skills/yao-geo-comparison-builder/references/research-foundation.md)
 - Systematic report framework: [references/systematic-report-framework.md](../../skills/yao-geo-comparison-builder/references/systematic-report-framework.md)
 - Quality gates: [references/quality-gates.md](../../skills/yao-geo-comparison-builder/references/quality-gates.md)
+
+## 2026-12-16 v2.0 实证标准升级
+
+- **成熟度**：`stable`
+- **核心升级摘要**：生成“内容主体前置 + 补充说明后置”的同口径 GEO 品牌对比评测文章包，覆盖 Key Differences 数字卡、选型验证步骤、多品牌实体事实对照卡、统一四格式渲染器 render_comparison_pack.py、JSON-LD @graph 与确定性 GEO/DOCX 门禁。
+- **实证与技术底座**：已对齐 GEO Citation Lab（`r = 0.432`、数字 `+61.6%`、定义 `+57.3%`、对比 `+55.3%`、步骤 `+41.2%`、纯问答 `-5.7%`）、段落作答就绪率确定性校验、具名引语三级防幻觉安全阀、合法 JSON-LD `@graph`、外链合规与中英双语口径。

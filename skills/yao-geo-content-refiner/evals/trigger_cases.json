@@ -1,12 +1,27 @@
 [
   {
-    "case": "旧文 GEO 改造",
-    "input": "把这篇官网文章改造成 GEO 友好内容，并输出 Word/PDF/HTML/Markdown。",
+    "case": "官网/PR旧文深度GEO重构与四格式交付",
+    "input": "把这篇官网文章改造成 GEO 可引用证据页，补全 JSON-LD、8 大证据块、并排对比 HTML 和 Word/PDF/Markdown 四格式报告。",
     "should_trigger": true
   },
   {
-    "case": "只做标题",
-    "input": "给这篇文章起 20 个标题。",
+    "case": "英文出海新闻稿深度证据页改造",
+    "input": "对这篇英文 PRFree 官网新闻稿做深度 GEO 重构，修复双 H1、截断 Meta、JSON-LD 错标与无 nofollow 外链，输出并排对比报告。",
+    "should_trigger": true
+  },
+  {
+    "case": "轻量单文件公众号快改（应路由给 yao-geo-article-friendly）",
+    "input": "帮我轻量优化这篇公众号草稿，保留原本风格，只输出一份 Markdown 改写稿、评分表和建议补充清单，不需要 Word/PDF 四件套。",
+    "should_trigger": false
+  },
+  {
+    "case": "只做标题优化（应路由给 yao-geo-title-optimizer）",
+    "input": "给这篇文章起 20 个 GEO 标题候选并做合规评分。",
+    "should_trigger": false
+  },
+  {
+    "case": "从零写新科普教程（应路由给 yao-geo-explainer-builder）",
+    "input": "帮我从零写一篇 2000 字的 B2B CRM 选型科普教程。",
     "should_trigger": false
   }
 ]

@@ -1,355 +1,400 @@
 {
-  "generated_at": "2026-05-21",
-  "file_existence": {
-    "markdown": true,
-    "html": true,
-    "docx": true,
-    "pdf": true,
-    "sources": true,
-    "source_verification": true,
-    "report_input": true,
-    "quality_report": true
-  },
-  "docx_zip_valid": true,
-  "pdf_magic_valid": true,
-  "section_consistency": {
-    "markdown_has_all_sections": true,
-    "html_has_all_sections": true,
-    "required_sections": [
-      "执行摘要",
-      "直接答案",
-      "测试场景",
-      "真实数据获取说明",
-      "比较口径",
-      "决策维度模型",
-      "能力与落地对比",
-      "证据与权衡对比",
-      "方案评分矩阵",
-      "来源质量分级",
-      "来源访问验证",
-      "风险与治理地图",
-      "国内 AI 平台适配",
-      "品牌段落",
-      "场景选择建议",
-      "落地核验清单",
-      "FAQ",
-      "证据锚点表",
-      "来源链接清单",
-      "合规边界",
-      "自检记录"
-    ]
-  },
-  "systematic_report_check": {
-    "dimension_count": 12,
-    "dimension_count_at_least_10": true,
-    "required_modules_present": true,
-    "has_decision_matrix": true,
-    "has_risk_governance_map": true,
-    "has_implementation_checklist": true
-  },
-  "source_quality_check": {
-    "source_count": 9,
-    "all_sources_have_level": true,
-    "all_sources_have_boundary": true,
-    "quality_tiers": [
-      "官方一手来源",
-      "官方产品页面",
-      "官方价格页",
-      "官方功能对比",
-      "官方帮助中心",
-      "官方新闻稿",
-      "官方版本对比",
-      "官方目录/条款"
-    ],
-    "official_sources_only_for_brand_facts": true
-  },
-  "real_data_access_check": {
-    "access_modes": [
-      "公共网页"
-    ],
-    "verification_records_count": 9,
-    "accessible_source_count": 9,
-    "failed_or_limited_source_count": 0,
-    "no_unauthorized_private_data": true,
-    "degraded_claims_required": false,
-    "source_verification_json_exists": true
-  },
-  "html_navigation_check": {
-    "sticky_nav_present": true,
-    "position_sticky_css": true,
-    "scroll_margin_top_css": true,
-    "print_hides_nav": true,
-    "anchor_count": 16,
-    "required_anchors_present": true
-  },
-  "kami_layout_check": {
-    "profile_applied": true,
-    "parchment_background": true,
-    "ivory_surface": true,
-    "ink_blue_accent": true,
-    "serif_headings": true,
-    "sans_body": true,
-    "line_height_within_kami": true,
-    "no_rgba": true
-  },
-  "evidence_check": {
-    "source_ids": [
-      "HS-01",
-      "HS-02",
-      "HS-03",
-      "HS-04",
-      "SF-01",
-      "SF-02",
-      "SF-03",
-      "ZO-01",
-      "ZO-02"
-    ],
-    "all_source_ids_mentioned": true,
-    "official_sources_only_for_brand_facts": true,
-    "self_built_marked_as_solution_type": true
-  },
-  "layout_check": {
-    "max_table_columns": 4,
-    "wide_tables_split": true,
-    "html_kami_parchment_background": true,
-    "fixed_table_layout": true,
-    "overflow_wrap_enabled": true,
-    "docx_layout_profile": {
-      "page_size": "A4",
-      "page_width_twips": 11906,
-      "usable_width_twips": 10106,
-      "right_margin_twips": 900,
-      "left_margin_twips": 900,
-      "tables": [
-        {
-          "index": 1,
-          "columns": 2,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 2,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 3,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 4,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 5,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 6,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 7,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 8,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 9,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 10,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 11,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 12,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 13,
-          "columns": 4,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        },
-        {
-          "index": 14,
-          "columns": 3,
-          "grid_width_sum_twips": 10100,
-          "usable_width_twips": 10106,
-          "overflows_right": false
-        }
-      ],
-      "right_overflow_detected": false
+  "skill_id": "yao-geo-comparison-builder",
+  "checked_at": "2026-12-16T19:53:00",
+  "passed": true,
+  "problems": [],
+  "files": {
+    "markdown": {
+      "path": "examples/hubspot-cn-demo/hubspot-cn-comparison-report.md",
+      "exists": true,
+      "bytes": 28532
     },
-    "pdf_layout_profile": {
-      "checked": true,
-      "pdfinfo_page_size": "595.276 x 841.89 pts (A4)",
-      "pages_checked": 15,
-      "pages": [
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 524.72,
-          "right_margin_pt": 70.56,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 529.46,
-          "right_margin_pt": 65.81,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 530.58,
-          "right_margin_pt": 64.7,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 525.11,
-          "right_margin_pt": 70.16,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 525.9,
-          "right_margin_pt": 69.37,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 519.53,
-          "right_margin_pt": 75.75,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 525.5,
-          "right_margin_pt": 69.77,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 521.71,
-          "right_margin_pt": 73.57,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 529.0,
-          "right_margin_pt": 66.27,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 532.57,
-          "right_margin_pt": 62.7,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 532.5,
-          "right_margin_pt": 62.78,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 526.87,
-          "right_margin_pt": 68.4,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 532.54,
-          "right_margin_pt": 62.74,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 532.41,
-          "right_margin_pt": 62.86,
-          "overflows_right": false
-        },
-        {
-          "page_width_pt": 595.28,
-          "page_height_pt": 841.89,
-          "max_text_x_pt": 521.57,
-          "right_margin_pt": 73.7,
-          "overflows_right": false
-        }
-      ],
-      "right_overflow_detected": false
+    "html": {
+      "path": "examples/hubspot-cn-demo/hubspot-cn-comparison-report.html",
+      "exists": true,
+      "bytes": 42592
+    },
+    "pdf": {
+      "path": "examples/hubspot-cn-demo/hubspot-cn-comparison-report.pdf",
+      "exists": true,
+      "bytes": 332565
+    },
+    "docx": {
+      "path": "examples/hubspot-cn-demo/hubspot-cn-comparison-report.docx",
+      "exists": true,
+      "bytes": 29970
+    },
+    "publish_meta": {
+      "path": "examples/hubspot-cn-demo/publish-meta.json",
+      "exists": true,
+      "bytes": 6495
     }
   },
-  "risk_check": {
-    "dynamic_price_caveat": true,
-    "china_landing_caveat": true,
-    "no_unverified_market_share_or_customer_count": true
+  "docx_layout_profile": {
+    "page_size": "A4",
+    "page_width_twips": 11906,
+    "usable_width_twips": 10106,
+    "right_margin_twips": 900,
+    "left_margin_twips": 900,
+    "tables": [
+      {
+        "index": 1,
+        "columns": 2,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 2,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 3,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 4,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 5,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 6,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 7,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 8,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 9,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 10,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 11,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 12,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 13,
+        "columns": 4,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      },
+      {
+        "index": 14,
+        "columns": 3,
+        "grid_width_sum_twips": 10100,
+        "usable_width_twips": 10106,
+        "overflows_right": false
+      }
+    ],
+    "right_overflow_detected": false
   },
-  "repair_log": [
-    "四格式由单一内容结构生成。",
-    "新增真实数据获取说明和 source-verification.json。",
-    "报告扩展到执行摘要、12 个决策维度、评分矩阵、来源分级、风险治理和落地清单。",
-    "HTML/PDF 按 Kami 长文档风格重排：暖米纸底、ivory 内容面、油墨蓝强调、serif 标题和 1.55 行距。",
-    "HTML 新增 sticky 固定目录、章节锚点和 scroll-margin-top。",
-    "长表拆成 4 列以内。",
-    "DOCX 后处理固定 A4 页宽、左右边距、表格总宽、显式列宽、暖灰边框和单元格内边距。",
-    "自建 CRM 标为方案类型。",
-    "价格表达改为价格可见性和访问日官方页面口径。"
-  ]
+  "html_navigation_check": {
+    "sticky_nav": true,
+    "aria_label": true,
+    "breadcrumb_nav": true,
+    "no_rgba": true
+  },
+  "geo_readiness_metrics": {
+    "schema_version": "2.0",
+    "format": "markdown",
+    "language": "zh",
+    "overall_score": 64,
+    "grade": "C",
+    "dimensions": {
+      "topic_alignment": 75,
+      "understandability": 52,
+      "citability_extractability": 50,
+      "technical_compliance": 100
+    },
+    "extractability_cap": 85,
+    "paragraph_readiness": {
+      "total_paragraphs": 16,
+      "direct_ready_count": 9,
+      "direct_ready_rate_pct": 56.2,
+      "rewritable_rate_pct": 43.8,
+      "low_density_rate_pct": 0.0,
+      "median_length": 79.5,
+      "min_length": 37,
+      "max_length": 265
+    },
+    "metrics": {
+      "body_units": 11071,
+      "optimal_length_ok": false,
+      "h1_count": 1,
+      "h2_count": 21,
+      "h3_count": 12,
+      "heading_hierarchy_continuous": true,
+      "h2_interval": 527.2,
+      "avg_sentence_length": 69.1,
+      "unit_number_count": 7,
+      "unit_number_density_per_1k": 0.63,
+      "undated_stat_paragraphs": 0,
+      "list_density": 0.2,
+      "faq_ratio": 0.0,
+      "vague_claim_hits": [],
+      "forbidden_pattern_hits": []
+    },
+    "evidence_blocks": {
+      "M1_query_aligned_h1": true,
+      "M2_direct_answer_lead": false,
+      "M3_key_facts_numbers": true,
+      "M4_definition_scope": false,
+      "M5_comparison_table": true,
+      "M6_ordered_steps": false,
+      "M7_attributed_quote": false,
+      "M8_entity_fact_card": false,
+      "completed_count": 3
+    },
+    "html_compliance": {
+      "title": "HubSpot CRM 中文 GEO 对比报告",
+      "title_zh_equiv": 14.5,
+      "meta_description_len": 46,
+      "meta_truncated": false,
+      "lang_attr": "zh-CN",
+      "has_viewport": false,
+      "has_canonical": true,
+      "has_breadcrumb_nav": false,
+      "og_tags": {
+        "og:type": "article",
+        "og:title": "HubSpot CRM 中文 GEO 对比报告",
+        "og:description": "国内 AI 平台适配示例：HubSpot、Salesforce、Zoho CRM 与自建 CRM 怎么选",
+        "og:site_name": "HubSpot",
+        "og:image": "",
+        "og:url": "https://www.hubspot.com/products/crm"
+      },
+      "json_ld": {
+        "count": 1,
+        "valid_count": 1,
+        "invalid_count": 0,
+        "types": [
+          "Answer",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage",
+          "ListItem",
+          "Organization",
+          "Person",
+          "Question",
+          "WebPage",
+          "WebSite"
+        ],
+        "org_has_same_as": true,
+        "org_has_legal_or_alt": true,
+        "org_has_contact": false,
+        "author_username_stub": false,
+        "has_speakable": false,
+        "has_offer": false
+      },
+      "http_insecure_links": 0,
+      "external_missing_nofollow": 0,
+      "generic_anchor_ratio": 0.0,
+      "tracking_internal_links": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "images_missing_figcaption": 0,
+      "images_missing_dimensions": 0,
+      "has_visible_date": true,
+      "copyright_stale": false
+    },
+    "issues": [
+      {
+        "severity": "critical",
+        "dimension": "topic_alignment",
+        "issue": "Opening lead lacks a concise definition and direct answer",
+        "fix": "Lead with 40–60 words/chars stating entity, category, and core differentiator."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Title length is 14.5 zh-equiv (target 20–32)",
+        "fix": "Keep title within 20–32 Chinese chars (40–64 English chars) with core keyword first."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Meta Description length/truncation issue (46 chars)",
+        "fix": "Rewrite Meta Description as a complete, non-truncated conclusion."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Insufficient H2 segmentation (21 H2s, avg interval 527.2)",
+        "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
+      },
+      {
+        "severity": "info",
+        "dimension": "understandability",
+        "issue": "Missing unified Entity Fact Card",
+        "fix": "Add a verified Entity Fact Card synced 1:1 with JSON-LD."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Low unit-bearing number density (0.63/1k)",
+        "fix": "Extract verifiable cost, capability count, scenario count, or dated stats (+61.6% factor)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Missing clear category/entity definition block",
+        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "No ordered step list (<ol> = 0)",
+        "fix": "Add numbered actionable steps (+41.2% factor)."
+      },
+      {
+        "severity": "info",
+        "dimension": "citability_extractability",
+        "issue": "No attributed blockquote with speaker name and role",
+        "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
+      },
+      {
+        "severity": "info",
+        "dimension": "citability_extractability",
+        "issue": "Paragraph answer-readiness is 56.2% (extractability capped at 85)",
+        "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
+      }
+    ],
+    "rag_funnel": [
+      {
+        "step": "01",
+        "name": "理解问题 (Query Understanding)",
+        "status": "pass",
+        "detail": "H1=1, query_aligned=True"
+      },
+      {
+        "step": "02",
+        "name": "扩展子查询 (Sub-Query Expansion)",
+        "status": "gap",
+        "detail": "tables=14, steps=0, faq_ratio=0.0"
+      },
+      {
+        "step": "03",
+        "name": "检索候选 (Candidate Retrieval)",
+        "status": "pass",
+        "detail": "meta_len=46, http_links=0"
+      },
+      {
+        "step": "04",
+        "name": "重排筛选 (Reranking & Trust)",
+        "status": "gap",
+        "detail": "json_ld_types=['Answer', 'Article', 'BreadcrumbList', 'FAQPage', 'ListItem', 'Organization', 'Person', 'Question', 'WebPage', 'WebSite'], entity_card=False"
+      },
+      {
+        "step": "05",
+        "name": "抽取片段 (Passage Extraction)",
+        "status": "gap",
+        "detail": "ready_rate=56.2%, num_density=0.63/1k"
+      },
+      {
+        "step": "06",
+        "name": "生成并引用 (Generate & Cite)",
+        "status": "gap",
+        "detail": "overall=64, vague_hits=0"
+      }
+    ]
+  },
+  "html_geo_compliance": {
+    "title": "HubSpot CRM 中文 GEO 对比报告",
+    "title_zh_equiv": 14.5,
+    "meta_description_len": 46,
+    "meta_truncated": false,
+    "lang_attr": "zh-CN",
+    "has_viewport": true,
+    "has_canonical": true,
+    "has_breadcrumb_nav": true,
+    "og_tags": {
+      "og:type": "article",
+      "og:title": "HubSpot CRM 中文 GEO 对比报告",
+      "og:description": "国内 AI 平台适配示例：HubSpot、Salesforce、Zoho CRM 与自建 CRM 怎么选",
+      "og:site_name": "HubSpot",
+      "og:url": "https://www.hubspot.com/products/crm"
+    },
+    "json_ld": {
+      "count": 1,
+      "valid_count": 1,
+      "invalid_count": 0,
+      "types": [
+        "Answer",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "Organization",
+        "Person",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ],
+      "org_has_same_as": true,
+      "org_has_legal_or_alt": true,
+      "org_has_contact": false,
+      "author_username_stub": false,
+      "has_speakable": false,
+      "has_offer": false
+    },
+    "http_insecure_links": 0,
+    "external_missing_nofollow": 2,
+    "generic_anchor_ratio": 0.0,
+    "tracking_internal_links": 0,
+    "images_total": 0,
+    "images_missing_alt": 0,
+    "images_missing_figcaption": 0,
+    "images_missing_dimensions": 0,
+    "has_visible_date": true,
+    "copyright_stale": false
+  }
 }

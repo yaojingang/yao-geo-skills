@@ -1,84 +1,53 @@
-# GEO Article Transformation Method
+<!--
+Copyright © 2026 姚金刚. All rights reserved.
+Project: yao-geo-article-friendly
+Created by: 姚金刚
+Date: 2026-12-16
+X: https://x.com/yaojingang
+-->
 
-This method converts an existing article into a GEO and AI-search-friendly article while preserving the original meaning.
+# GEO Article Transformation Method (Empirical v2.0)
 
-## Depth Modes
+This method lightly transforms an existing article into a GEO and AI-search-friendly draft while preserving the original thesis, facts, and voice.
 
-- `light`: optimize evidence readiness and structure only; keep the original style close.
-- `standard`: default mode; improve all weighted dimensions with conservative additions.
-- `deep`: restructure more aggressively and add verified external evidence when the user asks for research-backed enrichment.
+## Depth & Market Modes
 
-For long articles over roughly 5,000 Chinese characters or 3,000 English words, work section by section, then produce one consolidated score and change report.
+- `light`: optimize opening direct answer, heading cadence, and evidence labels while keeping prose close to original.
+- `standard` (default): improve all empirical 100-point dimensions with conservative, source-bound structural enhancements.
+- `deep`: stronger restructuring plus verified external evidence when explicitly requested (if full 4-format side-by-side HTML/Word/PDF report or full page JSON-LD overhaul is needed, hand off to `yao-geo-content-refiner`).
+- Market mode: `domestic` (DeepSeek / 豆包 / 千问 / Kimi / 元宝, Chinese thresholds) or `global` (ChatGPT / Perplexity / Google AIO / Claude, English thresholds).
 
-## Phase 1: Source-Bound Analysis
+## 100-Point Empirical Scoring Model
 
-Create a brief inventory before rewriting:
+Grounded in GEO Citation Lab (602 prompts / 23,745 citations: semantic alignment `r = 0.432`, numbers `+61.6%`, definitions `+57.3%`, comparisons `+55.3%`, steps `+41.2%`, pure Q&A `-5.7%`) and KDD 2024 GEO (`30%–40%` from citations, statistics, and quotes):
 
-- Core claims and conclusions.
-- Existing evidence: data, quotes, cases, source links, methodology, and examples.
-- Information density: key facts, named entities, dates, definitions, and concrete claims.
-- Structure: title hierarchy, summaries, paragraph logic, tables, steps, conclusion, and FAQ readiness.
-- Reusable citation material: passages that can become quote blocks, data bullets, tables, or FAQ answers.
+| Dimension | Weight | Empirical Basis & Checkpoints |
+| --- | ---: | --- |
+| 语义对题与首段直答 | 18 | `r = 0.432`：标题对题、首段 40–60 字定义+直答、覆盖核心用户问句 |
+| 量化数字与数据口径 | 15 | `+61.6%`：带单位数字密度（>= 4/千字）、统计年份明确、Key Facts 速览（零虚构二次提炼） |
+| 定义与段落可抽取度 | 15 | `+57.3%`：每 200–300 字 H2、段长 25–200 字、**段落作答就绪率 >= 60%**（`<20%` 本项封顶 8/15，`<40%` 封顶 11/15） |
+| 结构化对比与步骤块 | 12 | `+55.3%` & `+41.2%`：适用场景具备对比表 `<table>` 与有序步骤 `<ol>`，列表密度 >= 0.43 |
+| 具名引语与可信来源 | 15 | KDD 2024：来源可追溯 + 遵守 L1/L2/L3 具名引语安全阀（绝不编造） |
+| 实体一致与权威信号 | 10 | 品牌/主体/产品拼写统一、作者/机构/官网与文末轻量实体卡、可选轻量 JSON-LD |
+| 表达流畅与短句可读 | 10 | 平均句长 25–35 字（英文 15–22 words）、术语首次定义、清除空洞营销词 |
+| 新鲜度与边界稳健 | 5 | 可见更新日期、明确适用边界与限制条件、合理关联邻近概念 |
+| **风险扣分项** | **penalty** | 纯问答占比 `>25%`（`-5.7%` 风险）、模糊绝对词、编造数据/引语、HTML 缺陷（双 H1/截断 Meta/HTTP 链接/无 nofollow 外链/缺 alt） |
 
-## Phase 2: GEO Gap Diagnosis
+## Core Transformation Rules
 
-Score the article against this 99-point weighted base model, then normalize the summary score to 100 after applying any risk-control penalty:
+### 1. Title & Publish Metadata (Keep Original + Offer Upgrade)
+- Keep the original title for comparison; always provide `1–3` query-aligned title options (`20–32 字` zh / `40–64 chars` en), a non-truncated Meta Description (`70–120 字` zh / `120–155 chars` en), and a paste-ready lightweight JSON-LD (`Article` + `Organization` + optional `FAQPage`).
 
-| Layer | Dimension | Weight |
-| --- | --- | ---: |
-| Evidence citation layer | Authoritative direct quotes | 16 |
-| Evidence citation layer | Statistical data completeness | 14 |
-| Evidence citation layer | Citability and traceable sources | 13 |
-| Structure understanding layer | Heading hierarchy, summary, steps, tables, FAQ | 12 |
-| Expression layer | Fluency, transitions, paragraph balance | 10 |
-| Semantic matching layer | Entity coverage, question coverage, semantic density | 8 |
-| Trust layer | Author, organization, method, experience, limitations | 8 |
-| Professional expression layer | Accurate and consistent terminology | 6 |
-| Robustness layer | Multi-source support, boundaries, counter-cases, update date | 5 |
-| Cross-domain layer | Links to adjacent domains and transferable scenarios | 4 |
-| Readability layer | Plain expression, short paragraphs, term explanations | 3 |
-| Risk control | No keyword stuffing, no over-optimization, no fabrication | penalty |
+### 2. Zero-Fabrication Number Extraction & Evidence Labels
+- Label provenance when helpful: `原文支持`, `外部已核验`, `建议补充`.
+- When external stats are absent, extract verifiable internal numbers from the source (cost/friction, capability count, scenario count, step count) for `Key Facts`.
+- Never invent studies, percentages, sample sizes, dates, or quotes; place gaps in `[建议补充来源/口径/引语：...]`.
 
-Prioritize the first five dimensions, which carry 65 points, but do not sacrifice source fidelity or readability to chase a score.
+### 3. 3-Tier Attributed Quote Safety Valve
+- `L1`: Real attributed quote supplied or verified -> render `<blockquote>`.
+- `L2`: Source contains official vision + named contact -> draft `<blockquote>` explicitly tagged `【待发言人确认署名与原话】`.
+- `L3`: No speaker/quote -> omit from body and list in `需要用户补充或确认的内容`.
 
-## Phase 3: Transformation Rules
-
-### Evidence And Citability
-
-- Convert vague claims into source-ready statements only when the original article already supports them.
-- Preserve original links, report names, expert names, samples, time ranges, and data口径.
-- If a claim needs a source but none is available, write `[建议补充来源：...]`.
-- If a statistic needs sample size, time range, geography, or method, write `[建议补充数据口径：...]`.
-- If an expert view is only paraphrased, write `[建议补充原文引语：...]`.
-- Do not invent named studies, fake percentages, sample sizes, report dates, quotes, or institutions.
-
-### Structure
-
-- Add a clear H1, 3-5 bullet core summary, and a logical H2/H3 hierarchy.
-- Use numbered steps for processes and tables only when comparison is the main job.
-- Add a conclusion that restates the article's real answer, not a new claim.
-- Add FAQ only from questions the original article can answer; unsupported answers belong in `建议补充`.
-
-### Expression And Semantics
-
-- Split overlong paragraphs and merge fragments that repeat the same point.
-- Use transition sentences only when they clarify logic.
-- Expand important entities and concepts enough for retrieval, but avoid keyword stuffing.
-- Define important terms on first use, then keep naming consistent.
-
-### Authority And Robustness
-
-- Add author, institution, method, scenario, limitation, and update-date signals only when they are known or clearly marked as suggestions.
-- Add boundary notes for claims that depend on industry, market, article type, audience, or date.
-- Connect to adjacent domains such as SEO, content marketing, knowledge management, and RAG only when the original topic supports the connection.
-
-## Verification Checklist
-
-Before returning the artifact, verify:
-
-- All original core claims are preserved.
-- No unsupported data, quote, source, case, or ranking guarantee was stated as fact.
-- Every key fact is labeled or traceable.
-- The first five weighted dimensions were meaningfully improved.
-- The final article remains readable and natural.
-- All `建议补充` items are listed in the change notes.
+### 4. Micro-Structure & HTML Lightweight Checks
+- Keep FAQ share `<= 25%` of body text; split paragraphs > 200 zh chars (120 en words) and long sentences > 45 zh chars (28 en words).
+- When input is `.html`/`.htm`, run `scripts/check_article_friendly.py` to flag duplicate H1, truncated Meta, `http://` links, external links missing `rel="nofollow sponsored noopener"`, generic anchor ratio `> 5%`, and images missing `alt`/`figcaption`.

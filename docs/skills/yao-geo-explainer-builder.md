@@ -41,3 +41,9 @@
 - `skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.docx`
 - `skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/deliverables/acme-sleep-geo-explainer.pdf`
 - `skills/yao-geo-explainer-builder/examples/acme-sleep-demo/rendered/quality-report.json`
+
+## 2026-12-16 v2.0 实证标准升级
+
+- **成熟度**：`stable`
+- **核心升级摘要**：生成“内容主体前置 + 补充说明后置”的完整 GEO 科普/教程文章，内置 GEOLab 8 大证据块、段落作答就绪率确定性体检、具名引语三级防幻觉安全阀、Article+HowTo+FAQPage JSON-LD @graph、publish-meta.json 与 Kami 四格式包。
+- **实证与技术底座**：已对齐 GEO Citation Lab（`r = 0.432`、数字 `+61.6%`、定义 `+57.3%`、对比 `+55.3%`、步骤 `+41.2%`、纯问答 `-5.7%`）、段落作答就绪率确定性校验、具名引语三级防幻觉安全阀、合法 JSON-LD `@graph`、外链合规与中英双语口径。

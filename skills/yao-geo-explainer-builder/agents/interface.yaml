@@ -41,7 +41,7 @@ outputs:
   - quality_report
 quality_gates:
   - core_answer_80_to_120_chars
-  - complete_article_before_analysis_modules
+  - content_body_before_supplements
   - article_body_complete_length
   - section_parity_across_markdown_html_docx
   - numbered_how_to_steps

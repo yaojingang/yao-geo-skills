@@ -37,3 +37,9 @@
 - [执行方法](../../skills/yao-geo-article-friendly/references/geo-article-transformation-method.md)
 - [输出契约](../../skills/yao-geo-article-friendly/references/geo-output-contract.md)
 - [输出风险说明](../../skills/yao-geo-article-friendly/reports/output-risk-profile.md)
+
+## 2026-12-16 v2.0 实证标准升级
+
+- **成熟度**：`stable`
+- **核心升级摘要**：面向公众号/博客/日常草稿的单文件轻量 GEO 友好化改写，保留原标题同时输出对题标题与轻量 Meta/JSON-LD 套件，采用 100 分 GEOLab 实证权重、check_article_friendly.py 确定性自检、零虚构三级标签与轻量 RAG 断点示意。
+- **实证与技术底座**：已对齐 GEO Citation Lab（`r = 0.432`、数字 `+61.6%`、定义 `+57.3%`、对比 `+55.3%`、步骤 `+41.2%`、纯问答 `-5.7%`）、段落作答就绪率确定性校验、具名引语三级防幻觉安全阀、合法 JSON-LD `@graph`、外链合规与中英双语口径。

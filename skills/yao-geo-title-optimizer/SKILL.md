@@ -1,135 +1,50 @@
 ---
 name: yao-geo-title-optimizer
-description: Use when Chinese content teams need GEO title candidates, scoring, compliance review, or title-to-article mapping for articles, pages, FAQs, comparisons, and topic hubs.
+description: 当内容团队需要为文章、FAQ、对比页、榜单页或专题页生成 GEO 标题候选库、基于 GEOLab 实证权重（对题度 r=0.432）做评分与合规过滤、输出“SEO Title + 唯一 H1 + Meta Description + OG + JSON-LD headline”头部元数据套件，并完成“标题 → 8 大证据块文章结构”映射与四格式报告时使用；支持中文国内（DeepSeek/豆包/千问/Kimi/元宝）与英文出海（ChatGPT/Perplexity/Google AIO/Claude）双模式；不用于纯文字润色、全文改写或通用品牌口号。
 ---
 
 <!--
 Copyright © 2026 姚金刚. All rights reserved.
 Project: yao-geo-title-optimizer
 Created by: 姚金刚
-Date: 2026-05-16
+Date: 2026-12-16
 X: https://x.com/yaojingang
 -->
 
-# yao-geo-title-optimizer
+# Yao GEO Title Optimizer
 
-Use this skill when the user needs GEO title generation, title optimization, title scoring, title compliance checks, or title-to-article-structure mapping for Chinese content production.
+## 定位与边界
 
-Do not use this skill for plain copyediting, finished article proofreading, brand slogan creation, or generic SEO metadata when the user does not need a GEO title system.
+- **适用**：GEO 标题库生成、公关发布型标题重构、多维加权评分、合规与防关键词蚕食检测、头部元数据套件输出及“标题 → 8 大证据块结构”映射。
+- **不适用**：全文改写（转 `yao-geo-content-refiner` 或 `yao-geo-article-friendly`）、整篇科普/对比/榜单正文生成（转对应 builder）、纯文案润色或品牌 Slogan 创作。
 
-## Inputs
+## 输入要求
 
-- Core keyword, question set, brand, competitors, target article type, region, and project date.
-- Whether year or month anchors are allowed.
-- Brand knowledge, competitor knowledge, industry dimensions, evidence sources, and compliance banned terms.
-- Target domestic AI platforms, especially DeepSeek, Kimi, Doubao, Yuanbao, and Tongyi Qianwen.
-- Optional real-data inputs: public URLs, local customer documents, exported platform answers, CMS fields, and evidence snapshots produced by `scripts/collect_yao_geo_title_evidence.py`.
+- 核心词、目标问句集、品牌与竞品、目标文章类型、区域与市场模式（`domestic` 国内 / `global` 出海 / `bilingual`）、项目日期、是否允许年份/月份锚点。
+- 品牌与行业资料、合规禁用词及可选真实数据输入（公开 URL 可运行 `scripts/collect_yao_geo_title_evidence.py` 生成证据快照）。
 
-## GEO Title Logic
+## 核心逻辑与实证权重
 
-1. Parse the main entity, user intent, scenario limit, and decision goal.
-2. Select title structures from list, comparison, decision, recommendation, how-to, brand validation, FAQ, and topic-hub types.
-3. Build a systematic analysis layer before writing titles: authoritative references, analysis dimensions, entity-intent matrix, evidence freshness, platform interpretation assumptions, and coverage gaps.
-4. Run real-data readiness checks: public URL reachability, evidence source freshness, unavailable private data, and platform sampling gaps.
-5. Generate varied title candidates that cover decision words, scenario hooks, evaluation dimensions, question wording, and risk-avoidance wording.
-6. Apply brand isolation. Neutral list, comparison, horizontal review, recommendation, and procurement titles must not contain the target brand or competitor names unless the user explicitly asks for branded comparison.
-7. Apply compliance filtering. Do not use unsupported absolute claims or unsupported recency claims such as "best", "latest", "first", "only", "authoritative", "industry standard", "guaranteed inclusion", or equivalent Chinese terms.
-8. Score titles on intent match, entity clarity, differentiation, citation potential, compliance, and freshness.
-9. Map each title to an article structure, evidence blocks, FAQ prompts, platform sampling plan, and publication checks.
+1. **解析实体、意图与 RAG Step 1/2 断点**：锁定主实体、用户核心问句、场景约束与子查询扩展方向。
+2. **打破公关自嗨标题**：将“某公司发布某产品”式标题重构为“核心问句词/品类 + 关键差异点前置 + 品牌”结构（`r = 0.432` 最强预测因子）。
+3. **双语长度与防蚕食规则**：
+   - 中文 Title `20–32 字`，Meta Description `70–120 字` 完整结论（不截断）；
+   - 英文 Title `40–64 chars`（按半字折算 `20–32`），Meta Description `120–155 chars` 完整结论；
+   - 保证 `Title / 唯一 H1 / 首段` 主题一致，同站多页防标题重复与关键词蚕食。
+4. **品牌隔离与合规拦截**：中立榜单、对比、评测、选购类标题禁止出现目标品牌或竞品名（除非明确要求品牌对比）；拦截无证据绝对词（最佳/第一/唯一/保证收录等）与禁用否定转向句式。
+5. **GEOLab 实证加权评分**：`intent_match` 占 **30%**（对齐 `r = 0.432`）、`citation_potential` **18%**、`entity_clarity` **16%**、`differentiation` **16%**、`compliance` **12%**、`freshness` **8%**。
+6. **映射 8 大证据块与 `× 3` 采样**：每条入选标题必须映射到正文配套证据块——首段 40–60 字定义句、Key Facts 数字卡（`+61.6%`）、定义背景（`+57.3%`）、对比表（`+55.3%`）、有序步骤（`+41.2%`）、具名引语、企业事实卡与克制 FAQ（占比 `<= 25%`，防范纯问答 `-5.7%`）；平台验证遵循 `× 3` 重复测量原则。
 
-Reference framework: [Systematic Reporting Framework](references/systematic-reporting-framework.md).
+参考框架：[Systematic Reporting Framework](references/systematic-reporting-framework.md)。
 
-## Domestic Platform Adaptation
+## 平台双模式适配
 
-- Yuanbao and Doubao: prefer natural Chinese questions and concrete user scenarios.
-- Tongyi Qianwen and Kimi: prefer clear dimensions, evidence/source orientation, and long-form structure.
-- DeepSeek: prefer logical decision titles with explicit judgment chains.
-- Domestic platforms often treat the title, summary, and first paragraph as the primary understanding entry, so titles should expose the main entity, intent, scene, comparison dimension, and supported time anchor.
+- **国内模式（`domestic`）**：元宝/豆包偏自然中文问句与生活/业务场景；千问/Kimi 偏清晰维度、来源编号与长文结构；DeepSeek 偏因果判断链与权重框架。
+- **出海模式（`global`）**：ChatGPT Search 偏直答结论+定价/规格前置；Perplexity 偏量化对比维度；Google AI Overviews 偏单 H1 清晰问句与 E-E-A-T。
 
-## Time Anchor Rules
+## 渲染与交接契约
 
-- Year and month anchors require support from the project date or evidence freshness.
-- Do not create false recency. If evidence is not fresh enough, move the date into the evidence table instead of the title.
-- Avoid batch-level title templates that only swap keywords.
-
-## Four-Format Output
-
-Always produce the report quartet:
-
-- Markdown: complete reviewable source.
-- HTML: white background, fixed table layout, explicit print styles, no viewport overflow.
-- Word DOCX: fixed A4 page size, fixed table widths, no right overflow, and no nine-column title candidate tables.
-- PDF: rendered from the HTML print layout, with page margins, repeatable table headers, and breakable long text.
-
-## Renderer Contract
-
-The renderer expects a completed report JSON, not a raw keyword brief. Build the report JSON from the user's brief before running `scripts/render_yao_geo_title_optimizer.py`.
-
-Required report fields:
-
-- `output_stem`, `report_title`, `generated_at`, `project`
-- `title_candidates`, `compliance_checks`, `structure_map`, `self_review`
-- `data_source_audit`, `platform_sampling_plan`, `reference_frameworks`, `analysis_dimensions`, `entity_intent_matrix`, `coverage_gaps`, `publication_checklist`
-
-Required project fields:
-
-- `name`, `module`, `priority`, `project_date`, `region`, `audience`
-- `target_platforms`, `article_types`, `allow_year_anchor`, `allow_month_anchor`
-
-Required title fields:
-
-- `id`, `title`, `type`, `intent`, `scenario`, `platform_fit`, `why_it_works`, `rewrite_advice`, `scores`
-- `scores.intent_match`, `scores.entity_clarity`, `scores.differentiation`, `scores.citation_potential`, `scores.compliance`, `scores.freshness`
-
-Recommended depth fields:
-
-- `title_pattern_library`
-- `evidence_sources`
-- `evidence_snapshot_path`
-- `platform_adaptation`
-- `scenario_selection`
-
-### Real Data Collection
-
-The skill can work with real data when the operator supplies public URLs, local files, or platform exports. For public URLs, run:
-
-```bash
-python3 scripts/collect_yao_geo_title_evidence.py --input examples/<case>/report_input.json --output examples/<case>/evidence_snapshot.json
-```
-
-This produces a lightweight evidence snapshot with status code, final URL, sampled byte count, SHA-256 sample hash, page title, meta description, H1, and fetch timestamp. It does not bypass authentication, paywalls, robots controls, or platform anti-bot rules.
-
-Domestic AI platform answers are not automatically collected by this script. For DeepSeek, Kimi, Doubao, Yuanbao, and Tongyi Qianwen, use API access or manual exports and record the query, answer, timestamp, account/region, and citation behavior in the report input.
-
-### Word Layout Standard
-
-Word is the strictest artifact. Follow these rules:
-
-- Use A4 portrait with explicit page margins.
-- Keep every table grid width below the usable page width.
-- Render title candidates as per-title cards or narrow key-value tables instead of wide nine-column tables.
-- Insert break opportunities into URLs, long English product names, and long mixed strings.
-- Run a DOCX structural check before completion: parse `word/document.xml`, compare `w:tblGrid/w:gridCol` totals against page width minus margins, and fail on any overflow.
-
-### PDF/HTML Layout Standard
-
-- Use `table-layout: fixed`, `overflow-wrap: anywhere`, and `word-break: break-word`.
-- HTML reports must include a sticky navigation menu that follows the page while scrolling and links to the major report sections.
-- Keep print CSS explicit with A4 margins and smaller table typography.
-- Avoid page-width tables with unbreakable URL or product-name cells.
-- For wide analytical tables, allow wrapping and avoid row-level page-break rules that create large blank areas.
-
-## Quality Gate
-
-Before returning files, perform self-review and repair:
-
-- Confirm all four report files exist.
-- Confirm the DOCX is a valid zip package.
-- Confirm the PDF starts with a valid PDF header, can be parsed, and has at least one page.
-- Confirm all DOCX tables fit within the usable page width.
-- Confirm the report includes depth sections for references, analysis dimensions, entity-intent matrix, coverage gaps, and publication checklist.
-- Confirm the report includes data source audit and platform sampling plan.
-- Confirm HTML includes sticky navigation and section anchors.
-- Confirm neutral titles follow brand isolation.
-- Confirm banned or unsupported authority terms are absent.
-- Confirm output language is Simplified Chinese when the user asks for domestic AI platform examples.
+调用 `scripts/render_yao_geo_title_optimizer.py --input <report_input.json> --output-dir <dir>` 产出：
+- 四格式报告：`.md`、`.html`（白底 + sticky 导航 + Meta/OG + JSON-LD `@graph`）、`.docx`（固定列宽防溢出）、`.pdf`（A4 打印安全）；
+- 跨 Skill 交接包：`title-packages.json`（每条候选的 `seo_title` / `h1` / `meta_description` / `og` / `json_ld_headline` / `required_evidence_blocks`，可供 `explainer`/`comparison`/`ranking` 直接消费）；
+- 自动质检报告：`quality-report.json`（包含字数区间、标题重复/蚕食相似度、公关标题警告、Meta 截断、合规词、禁用句式、DOCX 表格宽度与 PDF 页数验证）。

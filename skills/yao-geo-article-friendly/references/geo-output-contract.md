@@ -1,89 +1,87 @@
-# GEO Output Contract
+<!--
+Copyright © 2026 姚金刚. All rights reserved.
+Project: yao-geo-article-friendly
+Created by: 姚金刚
+Date: 2026-12-16
+X: https://x.com/yaojingang
+-->
 
-Return the default artifact in Markdown unless the user asks for another format.
+# GEO Output Contract (v2.0)
 
-## 1. 改造后的完整文章
+Return one structured Markdown document unless the user explicitly asks to save a file.
+
+## 1. 发布元数据与标题优化建议（轻量套件）
+
+- **原标题（留痕）**：`...`
+- **推荐对题标题（20–32 字 / 英文 40–64 chars，1–3 个）**：
+  1. `...`
+- **Meta Description（70–120 字 / 英文 120–155 chars 完整结论）**：`...`
+- **轻量 JSON-LD 粘贴片段**（可直接放入页面 `<head>`）：
+
+```json
+{"@context":"https://schema.org","@type":"Article","headline":"...","description":"...","dateModified":"YYYY-MM-DD"}
+```
+
+## 2. 改造后的完整文章
 
 ```markdown
-# 优化后的文章标题
+# 选定主标题（唯一 H1）
 
-## 核心要点摘要
-- ...
-- ...
-- ...
+> **一句话直答**：40–60 字清晰定义主体、品类与核心差异点（零抒情套话）。
 
-## 正文
+## 关键数字速览（Key Facts）
+- **数字 1**：说明（标明口径/年份，零虚构）
+- **数字 2**：说明
 
-### ...
+## 问句式小标题 1（每 200–300 字分段）
+...（60–120 字结论+事实短段）
 
-## 结论
+## 对比与选型参考（原文支持对比时输出）
+| 评估维度 | 方案 A | 替代方案 B |
+| --- | --- | --- |
 
-## FAQ
+## 操作步骤（原文含流程时输出）
+1. ...
+2. ...
+
+## 常见问题（FAQ，正文占比 <= 25%）
 **Q1: ...**
-A: ...
+A: 1–3 句直接结论。
 
 ---
-**内容更新时间**：YYYY-MM-DD 或 [建议补充更新时间]
-**证据边界**：说明哪些内容来自原文、哪些为外部核验、哪些仍需补充。
+## 轻量实体与证据边界卡
+- **主体/品牌**：全称（简称）｜官网 HTTPS
+- **作者与更新日期**：署名或 `[建议补充作者]`｜`YYYY-MM-DD`
+- **证据边界**：说明 `原文支持`、`外部已核验` 与 `建议补充` 范围
 ```
 
-Only include a table of contents when the article is long enough that it helps scanning.
+## 3. GEO 优化度评分（100 分实证制 + 确定性指标）
 
-## 2. GEO优化度评分
+附 `scripts/check_article_friendly.py` 实测核心指标（段落作答就绪率、H2 间隔、平均句长、带单位数字密度、FAQ 占比、模糊词数）：
 
-Use this table shape:
-
-| 维度 | 权重 | 改造前 | 改造后 | 主要依据 |
+| 维度 | 权重 | 改造前 | 改造后 | 确定性依据与主要改动 |
 | --- | ---: | ---: | ---: | --- |
-| 权威原文引语 | 16 | X | X | ... |
-| 统计数据完整性 | 14 | X | X | ... |
-| 可引用性/可信来源 | 13 | X | X | ... |
-| 结构规范性 | 12 | X | X | ... |
-| 表达流畅度 | 10 | X | X | ... |
-| 语义密度 | 8 | X | X | ... |
-| 权威信号 | 8 | X | X | ... |
-| 专业术语 | 6 | X | X | ... |
-| 鲁棒性/多源支撑 | 5 | X | X | ... |
-| 跨域连接 | 4 | X | X | ... |
-| 易懂表达 | 3 | X | X | ... |
-| 风险项 | penalty | 说明 | 说明 | ... |
+| 语义对题与首段直答 | 18 | X | X | ... |
+| 量化数字与数据口径 | 15 | X | X | ... |
+| 定义与段落可抽取度 | 15 | X | X | 段落作答就绪率 X% -> Y% |
+| 结构化对比与步骤块 | 12 | X | X | ... |
+| 具名引语与可信来源 | 15 | X | X | ... |
+| 实体一致与权威信号 | 10 | X | X | ... |
+| 表达流畅与短句可读 | 10 | X | X | ... |
+| 新鲜度与边界稳健 | 5 | X | X | ... |
+| 风险扣分（纯问答/模糊词/HTML） | penalty | -X | 0 | ... |
 
-The positive weights total 99. Normalize the final summary to `/100` after applying any risk penalty, and briefly state the normalization if the user needs numeric rigor.
+- **综合评分**：改造前 `XX/100` -> 改造后 `XX/100`（提升 `+XX`）
 
-Then summarize:
+## 4. 改造执行说明 & 轻量 RAG 断点示意
 
-- 综合评分：改造前 `XX/100` -> 改造后 `XX/100`
-- 提升幅度：`+XX`
-- 高权重项改造结论：1-3 sentences.
+- 按 `对题与元数据` / `可抽取与结构` / `证据与实体` / `表达与合规` 四类归纳改动。
+- 给出 **1–2 个典型用户问句** 的“改写前落选原因 vs 改写后命中抽取片段”简明示意。
 
-## 3. 改造执行说明
+## 5. 需要用户补充或确认的内容
 
-Group changes by purpose:
+逐条列出所有 `[建议补充...]` 项（含 L3 缺失引语、缺年份数据口径、未验证外部链接等）。
 
-- `结构层面`: headings, summary, FAQ, tables, steps, paragraph reordering.
-- `证据层面`: source labels, quote suggestions, data口径, traceable facts.
-- `表达层面`: transitions, paragraph balance, term definitions, readability.
-- `语义层面`: entity expansion, question coverage, adjacent domains.
+## 6. 改造风险提示
 
-Use concrete counts only when you can count them reliably. Otherwise use specific locations and examples.
-
-## 4. 需要用户补充或确认的内容
-
-List every unsupported but useful addition:
-
-```markdown
-1. 第X节：[建议补充来源] ...
-2. 第X节：[建议补充数据口径] ...
-3. 第X节：[建议确认术语] ...
-```
-
-If there are no supplement items, state that all material was grounded in the supplied article or verified sources.
-
-## 5. 改造风险提示
-
-Mention only real risks, such as:
-
-- 原文数据缺少来源，已保守保留或标注。
-- 某些术语解释基于行业通识，需要用户确认行业口径。
-- 深度改写改变了段落顺序，核心观点已保留但叙事节奏变化明显。
-- 外部来源因时效性可能需要后续复核。
+仅列出真实风险（如原文数据缺少外部来源、HTML 模板需配合补全 `canonical`/`nofollow`、时效性复核日期）。

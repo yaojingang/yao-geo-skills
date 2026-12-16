@@ -1,9 +1,10 @@
 {
   "id": "yao-geo-content-refiner",
-  "version": "0.4.0",
+  "name": "Yao GEO Content Refiner",
+  "version": "0.5.0",
+  "maturity": "stable",
   "status": "active",
-  "maturity": "beta",
-  "updated_at": "2026-05-21",
-  "layout_profile": "kami-editorial-white-fixed-width-docx-wide-table-cards-sticky-html-nav",
-  "formats": ["markdown", "html", "docx", "pdf"]
+  "category": "content-refinement",
+  "entry": "SKILL.md",
+  "updated_at": "2026-12-16"
 }

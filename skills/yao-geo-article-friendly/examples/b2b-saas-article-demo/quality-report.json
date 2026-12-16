@@ -1,0 +1,356 @@
+{
+  "before": {
+    "schema_version": "2.0",
+    "format": "markdown",
+    "language": "zh",
+    "overall_score": 61,
+    "grade": "C",
+    "dimensions": {
+      "topic_alignment": 75,
+      "understandability": 57,
+      "citability_extractability": 41,
+      "technical_compliance": 94
+    },
+    "extractability_cap": 55,
+    "paragraph_readiness": {
+      "total_paragraphs": 3,
+      "direct_ready_count": 0,
+      "direct_ready_rate_pct": 0.0,
+      "rewritable_rate_pct": 100.0,
+      "low_density_rate_pct": 0.0,
+      "median_length": 66,
+      "min_length": 64,
+      "max_length": 100
+    },
+    "metrics": {
+      "body_units": 254,
+      "optimal_length_ok": false,
+      "h1_count": 1,
+      "h2_count": 0,
+      "h3_count": 0,
+      "heading_hierarchy_continuous": true,
+      "h2_interval": 254.0,
+      "avg_sentence_length": 49.8,
+      "unit_number_count": 0,
+      "unit_number_density_per_1k": 0.0,
+      "undated_stat_paragraphs": 0,
+      "list_density": 0.0,
+      "faq_ratio": 0.0,
+      "vague_claim_hits": [
+        "行业领先",
+        "显著提升"
+      ],
+      "forbidden_pattern_hits": []
+    },
+    "evidence_blocks": {
+      "M1_query_aligned_h1": true,
+      "M2_direct_answer_lead": false,
+      "M3_key_facts_numbers": false,
+      "M4_definition_scope": true,
+      "M5_comparison_table": false,
+      "M6_ordered_steps": false,
+      "M7_attributed_quote": false,
+      "M8_entity_fact_card": false,
+      "completed_count": 2
+    },
+    "html_compliance": {
+      "title": "某云协作平台正式发布全新版本，助力企业数字化转型",
+      "title_zh_equiv": 23.5,
+      "meta_description_len": 0,
+      "meta_truncated": false,
+      "lang_attr": "",
+      "has_viewport": false,
+      "has_canonical": false,
+      "has_breadcrumb_nav": false,
+      "og_tags": {},
+      "json_ld": {
+        "count": 0,
+        "valid_count": 0,
+        "invalid_count": 0,
+        "types": [],
+        "org_has_same_as": false,
+        "org_has_legal_or_alt": false,
+        "org_has_contact": false,
+        "author_username_stub": false,
+        "has_speakable": false,
+        "has_offer": false
+      },
+      "http_insecure_links": 0,
+      "external_missing_nofollow": 0,
+      "generic_anchor_ratio": 0.0,
+      "tracking_internal_links": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "images_missing_figcaption": 0,
+      "images_missing_dimensions": 0,
+      "has_visible_date": false,
+      "copyright_stale": false
+    },
+    "issues": [
+      {
+        "severity": "critical",
+        "dimension": "topic_alignment",
+        "issue": "Opening lead lacks a concise definition and direct answer",
+        "fix": "Lead with 40–60 words/chars stating entity, category, and core differentiator."
+      },
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Missing Meta Description",
+        "fix": "Add a complete 70–120 zh / 120–155 en char summary sentence."
+      },
+      {
+        "severity": "info",
+        "dimension": "understandability",
+        "issue": "No valid JSON-LD structured data found",
+        "fix": "Output JSON-LD @graph with Organization, Article/Product, BreadcrumbList, and FAQPage."
+      },
+      {
+        "severity": "info",
+        "dimension": "understandability",
+        "issue": "Missing unified Entity Fact Card",
+        "fix": "Add a verified Entity Fact Card synced 1:1 with JSON-LD."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Low unit-bearing number density (0.0/1k)",
+        "fix": "Extract verifiable cost, capability count, scenario count, or dated stats (+61.6% factor)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "No structured comparison table (<table> = 0)",
+        "fix": "Add a structured comparison table (+55.3% factor)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "No ordered step list (<ol> = 0)",
+        "fix": "Add numbered actionable steps (+41.2% factor)."
+      },
+      {
+        "severity": "info",
+        "dimension": "citability_extractability",
+        "issue": "No attributed blockquote with speaker name and role",
+        "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Found 2 vague/hype phrases: 行业领先, 显著提升",
+        "fix": "Replace promotional adjectives with verifiable facts and unit-bearing metrics."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Paragraph answer-readiness is 0.0% (extractability capped at 55)",
+        "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
+      },
+      {
+        "severity": "info",
+        "dimension": "technical_compliance",
+        "issue": "No visible publication or update date found",
+        "fix": "Display explicit publish/update date and sync datePublished/dateModified in JSON-LD."
+      }
+    ],
+    "rag_funnel": [
+      {
+        "step": "01",
+        "name": "理解问题 (Query Understanding)",
+        "status": "pass",
+        "detail": "H1=1, query_aligned=True"
+      },
+      {
+        "step": "02",
+        "name": "扩展子查询 (Sub-Query Expansion)",
+        "status": "gap",
+        "detail": "tables=0, steps=0, faq_ratio=0.0"
+      },
+      {
+        "step": "03",
+        "name": "检索候选 (Candidate Retrieval)",
+        "status": "gap",
+        "detail": "meta_len=0, http_links=0"
+      },
+      {
+        "step": "04",
+        "name": "重排筛选 (Reranking & Trust)",
+        "status": "gap",
+        "detail": "json_ld_types=[], entity_card=False"
+      },
+      {
+        "step": "05",
+        "name": "抽取片段 (Passage Extraction)",
+        "status": "gap",
+        "detail": "ready_rate=0.0%, num_density=0.0/1k"
+      },
+      {
+        "step": "06",
+        "name": "生成并引用 (Generate & Cite)",
+        "status": "gap",
+        "detail": "overall=61, vague_hits=2"
+      }
+    ]
+  },
+  "after": {
+    "schema_version": "2.0",
+    "format": "markdown",
+    "language": "zh",
+    "overall_score": 91,
+    "grade": "A",
+    "dimensions": {
+      "topic_alignment": 100,
+      "understandability": 85,
+      "citability_extractability": 84,
+      "technical_compliance": 100
+    },
+    "extractability_cap": 100,
+    "paragraph_readiness": {
+      "total_paragraphs": 6,
+      "direct_ready_count": 5,
+      "direct_ready_rate_pct": 83.3,
+      "rewritable_rate_pct": 16.7,
+      "low_density_rate_pct": 0.0,
+      "median_length": 81.0,
+      "min_length": 43,
+      "max_length": 103
+    },
+    "metrics": {
+      "body_units": 2384,
+      "optimal_length_ok": true,
+      "h1_count": 1,
+      "h2_count": 12,
+      "h3_count": 0,
+      "heading_hierarchy_continuous": true,
+      "h2_interval": 198.7,
+      "avg_sentence_length": 71.2,
+      "unit_number_count": 43,
+      "unit_number_density_per_1k": 18.04,
+      "undated_stat_paragraphs": 0,
+      "list_density": 0.62,
+      "faq_ratio": 0.07,
+      "vague_claim_hits": [
+        "行业领先",
+        "显著提升"
+      ],
+      "forbidden_pattern_hits": []
+    },
+    "evidence_blocks": {
+      "M1_query_aligned_h1": true,
+      "M2_direct_answer_lead": true,
+      "M3_key_facts_numbers": true,
+      "M4_definition_scope": true,
+      "M5_comparison_table": true,
+      "M6_ordered_steps": true,
+      "M7_attributed_quote": false,
+      "M8_entity_fact_card": true,
+      "completed_count": 7
+    },
+    "html_compliance": {
+      "title": "1. 发布元数据与标题优化建议（轻量套件）",
+      "title_zh_equiv": 18.5,
+      "meta_description_len": 0,
+      "meta_truncated": false,
+      "lang_attr": "",
+      "has_viewport": false,
+      "has_canonical": false,
+      "has_breadcrumb_nav": false,
+      "og_tags": {},
+      "json_ld": {
+        "count": 1,
+        "valid_count": 1,
+        "invalid_count": 0,
+        "types": [
+          "Article",
+          "Organization",
+          "Person"
+        ],
+        "org_has_same_as": true,
+        "org_has_legal_or_alt": true,
+        "org_has_contact": false,
+        "author_username_stub": false,
+        "has_speakable": false,
+        "has_offer": false
+      },
+      "http_insecure_links": 0,
+      "external_missing_nofollow": 0,
+      "generic_anchor_ratio": 0.0,
+      "tracking_internal_links": 0,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "images_missing_figcaption": 0,
+      "images_missing_dimensions": 0,
+      "has_visible_date": true,
+      "copyright_stale": false
+    },
+    "issues": [
+      {
+        "severity": "warning",
+        "dimension": "understandability",
+        "issue": "Missing Meta Description",
+        "fix": "Add a complete 70–120 zh / 120–155 en char summary sentence."
+      },
+      {
+        "severity": "info",
+        "dimension": "citability_extractability",
+        "issue": "No attributed blockquote with speaker name and role",
+        "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
+      },
+      {
+        "severity": "warning",
+        "dimension": "citability_extractability",
+        "issue": "Found 2 vague/hype phrases: 行业领先, 显著提升",
+        "fix": "Replace promotional adjectives with verifiable facts and unit-bearing metrics."
+      }
+    ],
+    "rag_funnel": [
+      {
+        "step": "01",
+        "name": "理解问题 (Query Understanding)",
+        "status": "pass",
+        "detail": "H1=1, query_aligned=True"
+      },
+      {
+        "step": "02",
+        "name": "扩展子查询 (Sub-Query Expansion)",
+        "status": "pass",
+        "detail": "tables=2, steps=3, faq_ratio=0.07"
+      },
+      {
+        "step": "03",
+        "name": "检索候选 (Candidate Retrieval)",
+        "status": "gap",
+        "detail": "meta_len=0, http_links=0"
+      },
+      {
+        "step": "04",
+        "name": "重排筛选 (Reranking & Trust)",
+        "status": "pass",
+        "detail": "json_ld_types=['Article', 'Organization', 'Person'], entity_card=True"
+      },
+      {
+        "step": "05",
+        "name": "抽取片段 (Passage Extraction)",
+        "status": "pass",
+        "detail": "ready_rate=83.3%, num_density=18.04/1k"
+      },
+      {
+        "step": "06",
+        "name": "生成并引用 (Generate & Cite)",
+        "status": "gap",
+        "detail": "overall=91, vague_hits=2"
+      }
+    ]
+  },
+  "delta": {
+    "overall_score": 30,
+    "topic_alignment": 25,
+    "understandability": 28,
+    "citability_extractability": 43,
+    "technical_compliance": 6,
+    "evidence_blocks": 5,
+    "direct_ready_rate_pct": 83.3,
+    "issues_resolved": 8
+  }
+}

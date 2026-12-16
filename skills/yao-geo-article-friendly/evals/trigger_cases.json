@@ -1,21 +1,26 @@
 [
   {
-    "case": "existing article GEO rewrite",
-    "input": "把这篇文章改造成 GEO/AI 搜索友好版本，并输出评分和改造说明。",
+    "case": "轻量单文件公众号/博客 AI 友好化",
+    "input": "把这篇文章轻量改造成 GEO/AI 搜索友好版本，保留原本风格，输出一份 Markdown 改写稿、评分表和建议补充清单。",
     "should_trigger": true
   },
   {
-    "case": "local article path",
-    "input": "使用这个 Markdown 文件做 GEO 文章 AI 友好化改造：/path/to/article.md",
+    "case": "本地 Markdown 文件轻量改写",
+    "input": "对这个本地 Markdown 草稿做轻量 GEO 友好化优化：/path/to/article.md",
     "should_trigger": true
   },
   {
-    "case": "new article from topic only",
+    "case": "官网/PR深度重构与四格式并排对比（应路由给 yao-geo-content-refiner）",
+    "input": "把这篇官网产品页深度重构成 8 大证据页，输出并排对比交互 HTML、Word、PDF、Markdown 四件套、完整 JSON-LD 和原子事实卡。",
+    "should_trigger": false
+  },
+  {
+    "case": "从零写新文章（应路由给 yao-geo-explainer-builder）",
     "input": "帮我从零写一篇 GEO 教程文章。",
     "should_trigger": false
   },
   {
-    "case": "legal compliance audit",
+    "case": "合规与法律审计",
     "input": "检查这篇文章是否存在合规和法律风险。",
     "should_trigger": false
   }

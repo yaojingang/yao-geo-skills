@@ -16,10 +16,14 @@ import json
 import os
 import re
 import shutil
+import sys
 import zipfile
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as xml_escape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_geo_readiness as geo_checker
 
 SENSITIVE = {"健康", "金融", "法律", "收益", "安全", "医疗", "保险", "投资"}
 RISKY = {"保证": "通常可以帮助", "100%": "不应承诺绝对比例", "最安全": "安全边界更清晰", "稳赚": "收益存在不确定性", "唯一选择": "可选方案之一", "必须购买": "可作为候选方案", "行业第一": "较有代表性的候选方案"}
@@ -47,7 +51,13 @@ MINIMUMS = {
 }
 REQUIRED_HEADINGS = [
     "核心摘要",
-    "完整GEO文章",
+    "内容主体",
+    "补充说明",
+    "内容设计与读者意图",
+    "证据、真实数据与事实核验",
+    "术语、步骤与选择框架",
+    "品牌植入与平台复用",
+    "参考来源",
     "分析结论速览",
     "内容地图",
     "问题类型与意图矩阵",
@@ -200,43 +210,85 @@ def section_spec(data: dict[str, Any]) -> list[dict[str, Any]]:
         ["可信与合规", "误区校正、敏感领域边界、待确认项和来源账本"],
         ["发布与复用", "平台适配、结构化数据建议、衡量信号和迭代缺口"],
     ]
+    data_status_rows = [[key, value] for key, value in {
+        "当前数据状态": data["data_availability"].get("status", "未声明"),
+        "已可使用数据": data["data_availability"].get("usable_data", "未声明"),
+        "仍缺数据": data["data_availability"].get("missing_data", "未声明"),
+        "可生成结论": data["data_availability"].get("safe_conclusion", "仅生成通用科普和待确认项"),
+        "下一步动作": data["data_availability"].get("next_action", "补充官网、产品文档、帮助中心或可验证行业资料"),
+    }.items()]
     return [
         {"title": "核心摘要", "blocks": [("lead", data["core_answer"])]},
-        {"title": "完整GEO文章", "blocks": article_blocks(data)},
-        {"title": "分析结论速览", "blocks": [("table", ["维度", "结论", "落地动作"], analysis_rows, [2100, 3800, 3738])]},
-        {"title": "内容地图", "blocks": [("table", ["模块", "交付内容"], content_map, [2200, 7438])]},
-        {"title": "问题类型与意图矩阵", "blocks": [("table", ["问题类型", "典型用户问法", "内容策略", "承接模块"], [[i.get("type", ""), i.get("user_question", ""), i.get("content_strategy", ""), i.get("output_module", "")] for i in data["problem_type_map"]], [1500, 3000, 3100, 2038])]},
-        {"title": "读者场景与任务边界", "blocks": [("table", ["读者/场景", "任务", "需要的信息", "成功指标"], [[i.get("segment", ""), i.get("scenario", ""), i.get("needs", ""), i.get("success_metric", "")] for i in data["audience_scenarios"]], [2000, 2400, 3200, 2038])]},
-        {"title": "研究依据与GEO设计原则", "blocks": [("table", ["研究或标准", "可用结论", "内容设计规则"], [[i["paper"], i["finding"], i["design_rule"]] for i in data["research_basis"]], [2700, 3300, 3638])]},
-        {"title": "来源可信度与证据分级", "blocks": [("table", ["待支撑结论", "证据等级", "来源", "置信度", "需复核项"], [[i.get("claim", ""), i.get("evidence_level", ""), i.get("source", ""), i.get("confidence", ""), i.get("verification_needed", "")] for i in data["evidence_assessment"]], [2400, 1500, 2300, 1100, 2338])]},
-        {"title": "真实数据接入状态", "blocks": [("table", ["字段", "状态"], [[key, value] for key, value in {
-            "当前数据状态": data["data_availability"].get("status", "未声明"),
-            "已可使用数据": data["data_availability"].get("usable_data", "未声明"),
-            "仍缺数据": data["data_availability"].get("missing_data", "未声明"),
-            "可生成结论": data["data_availability"].get("safe_conclusion", "仅生成通用科普和待确认项"),
-            "下一步动作": data["data_availability"].get("next_action", "补充官网、产品文档、帮助中心或可验证行业资料"),
-        }.items()], [2600, 7038])]},
-        {"title": "真实数据采集计划", "blocks": [("table", ["来源类型", "示例", "采集方式", "报告用途"], [[i.get("source_type", ""), i.get("source_examples", ""), i.get("acquisition_method", ""), i.get("use_in_report", "")] for i in data["data_source_plan"]], [1900, 3000, 2500, 2238])]},
-        {"title": "事实核验矩阵", "blocks": [("table", ["待核验事实", "当前状态", "需要来源", "安全表达"], [[i.get("fact", ""), i.get("current_status", ""), i.get("source_required", ""), i.get("fallback_expression", "")] for i in data["fact_verification_matrix"]], [2700, 1800, 2700, 2438])]},
-        {"title": "关键前提", "blocks": [("table", ["字段", "说明"], [[i["key"], i["value"]] for i in data["key_values"]], [1800, 7838])]},
-        {"title": "实体与术语地图", "blocks": [("table", ["实体/术语", "角色", "消歧说明", "证据或边界"], [[i.get("entity", ""), i.get("role", ""), i.get("disambiguation", ""), i.get("evidence", "")] for i in data["entity_map"]], [1900, 1900, 3200, 2638])]},
-        {"title": "定义与边界", "blocks": [("list", [f"{i['term']}：{i['definition']}" for i in data["definitions"]])]},
-        {"title": "原理说明", "blocks": [("list", [f"{i['title']}：{i['explanation']}" for i in data["principles"]])]},
-        {"title": "How-to 步骤清单", "blocks": [("numbered", [f"{i['title']}：{i['action']} 检查点：{i.get('check', '')}" for i in data["steps"]])]},
-        {"title": "操作前检查清单", "blocks": [("table", ["检查项", "检查方法", "通过标准"], [[i.get("check", ""), i.get("method", ""), i.get("pass_rule", "")] for i in data["pre_publish_checks"]], [2300, 3700, 3638])]},
-        {"title": "选择标准", "blocks": [("table", ["标准", "判断方法", "适用场景", "风险"], [[i["criterion"], i["how_to_judge"], i["suitable_for"], i["risk"]] for i in data["selection_criteria"]], [1700, 2900, 2600, 2438])]},
-        {"title": "决策路径与适用人群", "blocks": [("table", ["条件", "建议路径", "理由", "下一步"], [[i.get("condition", ""), i.get("recommendation", ""), i.get("why", ""), i.get("next_step", "")] for i in data["decision_paths"]], [2300, 2600, 2800, 1938])]},
-        {"title": "常见误区", "blocks": [("table", ["误区", "正确理解", "风险"], [[i["mistake"], i["correction"], i["risk"]] for i in data["misconceptions"]], [3000, 3300, 3338])]},
-        {"title": "示例与品牌适用场景", "blocks": example_blocks},
-        {"title": "FAQ", "blocks": [("qa", [(i["question"], i["answer"]) for i in data["faq"]])]},
-        {"title": "术语表", "blocks": [("table", ["术语", "解释"], [[i["term"], i["definition"]] for i in data["glossary"]], [1800, 7838])]},
-        {"title": "品牌自然植入建议", "blocks": [("table", ["位置", "建议表达", "理由"], [[i["position"], i["suggestion"], i["reason"]] for i in data["brand_insertions"]], [2000, 4200, 3438])]},
-        {"title": "国内平台适配", "blocks": [("table", ["平台", "适配建议"], [[i["platform"], i["adaptation"]] for i in data["platform_notes"]], [1800, 7838])]},
-        {"title": "结构化数据与可复用模块", "blocks": [("table", ["模块/Schema", "使用场景", "必备字段", "注意事项"], [[i.get("type", ""), i.get("use_case", ""), i.get("required_fields", ""), i.get("caveat", "")] for i in data["schema_recommendations"]], [2100, 2600, 2700, 2238])]},
-        {"title": "效果衡量与复用建议", "blocks": [("table", ["信号", "衡量方法", "复盘频率"], [[i.get("signal", ""), i.get("method", ""), i.get("cadence", "")] for i in data["measurement_plan"]], [2200, 4800, 2638])]},
-        {"title": "内容缺口与迭代建议", "blocks": [("table", ["缺口", "影响", "补充建议"], [[i.get("gap", ""), i.get("why_it_matters", ""), i.get("suggested_fix", "")] for i in data["content_gap_opportunities"]], [2700, 3300, 3638])]},
-        {"title": "合规边界与待确认项", "blocks": [("list", notes or ["当前未发现额外合规边界；仍需在正式发布前核验品牌事实和行业来源。"])]},
-        {"title": "来源账本", "blocks": [("table", ["来源", "定位", "日期", "用途"], [[i.get("label", ""), i.get("locator", ""), i.get("date", ""), i.get("usage", "")] for i in data["sources"]], [2300, 3500, 1200, 2638])]},
+        {"title": "内容主体", "blocks": article_blocks(data)},
+        {"title": "补充说明", "blocks": [
+            ("p", "以下内容用于说明文章的生成依据、真实数据状态、事实核验边界、平台复用方式和参考来源。读者只想获取科普答案时，可以先阅读“内容主体”；需要审校、发布或二次复用时，再查看这些补充说明。"),
+        ]},
+        {"title": "内容设计与读者意图", "blocks": [
+            ("h3", "分析结论速览"),
+            ("table", ["维度", "结论", "落地动作"], analysis_rows, [2100, 3800, 3738]),
+            ("h3", "内容地图"),
+            ("table", ["模块", "交付内容"], content_map, [2200, 7438]),
+            ("h3", "问题类型与意图矩阵"),
+            ("table", ["问题类型", "典型用户问法", "内容策略", "承接模块"], [[i.get("type", ""), i.get("user_question", ""), i.get("content_strategy", ""), i.get("output_module", "")] for i in data["problem_type_map"]], [1500, 3000, 3100, 2038]),
+            ("h3", "读者场景与任务边界"),
+            ("table", ["读者/场景", "任务", "需要的信息", "成功指标"], [[i.get("segment", ""), i.get("scenario", ""), i.get("needs", ""), i.get("success_metric", "")] for i in data["audience_scenarios"]], [2000, 2400, 3200, 2038]),
+        ]},
+        {"title": "证据、真实数据与事实核验", "blocks": [
+            ("h3", "研究依据与GEO设计原则"),
+            ("table", ["研究或标准", "可用结论", "内容设计规则"], [[i["paper"], i["finding"], i["design_rule"]] for i in data["research_basis"]], [2700, 3300, 3638]),
+            ("h3", "来源可信度与证据分级"),
+            ("table", ["待支撑结论", "证据等级", "来源", "置信度", "需复核项"], [[i.get("claim", ""), i.get("evidence_level", ""), i.get("source", ""), i.get("confidence", ""), i.get("verification_needed", "")] for i in data["evidence_assessment"]], [2400, 1500, 2300, 1100, 2338]),
+            ("h3", "真实数据接入状态"),
+            ("table", ["字段", "状态"], data_status_rows, [2600, 7038]),
+            ("h3", "真实数据采集计划"),
+            ("table", ["来源类型", "示例", "采集方式", "报告用途"], [[i.get("source_type", ""), i.get("source_examples", ""), i.get("acquisition_method", ""), i.get("use_in_report", "")] for i in data["data_source_plan"]], [1900, 3000, 2500, 2238]),
+            ("h3", "事实核验矩阵"),
+            ("table", ["待核验事实", "当前状态", "需要来源", "安全表达"], [[i.get("fact", ""), i.get("current_status", ""), i.get("source_required", ""), i.get("fallback_expression", "")] for i in data["fact_verification_matrix"]], [2700, 1800, 2700, 2438]),
+        ]},
+        {"title": "术语、步骤与选择框架", "blocks": [
+            ("h3", "关键前提"),
+            ("table", ["字段", "说明"], [[i["key"], i["value"]] for i in data["key_values"]], [1800, 7838]),
+            ("h3", "实体与术语地图"),
+            ("table", ["实体/术语", "角色", "消歧说明", "证据或边界"], [[i.get("entity", ""), i.get("role", ""), i.get("disambiguation", ""), i.get("evidence", "")] for i in data["entity_map"]], [1900, 1900, 3200, 2638]),
+            ("h3", "定义与边界"),
+            ("list", [f"{i['term']}：{i['definition']}" for i in data["definitions"]]),
+            ("h3", "原理说明"),
+            ("list", [f"{i['title']}：{i['explanation']}" for i in data["principles"]]),
+            ("h3", "How-to 步骤清单"),
+            ("numbered", [f"{i['title']}：{i['action']} 检查点：{i.get('check', '')}" for i in data["steps"]]),
+            ("h3", "操作前检查清单"),
+            ("table", ["检查项", "检查方法", "通过标准"], [[i.get("check", ""), i.get("method", ""), i.get("pass_rule", "")] for i in data["pre_publish_checks"]], [2300, 3700, 3638]),
+            ("h3", "选择标准"),
+            ("table", ["标准", "判断方法", "适用场景", "风险"], [[i["criterion"], i["how_to_judge"], i["suitable_for"], i["risk"]] for i in data["selection_criteria"]], [1700, 2900, 2600, 2438]),
+            ("h3", "决策路径与适用人群"),
+            ("table", ["条件", "建议路径", "理由", "下一步"], [[i.get("condition", ""), i.get("recommendation", ""), i.get("why", ""), i.get("next_step", "")] for i in data["decision_paths"]], [2300, 2600, 2800, 1938]),
+            ("h3", "常见误区"),
+            ("table", ["误区", "正确理解", "风险"], [[i["mistake"], i["correction"], i["risk"]] for i in data["misconceptions"]], [3000, 3300, 3338]),
+        ]},
+        {"title": "品牌植入与平台复用", "blocks": [
+            ("h3", "示例与品牌适用场景"),
+            *example_blocks,
+            ("h3", "FAQ"),
+            ("qa", [(i["question"], i["answer"]) for i in data["faq"]]),
+            ("h3", "术语表"),
+            ("table", ["术语", "解释"], [[i["term"], i["definition"]] for i in data["glossary"]], [1800, 7838]),
+            ("h3", "品牌自然植入建议"),
+            ("table", ["位置", "建议表达", "理由"], [[i["position"], i["suggestion"], i["reason"]] for i in data["brand_insertions"]], [2000, 4200, 3438]),
+            ("h3", "国内平台适配"),
+            ("table", ["平台", "适配建议"], [[i["platform"], i["adaptation"]] for i in data["platform_notes"]], [1800, 7838]),
+            ("h3", "结构化数据与可复用模块"),
+            ("table", ["模块/Schema", "使用场景", "必备字段", "注意事项"], [[i.get("type", ""), i.get("use_case", ""), i.get("required_fields", ""), i.get("caveat", "")] for i in data["schema_recommendations"]], [2100, 2600, 2700, 2238]),
+            ("h3", "效果衡量与复用建议"),
+            ("table", ["信号", "衡量方法", "复盘频率"], [[i.get("signal", ""), i.get("method", ""), i.get("cadence", "")] for i in data["measurement_plan"]], [2200, 4800, 2638]),
+            ("h3", "内容缺口与迭代建议"),
+            ("table", ["缺口", "影响", "补充建议"], [[i.get("gap", ""), i.get("why_it_matters", ""), i.get("suggested_fix", "")] for i in data["content_gap_opportunities"]], [2700, 3300, 3638]),
+        ]},
+        {"title": "参考来源", "blocks": [
+            ("h3", "合规边界与待确认项"),
+            ("list", notes or ["当前未发现额外合规边界；仍需在正式发布前核验品牌事实和行业来源。"]),
+            ("h3", "来源账本"),
+            ("table", ["来源", "定位", "日期", "用途"], [[i.get("label", ""), i.get("locator", ""), i.get("date", ""), i.get("usage", "")] for i in data["sources"]], [2300, 3500, 1200, 2638]),
+        ]},
     ]
 
 
@@ -268,7 +320,52 @@ def table_html(headers: list[str], rows: list[list[Any]]) -> str:
     return f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
+def assemble_publish_meta(data: dict[str, Any]) -> dict[str, Any]:
+    pm = dict(data.get("publish_meta") or {})
+    brand = pm.get("site_name") or data.get("target_brand") or "Yao GEO Explainer"
+    org_url = pm.get("org_url") or (data.get("entity_fact_card") or {}).get("official_website") or "https://example.com"
+    seo_title = pm.get("seo_title") or data["title"]
+    h1 = pm.get("h1") or data["title"]
+    meta_desc = pm.get("meta_description") or data["core_answer"]
+    canonical = pm.get("canonical_url") or org_url
+    lang = pm.get("lang") or "zh-CN"
+    faq_pairs = [(q.get("question", ""), q.get("answer", "")) for q in (data.get("faq") or []) if isinstance(q, dict)]
+    howto_steps = [(s.get("title", f"Step {i}"), s.get("detail", "")) for i, s in enumerate(data.get("steps") or [], 1) if isinstance(s, dict)]
+    breadcrumbs = pm.get("breadcrumbs") or [("首页", org_url), ("GEO 科普指南", canonical)]
+    bc_tuples = [(b["name"], b["url"]) if isinstance(b, dict) else (b[0], b[1]) for b in breadcrumbs]
+    jld = pm.get("json_ld_graph") or geo_checker.build_json_ld_graph(
+        article_type="Article",
+        headline=h1,
+        description=meta_desc,
+        url=canonical,
+        lang=lang,
+        date_published=data.get("analysis_date") or dt.date.today().isoformat(),
+        date_modified=dt.date.today().isoformat(),
+        org_name=brand,
+        legal_name=(data.get("entity_fact_card") or {}).get("legal_entity") or brand,
+        alternate_names=pm.get("alternate_names") or [brand],
+        org_url=org_url,
+        same_as=pm.get("same_as") or ([org_url] if org_url.startswith("https://") else []),
+        author=pm.get("author") or {"name": data.get("author_name", "GEO 内容研究组")},
+        breadcrumbs=bc_tuples,
+        faq_items=faq_pairs or None,
+        howto_steps=howto_steps or None,
+    )
+    return geo_checker.build_publish_meta(
+        seo_title=seo_title,
+        h1=h1,
+        meta_description=meta_desc,
+        canonical_url=canonical,
+        lang=lang,
+        site_name=brand,
+        og_image=pm.get("og_image", ""),
+        breadcrumbs=bc_tuples,
+        json_ld_graph=jld,
+    )
+
+
 def render_html(data: dict[str, Any]) -> str:
+    pm = assemble_publish_meta(data)
     meta = "".join(f"<div><span>{html.escape(k)}</span><strong>{html.escape(str(v))}</strong></div>" for k, v in [("科普选题", data["topic"]), ("目标品牌", data["target_brand"]), ("目标读者", data["target_audience"]), ("使用场景", data["use_case"]), ("生成日期", data["analysis_date"])])
     section_html = []
     sections = section_spec(data)
@@ -334,7 +431,11 @@ th{background:var(--nav);font-weight:600;color:var(--brand)}
 @media print{html{scroll-behavior:auto}.page{width:auto;padding:0}.toc{position:static;margin-bottom:12px}.toc-inner{display:block}.toc a{margin:0 4px 6px 0}table{min-width:0;font-size:12px}th,td{padding:6px 7px}section{break-inside:auto;page-break-inside:auto}}
 @media (max-width:720px){.page{width:calc(100vw - 24px);padding-top:18px}h1{font-size:28px}.meta{grid-template-columns:1fr}.toc-inner{padding:8px 0}table{min-width:720px}}
 """.strip()
-    return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(data["title"])}</title><style>{css}</style></head><body><main class="page"><header class="cover"><p class="eyebrow">Yao GEO Explainer Builder</p><h1>{html.escape(data["title"])}</h1><div class="meta">{meta}</div></header>{nav}{"".join(section_html)}</main></body></html>'
+    head_meta = geo_checker.render_meta_head_tags(pm)
+    bc_html = " / ".join(f'<a href="{html.escape(b["url"])}">{html.escape(b["name"])}</a>' for b in pm.get("breadcrumbs", []))
+    cur_year = dt.date.today().year
+    sections_joined = geo_checker.sanitize_external_links_html("".join(section_html))
+    return f'<!doctype html><html lang="{html.escape(pm["lang"])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(pm["seo_title"])}</title>{head_meta}<style>{css}.breadcrumb{{font-size:12px;color:var(--muted);margin:0 0 8px}}.breadcrumb a{{color:var(--brand);text-decoration:none}}footer.site-foot{{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}}</style></head><body><main class="page"><header class="cover"><nav class="breadcrumb" aria-label="Breadcrumb">{bc_html}</nav><p class="eyebrow">Yao GEO Explainer Builder · 更新日期 {html.escape(str(data.get("analysis_date", dt.date.today().isoformat())))}</p><h1>{html.escape(pm["h1"])}</h1><div class="meta">{meta}</div></header>{nav}{sections_joined}<footer class="site-foot">© {cur_year} {html.escape(pm.get("og",{}).get("og:site_name") or "Yao GEO Explainer Builder")}</footer></main></body></html>'
 
 
 def soft_wrap_ascii(value: Any, limit: int = 24) -> str:
@@ -488,8 +589,8 @@ def review(data: dict[str, Any], paths: dict[str, Path], fixes: list[str]) -> di
     for node in re.findall(r'<w:t[^>]*>(.*?)</w:t>', doc_xml):
         long_tokens.extend(re.findall(r"[A-Za-z0-9:/._?=&%-]{36,}", node))
     check("docx_long_tokens_wrapped", not long_tokens, tokens=long_tokens[:5])
-    missing_md = [h for h in REQUIRED_HEADINGS if f"## {h}" not in md_text]
-    missing_html = [h for h in REQUIRED_HEADINGS if f"<h2>{h}</h2>" not in html_text]
+    missing_md = [h for h in REQUIRED_HEADINGS if not re.search(rf"^###? {re.escape(h)}$", md_text, re.MULTILINE)]
+    missing_html = [h for h in REQUIRED_HEADINGS if f"<h2>{h}</h2>" not in html_text and f"<h3>{h}</h3>" not in html_text]
     missing_docx = [h for h in REQUIRED_HEADINGS if h not in doc_text]
     check("markdown_required_headings", not missing_md, missing=missing_md)
     check("html_required_headings", not missing_html, missing=missing_html)
@@ -505,7 +606,7 @@ def review(data: dict[str, Any], paths: dict[str, Path], fixes: list[str]) -> di
     article_blob = "\n".join(article_paragraphs)
     check("article_body_paragraph_minimum", len(article_paragraphs) >= 12, count=len(article_paragraphs), minimum=12)
     check("article_body_complete_length", len(re.sub(r"\s+", "", article_blob)) >= 1400, chars=len(re.sub(r"\s+", "", article_blob)), minimum=1400)
-    check("article_body_before_analysis_modules", md_text.find("## 完整GEO文章") < md_text.find("## 分析结论速览"))
+    check("content_body_before_supplements", md_text.find("## 内容主体") < md_text.find("## 补充说明"))
     check("data_availability_declared", bool(data.get("data_availability", {}).get("status")))
     blob = " ".join(str(i) for i in data["research_basis"]).lower()
     check("research_basis_minimum", len(data["research_basis"]) >= 6, count=len(data["research_basis"]))
@@ -524,19 +625,39 @@ def review(data: dict[str, Any], paths: dict[str, Path], fixes: list[str]) -> di
     check("sensitive_domain_boundary_notice", data.get("sensitive_domain") not in SENSITIVE or bool(data["compliance_notes"]), sensitive_domain=data.get("sensitive_domain"))
     risky_left = [word for word in RISKY if word in article_text]
     check("risky_claims_neutralized", not risky_left, risky_terms=risky_left)
-    return {"skill_id": data["skill_id"], "reviewed_at": dt.datetime.now().isoformat(timespec="seconds"), "passed": not issues, "auto_fixes": sorted(set(fixes)), "checks": checks, "issues": issues, "next_action": "可交付" if not issues else "修复后重新生成"}
+    pm = assemble_publish_meta(data)
+    geo_md_metrics = geo_checker.analyze_content(md_text, fmt="markdown", publish_meta=pm)
+    geo_html_metrics = geo_checker.analyze_content(html_text, fmt="html")
+    check("html_json_ld_valid", geo_html_metrics["html_compliance"]["json_ld"]["valid_count"] > 0, types=geo_html_metrics["html_compliance"]["json_ld"]["types"])
+    check("html_meta_description_present", geo_html_metrics["html_compliance"]["meta_description_len"] > 0, length=geo_html_metrics["html_compliance"]["meta_description_len"])
+    check("no_forbidden_negation_pivot", not geo_md_metrics["metrics"]["forbidden_pattern_hits"], hits=geo_md_metrics["metrics"]["forbidden_pattern_hits"])
+    return {"skill_id": data["skill_id"], "reviewed_at": dt.datetime.now().isoformat(timespec="seconds"), "passed": not issues, "auto_fixes": sorted(set(fixes)), "checks": checks, "geo_readiness_metrics": geo_md_metrics, "html_geo_compliance": geo_html_metrics["html_compliance"], "issues": issues, "next_action": "可交付" if not issues else "修复后重新生成"}
 
 
 def main() -> None:
     args = parse_args()
     data, fixes = normalize(load_data(Path(args.input)))
     out = Path(args.output_dir)
+    preserved_fonts: dict[str, bytes] = {}
+    existing_font_dir = out / "deliverables" / "html-package" / "fonts"
+    if existing_font_dir.exists():
+        for font in KAMI_FONT_FILES:
+            fp = existing_font_dir / font
+            if fp.exists():
+                preserved_fonts[font] = fp.read_bytes()
     if out.exists():
         shutil.rmtree(out)
     deliver = out / "deliverables"
     html_dir = deliver / "html-package"
     html_dir.mkdir(parents=True)
     copied_fonts = copy_kami_fonts(html_dir)
+    if preserved_fonts:
+        font_dir = html_dir / "fonts"
+        font_dir.mkdir(parents=True, exist_ok=True)
+        for font, blob in preserved_fonts.items():
+            if font not in copied_fonts:
+                (font_dir / font).write_bytes(blob)
+                copied_fonts.append(font)
     slug = data.get("slug") or slugify(data["topic"])
     paths = {"manifest": out / "manifest.json", "input": out / "input-brief.json", "summary": out / "research-summary.md", "sources": out / "sources.json", "markdown": deliver / f"{slug}.md", "html": html_dir / "index.html", "docx": deliver / f"{slug}.docx", "pdf": deliver / f"{slug}.pdf", "index": out / "index.html"}
     md = render_markdown(data)
@@ -552,6 +673,9 @@ def main() -> None:
     from weasyprint import HTML
     HTML(filename=str(paths["html"]), base_url=str(html_dir)).write_pdf(str(paths["pdf"]))
     quality = review(data, paths, fixes)
+    pm = assemble_publish_meta(data)
+    (out / "publish-meta.json").write_text(json.dumps(pm, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    quality["publish_meta_path"] = str(out / "publish-meta.json")
     (out / "quality-report.json").write_text(json.dumps(quality, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Rendered Markdown: {paths['markdown']}")
     print(f"Rendered HTML package: {paths['html']}")
