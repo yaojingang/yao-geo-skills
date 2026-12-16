@@ -1,0 +1,21 @@
+[
+  {
+    "id": "exp-01",
+    "name": "内容主体前置与 GEOLab 可抽取门禁",
+    "must_include": ["核心摘要", "内容主体", "补充说明", "来源账本"],
+    "checks": {
+      "html_json_ld_valid": true,
+      "publish_meta_present": true,
+      "no_forbidden_negation_pivot": true
+    }
+  },
+  {
+    "id": "exp-02",
+    "name": "品牌植入限制与具名引语三级防幻觉安全阀",
+    "must_not_include": ["保证", "100%", "稳赚", "行业第一", "唯一选择"],
+    "checks": {
+      "brand_mentions_within_limit": true,
+      "faq_ratio_max": 0.25
+    }
+  }
+]

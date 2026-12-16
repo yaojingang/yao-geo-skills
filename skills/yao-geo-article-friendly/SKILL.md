@@ -22,7 +22,7 @@ X: https://x.com/yaojingang
 
 - **适用**：输入粘贴文本或本地文件（`.md`/`.txt`/`.html`/`.htm`/`.docx`/`.pdf`），低侵入提升 AI 检索与引用就绪度，默认交付单份结构化 Markdown。
 - **路由分流**：需要官网/PR 深度证据页重构、原子事实卡、并排对比交互 HTML 或 Word/PDF 四格式交付，转用 `yao-geo-content-refiner`；从零写新文章转用 `explainer`/`comparison`/`ranking`；纯标题库转用 `yao-geo-title-optimizer`。
-- **禁止**：虚构数据、来源、引语或案例；输出排名保证、合规法律裁决或贬损竞品文案；使用“不是……而是……”等否定转向句式。
+- **禁止**：虚构数据、来源、引语或案例；输出排名保证、合规法律裁决或贬损竞品文案；使用否定转向对比句式。
 
 ## 必读参考
 

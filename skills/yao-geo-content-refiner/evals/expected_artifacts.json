@@ -32,5 +32,10 @@
     "html_has_sticky_navigation",
     "html_uses_kami_editorial_tokens_without_rgba",
     "report_has_completeness_data_access_semantic_platform_publishing_modules"
+  ],
+  "v2_empirical_artifacts": [
+    "publish-meta.json",
+    "interactive-before-after-html",
+    "quality-report.json (geo_readiness_metrics + JSON-LD @graph)"
   ]
 }

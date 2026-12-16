@@ -1,26 +1,26 @@
 {
   "skill_id": "yao-geo-ranking-article-builder",
-  "checked_at": "2026-12-16T19:53:02",
+  "checked_at": "2026-12-16T21:40:58",
   "passed": true,
   "publish_meta_path": "examples/synthetic-demo/publish-meta.json",
   "geo_readiness_metrics": {
     "schema_version": "2.0",
     "format": "markdown",
     "language": "zh",
-    "overall_score": 73,
-    "grade": "C",
+    "overall_score": 81,
+    "grade": "B",
     "dimensions": {
       "topic_alignment": 75,
-      "understandability": 64,
-      "citability_extractability": 66,
+      "understandability": 78,
+      "citability_extractability": 80,
       "technical_compliance": 100
     },
-    "extractability_cap": 72,
+    "extractability_cap": 85,
     "paragraph_readiness": {
       "total_paragraphs": 12,
-      "direct_ready_count": 4,
-      "direct_ready_rate_pct": 33.3,
-      "rewritable_rate_pct": 50.0,
+      "direct_ready_count": 5,
+      "direct_ready_rate_pct": 41.7,
+      "rewritable_rate_pct": 41.7,
       "low_density_rate_pct": 16.7,
       "median_length": 76.0,
       "min_length": 50,
@@ -33,7 +33,7 @@
       "h2_count": 1,
       "h3_count": 6,
       "heading_hierarchy_continuous": true,
-      "h2_interval": 1675.0,
+      "h2_interval": 239.3,
       "avg_sentence_length": 68.7,
       "unit_number_count": 7,
       "unit_number_density_per_1k": 4.18,
@@ -47,12 +47,12 @@
       "M1_query_aligned_h1": true,
       "M2_direct_answer_lead": false,
       "M3_key_facts_numbers": true,
-      "M4_definition_scope": false,
+      "M4_definition_scope": true,
       "M5_comparison_table": true,
       "M6_ordered_steps": false,
       "M7_attributed_quote": false,
       "M8_entity_fact_card": false,
-      "completed_count": 3
+      "completed_count": 4
     },
     "html_compliance": {
       "title": "2026 年客户平台与销售 CRM 榜单示例：HubSpot 及 5 个替代选择",
@@ -120,22 +120,10 @@
         "fix": "Rewrite Meta Description as a complete, non-truncated conclusion."
       },
       {
-        "severity": "warning",
-        "dimension": "understandability",
-        "issue": "Insufficient H2 segmentation (1 H2s, avg interval 1675.0)",
-        "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
-      },
-      {
         "severity": "info",
         "dimension": "understandability",
         "issue": "Missing unified Entity Fact Card",
         "fix": "Add a verified Entity Fact Card synced 1:1 with JSON-LD."
-      },
-      {
-        "severity": "warning",
-        "dimension": "citability_extractability",
-        "issue": "Missing clear category/entity definition block",
-        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
       },
       {
         "severity": "warning",
@@ -150,9 +138,9 @@
         "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
       },
       {
-        "severity": "warning",
+        "severity": "info",
         "dimension": "citability_extractability",
-        "issue": "Paragraph answer-readiness is 33.3% (extractability capped at 72)",
+        "issue": "Paragraph answer-readiness is 41.7% (extractability capped at 85)",
         "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
       }
     ],
@@ -185,13 +173,13 @@
         "step": "05",
         "name": "抽取片段 (Passage Extraction)",
         "status": "gap",
-        "detail": "ready_rate=33.3%, num_density=4.18/1k"
+        "detail": "ready_rate=41.7%, num_density=4.18/1k"
       },
       {
         "step": "06",
         "name": "生成并引用 (Generate & Cite)",
-        "status": "gap",
-        "detail": "overall=73, vague_hits=0"
+        "status": "pass",
+        "detail": "overall=81, vague_hits=0"
       }
     ]
   },

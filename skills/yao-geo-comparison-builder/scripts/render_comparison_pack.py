@@ -21,7 +21,6 @@ import re
 import shutil
 import subprocess
 import sys
-import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -31,11 +30,6 @@ from weasyprint import HTML
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_docx_layout as docx_checker
 import check_geo_readiness as geo_checker
-
-DOCX_PAGE_WIDTH = 11906
-DOCX_PAGE_HEIGHT = 16838
-DOCX_MARGIN = 1134
-DOCX_BODY_WIDTH = DOCX_PAGE_WIDTH - 2 * DOCX_MARGIN
 
 
 def slugify(value: str) -> str:
@@ -50,18 +44,20 @@ def extract_meta_from_md(md_text: str, title: str, brand: str = "", url: str = "
         for p in re.split(r"\n\s*\n", clean)
         if p.strip() and not p.strip().startswith(("#", "-", "|", ">", "```"))
     ]
+    is_zh = geo_checker.detect_language(clean) == "zh"
+    lang_code = "zh-CN" if is_zh else "en"
     desc = next((p for p in paras if len(p) >= 40), title)
-    desc = re.sub(r"\s+", " ", desc)[:118]
+    desc = re.sub(r"\s+", " ", desc)[: (118 if is_zh else 155)]
     faq_items = re.findall(r"(?m)^(?:\*\*|###\s*)(?:Q\d+[：:]\s*)?(.+?[?？])(?:\*\*)?\s*\n+(?:A[：:]\s*)?(.+)", clean)
     org_name = brand or "Yao GEO Comparison Builder"
     org_url = url or "https://example.com"
-    breadcrumbs = [("首页", org_url), ("GEO 品牌对比评测", org_url)]
+    breadcrumbs = [("首页", org_url), ("GEO 品牌对比评测", org_url)] if is_zh else [("Home", org_url), ("GEO Comparison", org_url)]
     jld = geo_checker.build_json_ld_graph(
         article_type="Article",
         headline=title,
         description=desc,
         url=org_url,
-        lang="zh-CN",
+        lang=lang_code,
         date_published=dt.date.today().isoformat(),
         date_modified=dt.date.today().isoformat(),
         org_name=org_name,
@@ -69,7 +65,7 @@ def extract_meta_from_md(md_text: str, title: str, brand: str = "", url: str = "
         alternate_names=[org_name],
         org_url=org_url,
         same_as=[org_url] if org_url.startswith("https://") else [],
-        author={"name": "GEO 选型评测研究组"},
+        author={"name": "GEO 选型评测研究组" if is_zh else "GEO Comparison Research Team"},
         breadcrumbs=breadcrumbs,
         faq_items=[(q.strip(), a.strip()) for q, a in faq_items[:8]] or None,
     )
@@ -78,7 +74,7 @@ def extract_meta_from_md(md_text: str, title: str, brand: str = "", url: str = "
         h1=title,
         meta_description=desc,
         canonical_url=org_url,
-        lang="zh-CN",
+        lang=lang_code,
         site_name=org_name,
         breadcrumbs=breadcrumbs,
         json_ld_graph=jld,
@@ -151,56 +147,6 @@ footer.site-foot{{margin-top:32px;padding-top:14px;border-top:1px solid var(--bo
 </main>
 </body>
 </html>"""
-
-
-def patch_docx(docx_path: Path) -> None:
-    with zipfile.ZipFile(docx_path, "r") as archive:
-        entries = {name: archive.read(name) for name in archive.namelist()}
-    doc = entries["word/document.xml"].decode("utf-8")
-    pg_sz = f'<w:pgSz w:w="{DOCX_PAGE_WIDTH}" w:h="{DOCX_PAGE_HEIGHT}"/>'
-    pg_mar = f'<w:pgMar w:top="{DOCX_MARGIN}" w:right="{DOCX_MARGIN}" w:bottom="{DOCX_MARGIN}" w:left="{DOCX_MARGIN}" w:header="708" w:footer="708" w:gutter="0"/>'
-    if "<w:sectPr" in doc:
-        doc = re.sub(r"<w:pgSz\b[^>]*/>", "", doc)
-        doc = re.sub(r"<w:pgMar\b[^>]*/>", "", doc)
-        doc = re.sub(r"(<w:sectPr[^>]*>)", r"\1" + pg_sz + pg_mar, doc, count=1)
-
-    border = (
-        "<w:tblBorders>"
-        '<w:top w:val="single" w:sz="4" w:space="0" w:color="D8D4C8"/>'
-        '<w:left w:val="single" w:sz="4" w:space="0" w:color="D8D4C8"/>'
-        '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="D8D4C8"/>'
-        '<w:right w:val="single" w:sz="4" w:space="0" w:color="D8D4C8"/>'
-        '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="E8E6DC"/>'
-        '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="E8E6DC"/>'
-        "</w:tblBorders>"
-    )
-
-    def tbl_repl(match: re.Match[str]) -> str:
-        t = match.group(0)
-        first_row = re.search(r"<w:tr\b.*?</w:tr>", t, flags=re.S)
-        cols = len(re.findall(r"<w:tc\b", first_row.group(0))) if first_row else 2
-        cols = max(1, cols)
-        base_w = DOCX_BODY_WIDTH // cols
-        ws = [base_w] * cols
-        ws[-1] += DOCX_BODY_WIDTH - sum(ws)
-        grid = "<w:tblGrid>" + "".join(f'<w:gridCol w:w="{w}"/>' for w in ws) + "</w:tblGrid>"
-        t = re.sub(r"<w:tblGrid>.*?</w:tblGrid>", grid, t, count=1, flags=re.S)
-        t = re.sub(
-            r"<w:tblPr>.*?</w:tblPr>",
-            f'<w:tblPr><w:tblW w:w="{DOCX_BODY_WIDTH}" w:type="dxa"/><w:tblLayout w:type="fixed"/>{border}</w:tblPr>',
-            t,
-            count=1,
-            flags=re.S,
-        )
-        return t
-
-    doc = re.sub(r"<w:tbl\b.*?</w:tbl>", tbl_repl, doc, flags=re.S)
-    entries["word/document.xml"] = doc.encode("utf-8")
-    tmp = docx_path.with_suffix(".tmp.docx")
-    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as archive:
-        for k, v in entries.items():
-            archive.writestr(k, v)
-    tmp.replace(docx_path)
 
 
 def main() -> int:

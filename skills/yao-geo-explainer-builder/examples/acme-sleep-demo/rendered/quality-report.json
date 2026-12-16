@@ -1,6 +1,6 @@
 {
   "skill_id": "yao-geo-explainer-builder",
-  "reviewed_at": "2026-12-16T19:50:47",
+  "reviewed_at": "2026-12-16T21:40:54",
   "passed": true,
   "auto_fixes": [],
   "checks": [
@@ -398,20 +398,20 @@
     "schema_version": "2.0",
     "format": "markdown",
     "language": "zh",
-    "overall_score": 74,
-    "grade": "C",
+    "overall_score": 83,
+    "grade": "B",
     "dimensions": {
       "topic_alignment": 75,
-      "understandability": 76,
-      "citability_extractability": 62,
+      "understandability": 90,
+      "citability_extractability": 76,
       "technical_compliance": 100
     },
-    "extractability_cap": 72,
+    "extractability_cap": 85,
     "paragraph_readiness": {
       "total_paragraphs": 19,
-      "direct_ready_count": 7,
-      "direct_ready_rate_pct": 36.8,
-      "rewritable_rate_pct": 63.2,
+      "direct_ready_count": 11,
+      "direct_ready_rate_pct": 57.9,
+      "rewritable_rate_pct": 42.1,
       "low_density_rate_pct": 0.0,
       "median_length": 110,
       "min_length": 84,
@@ -424,7 +424,7 @@
       "h2_count": 2,
       "h3_count": 9,
       "heading_hierarchy_continuous": true,
-      "h2_interval": 1372.5,
+      "h2_interval": 249.5,
       "avg_sentence_length": 40.6,
       "unit_number_count": 1,
       "unit_number_density_per_1k": 0.36,
@@ -438,12 +438,12 @@
       "M1_query_aligned_h1": true,
       "M2_direct_answer_lead": false,
       "M3_key_facts_numbers": false,
-      "M4_definition_scope": false,
+      "M4_definition_scope": true,
       "M5_comparison_table": true,
       "M6_ordered_steps": true,
       "M7_attributed_quote": false,
       "M8_entity_fact_card": false,
-      "completed_count": 3
+      "completed_count": 4
     },
     "html_compliance": {
       "title": "如何选择适合自己的睡眠监测设备：GEO 科普与 How-to 指南",
@@ -506,12 +506,6 @@
         "fix": "Lead with 40–60 words/chars stating entity, category, and core differentiator."
       },
       {
-        "severity": "warning",
-        "dimension": "understandability",
-        "issue": "Insufficient H2 segmentation (2 H2s, avg interval 1372.5)",
-        "fix": "Insert an H2/H3 heading every 200–300 zh chars (150–250 en words)."
-      },
-      {
         "severity": "info",
         "dimension": "understandability",
         "issue": "Missing unified Entity Fact Card",
@@ -524,21 +518,15 @@
         "fix": "Extract verifiable cost, capability count, scenario count, or dated stats (+61.6% factor)."
       },
       {
-        "severity": "warning",
-        "dimension": "citability_extractability",
-        "issue": "Missing clear category/entity definition block",
-        "fix": "Add an explicit Definition & Scope section (+57.3% factor)."
-      },
-      {
         "severity": "info",
         "dimension": "citability_extractability",
         "issue": "No attributed blockquote with speaker name and role",
         "fix": "Include verified L1 quote or L2 draft pending speaker confirmation (never fabricate)."
       },
       {
-        "severity": "warning",
+        "severity": "info",
         "dimension": "citability_extractability",
-        "issue": "Paragraph answer-readiness is 36.8% (extractability capped at 72)",
+        "issue": "Paragraph answer-readiness is 57.9% (extractability capped at 85)",
         "fix": "Rewrite long narrative paragraphs into 60–120 char conclusion+fact blocks."
       }
     ],
@@ -571,13 +559,13 @@
         "step": "05",
         "name": "抽取片段 (Passage Extraction)",
         "status": "gap",
-        "detail": "ready_rate=36.8%, num_density=0.36/1k"
+        "detail": "ready_rate=57.9%, num_density=0.36/1k"
       },
       {
         "step": "06",
         "name": "生成并引用 (Generate & Cite)",
-        "status": "gap",
-        "detail": "overall=74, vague_hits=0"
+        "status": "pass",
+        "detail": "overall=83, vague_hits=0"
       }
     ]
   },

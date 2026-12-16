@@ -17,5 +17,9 @@
     "docx_layout_checks has no table overflow",
     "neutral titles do not contain target brand or competitors",
     "output language is Simplified Chinese"
+  ],
+  "v2_empirical_artifacts": [
+    "title-packages.json",
+    "quality-report.json (GEOLab-weighted + cannibalization checks)"
   ]
 }

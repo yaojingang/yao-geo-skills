@@ -34,5 +34,9 @@
     "fixed table layout",
     "grid width within body width",
     "soft breaks for long tokens"
+  ],
+  "v2_empirical_artifacts": [
+    "publish-meta.json",
+    "quality-report.json (geo_readiness_metrics + ItemList JSON-LD @graph)"
   ]
 }
